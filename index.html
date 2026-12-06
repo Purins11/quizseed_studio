@@ -93,7 +93,7 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
-          <span>Anki出力</span>
+          <span>CSV出力</span>
         </button>
       </div>
     </div>
@@ -216,8 +216,11 @@
               <!-- ステータス育成ステップ -->
               <div id="editor-status-pills" class="inline-flex items-center bg-white border border-stone-200 rounded-xl p-1 gap-0.5">
                 <button type="button" data-set-status="seed" class="ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">🌱 種</button>
+                <span class="text-stone-300 text-[10px] select-none">▶</span>
                 <button type="button" data-set-status="research" class="ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">🔍 調査</button>
+                <span class="text-stone-300 text-[10px] select-none">▶</span>
                 <button type="button" data-set-status="drafting" class="ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">✍️ 執筆</button>
+                <span class="text-stone-300 text-[10px] select-none">▶</span>
                 <button type="button" data-set-status="done" class="ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">✅ 完成</button>
               </div>
             </div>
@@ -236,6 +239,12 @@
           <div class="p-5 sm:p-6 space-y-6">
             <!-- セクション1：基本情報 & ワンクリック調べ物リンク -->
             <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-stone-800 flex items-center gap-1.5">
+                  <span class="text-base">①</span> 答えと基本情報
+                </h3>
+                <span class="text-[11px] text-stone-400">まず「答え」を決める。調べ物は下のリンクからすぐ飛べます</span>
+              </div>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
                 <div class="sm:col-span-5">
                   <label class="block text-xs font-bold text-stone-600 mb-1">答え（解答）<span class="text-rose-500">*</span></label>
@@ -300,9 +309,9 @@
             <div class="space-y-3">
               <div class="flex items-center justify-between">
                 <h3 class="text-sm font-bold text-stone-800 flex items-center gap-1.5">
-                  <span class="text-base">🔍</span> 前フリ材料・要素メモ
+                  <span class="text-base">②</span> 前フリ材料・要素メモ
                 </h3>
-                <span class="text-[11px] text-stone-400">事実・フック・数字・由来などを箇条書きでストック</span>
+                <span class="text-[11px] text-stone-400">事実・フック・数字・由来などを箇条書きでストック → ③の問題文の材料になります</span>
               </div>
               <textarea id="ed-elements" rows="4" placeholder="・2024年11月にAnthropicが発表&#10;・AIモデルと外部ツールをつなぐオープン標準プロトコル&#10;・「AI界のUSB-C」とも例えられる" class="w-full rounded-xl border border-stone-200 bg-amber-50/30 focus:bg-white px-3.5 py-2.5 text-sm leading-relaxed text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
               <div>
@@ -317,7 +326,7 @@
             <div class="space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="text-sm font-bold text-stone-800 flex items-center gap-1.5">
-                  <span class="text-base">✍️</span> 早押し問題文エディタ
+                  <span class="text-base">③</span> 早押し問題文を書く
                 </h3>
                 <button id="btn-insert-slash" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 text-xs font-bold transition">
                   <span>／</span> 確定ポイント挿入
@@ -325,7 +334,7 @@
                 </button>
               </div>
 
-              <textarea id="ed-question" rows="4" placeholder="ここに早押し問題文を執筆します。確定ポイントには「／」を入れてください。" class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-[15px] leading-relaxed text-stone-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-inner"></textarea>
+              <textarea id="ed-question" rows="4" placeholder="例：2024年にAnthropicが発表した、AIモデルと外部ツールをつなぐオープン標準で／「AI界のUSB-C」とも例えられるのは何でしょう？（確定ポイントに「／」を入れます）" class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-[15px] leading-relaxed text-stone-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-inner"></textarea>
 
               <!-- リアルタイム作問メトリクス -->
               <div class="flex flex-wrap items-center justify-between gap-2 bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2 text-xs">
@@ -373,8 +382,8 @@
     <div class="bg-white w-full max-w-4xl max-h-[92vh] rounded-2xl border border-stone-200 shadow-2xl flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
         <div>
-          <h3 class="text-base sm:text-lg font-bold text-stone-900">Ankiインポート用 CSV / TSV 出力</h3>
-          <p class="text-xs text-stone-500 mt-0.5">作問した早押し問題や、調査中の単語メモをAnkiへそのまま取り込めます。QuizDojo用CSV（③）も選べます</p>
+          <h3 class="text-base sm:text-lg font-bold text-stone-900">CSV / TSV 出力（Anki・QuizDojo）</h3>
+          <p class="text-xs text-stone-500 mt-0.5">作った問題を「解く・覚える」ためのファイルに書き出します</p>
         </div>
         <button id="btn-close-anki" type="button" class="p-2 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -385,6 +394,12 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <!-- 左：出力オプション -->
           <div class="space-y-4">
+            <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-3.5 py-2.5 text-[11px] leading-relaxed text-indigo-900">
+              <b>どれを選ぶ？</b><br>
+              ・QuizDojoで早押し練習したい → <b>③ QuizDojo用</b><br>
+              ・Ankiで暗記カードにしたい → <b>① Anki用</b><br>
+              ・全部のデータを表計算で見たい → <b>② フルデータ</b>
+            </div>
             <div>
               <label class="block text-xs font-bold text-stone-700 mb-1.5">1. 出力対象フィルタ</label>
               <select id="anki-scope" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs sm:text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -398,9 +413,9 @@
             <div>
               <label class="block text-xs font-bold text-stone-700 mb-1.5">2. 出力モード（プリセット）</label>
               <select id="anki-preset" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs sm:text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                <option value="quiz">① 早押し問題カード（標準3列：表面 / 裏面 / タグ）</option>
-                <option value="full">② フルデータCSV（表計算・他クイズアプリ転用向け12列）</option>
-                <option value="quizdojo">③ QuizDojo用CSV（No. / 問題文 / 答え の3列）</option>
+                <option value="quiz">① Ankiで覚える：早押し問題カード（表面 / 裏面 / タグ）</option>
+                <option value="full">② 表計算・予備データ：フルデータCSV（12列）</option>
+                <option value="quizdojo">③ QuizDojoで解く：No. / 問題文 / 答え の3列</option>
               </select>
               <p class="text-[11px] leading-relaxed text-stone-500 mt-1.5">③ QuizDojo用CSVは、<b>QuizDojo</b>（purins11.github.io/quizdojo）の読み込みにそのまま使えます。問題文の「／」（確定ポイント）もQuizDojo側でそのまま目印として使えます。ヘッダー行は自動で付きます。</p>
             </div>
