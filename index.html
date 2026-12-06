@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="author" content="sylow" />
+  <meta name="description" content="クイズのネタを書きとめて、問題に育てるための無料のネタ帳アプリ。登録なし、データは端末の中だけに保存されます。" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
+  <meta name="apple-mobile-web-app-title" content="QuizNote" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" id="themeColorMeta" content="#ffffff" />
+  <title>QuizNote — クイズのネタ帳・作問ノート</title>
+  <style>
+    /* ============================================================
+       Design Tokens — Clean Light Default + 1-Click Dark Mode
+       Mode-Aware Accents (Basic: Blue / Hard: Crimson-Orange / All: Violet)
+       ============================================================ */
+    /* 紙と墨の明るい面 / 消灯した舞台の暗い面。アクセントはモードごとに 藍・朱・紫 */
+    :root {
+      --bg-canvas: #f1f3f6;
+      --bg-card: #ffffff;
+      --bg-elevated: #e9ecf2;
+      --bg-input: #f7f8fa;
+      --border: #dce0e8;
+      --border-strong: #bcc4d2;
+      --text-primary: #141b2b;
+      --text-secondary: #47526a;
+      --text-muted: #6d7890;
+
+      --accent: #1f4fbf;
+      --accent-2: #1f4fbf;
+      --accent-hover: #183f9c;
+      --accent-deep: #143277;
+      --accent-soft: rgba(31, 79, 191, 0.09);
+      --accent-border: rgba(31, 79, 191, 0.34);
+      --accent-glow: transparent;
+      --accent-gradient: #1f4fbf;
+      --accent-ink: #ffffff;
+
+      --emerald: #05875f;
+      --emerald-soft: rgba(5, 135, 95, 0.10);
+      --emerald-border: rgba(5, 135, 95, 0.35);
+      --amber: #b96a04;
+      --amber-soft: rgba(217, 119, 6, 0.13);
+      --amber-border: rgba(217, 119, 6, 0.40);
+      --rose: #cf2a2a;
+      --rose-soft: rgba(207, 42, 42, 0.09);
+      --rose-border: rgba(207, 42, 42, 0.35);
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: none;
+      --shadow-md: 0 16px 40px rgba(20, 27, 43, 0.18);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #0d1322;
+      --bg-card: #151d31;
+      --bg-elevated: #1c2640;
+      --bg-input: #101829;
+      --border: #27334f;
+      --border-strong: #3a4a6e;
+      --text-primary: #e9edf6;
+      --text-secondary: #a3aec6;
+      --text-muted: #7684a2;
+      --accent: #7aa7ff;
+      --accent-2: #7aa7ff;
+      --accent-hover: #96baff;
+      --accent-deep: #3f6fd0;
+      --accent-soft: rgba(122, 167, 255, 0.13);
+      --accent-border: rgba(122, 167, 255, 0.42);
+      --accent-gradient: #7aa7ff;
+      --accent-ink: #0a1430;
+      --emerald: #2fcf96;
+      --emerald-soft: rgba(47, 207, 150, 0.13);
+      --emerald-border: rgba(47, 207, 150, 0.38);
+      --amber: #f5b13d;
+      --amber-soft: rgba(245, 177, 61, 0.14);
+      --amber-border: rgba(245, 177, 61, 0.40);
+      --rose: #ff6b7d;
+      --rose-soft: rgba(255, 107, 125, 0.13);
+      --rose-border: rgba(255, 107, 125, 0.40);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    body[data-mode="hard"] {
+      --accent: #cf3a1f; --accent-2: #cf3a1f; --accent-hover: #ad2e17; --accent-deep: #86220f;
+      --accent-soft: rgba(207, 58, 31, 0.09); --accent-border: rgba(207, 58, 31, 0.36);
+      --accent-gradient: #cf3a1f; --accent-ink: #ffffff;
+    }
+    html[data-theme="dark"] body[data-mode="hard"] {
+      --accent: #ff8f66; --accent-2: #ff8f66; --accent-hover: #ffa685; --accent-deep: #c4572f;
+      --accent-soft: rgba(255, 143, 102, 0.14); --accent-border: rgba(255, 143, 102, 0.44);
+      --accent-gradient: #ff8f66; --accent-ink: #2b0f05;
+    }
+    body[data-mode="all"] {
+      --accent: #6a45c9; --accent-2: #6a45c9; --accent-hover: #5836ad; --accent-deep: #44288a;
+      --accent-soft: rgba(106, 69, 201, 0.09); --accent-border: rgba(106, 69, 201, 0.36);
+      --accent-gradient: #6a45c9; --accent-ink: #ffffff;
+    }
+    html[data-theme="dark"] body[data-mode="all"] {
+      --accent: #b6a2ff; --accent-2: #b6a2ff; --accent-hover: #c8b9ff; --accent-deep: #7b65d4;
+      --accent-soft: rgba(182, 162, 255, 0.14); --accent-border: rgba(182, 162, 255, 0.44);
+      --accent-gradient: #b6a2ff; --accent-ink: #160d33;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+    .mono { font-family: var(--font-mono); }
+
+    /* Accessible visually-hidden file input (NEVER display:none) */
+    .sr-file-input {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; opacity: 0;
+    }
+
+    /* ============================================================
+       Header & Global 3-Way Mode Switcher
+       ============================================================ */
+    .app-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-top-accent { height: 3px; width: 100%; background: var(--accent-gradient); }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto; padding: 8px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--accent-gradient); color: #ffffff;
+      display: grid; place-items: center; font-weight: 900; font-size: 16px;
+      box-shadow: 0 2px 10px var(--accent-glow);
+    }
+    .brand-title { font-weight: 900; font-size: 15px; display: block; line-height: 1.15; }
+    .brand-sub { font-size: 11px; color: var(--text-secondary); display: block; }
+
+    .mode-switcher {
+      display: inline-flex; align-items: center;
+      background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      border-radius: 999px; padding: 3px; gap: 3px;
+    }
+    .mode-btn {
+      border: 1px solid transparent; background: transparent; color: var(--text-secondary);
+      padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; white-space: nowrap;
+    }
+    .mode-btn:hover { color: var(--text-primary); }
+    .mode-btn .mode-count {
+      font-family: var(--font-mono); font-size: 11px; padding: 1px 6px;
+      border-radius: 999px; background: rgba(148, 163, 184, 0.18);
+    }
+    .mode-btn.active {
+      background: var(--bg-card); border-color: var(--accent-border); color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .nav-bar-wrap { border-top: 1px solid var(--border); background: var(--bg-elevated); }
+    .nav-tabs {
+      max-width: 1200px; margin: 0 auto; padding: 5px 16px;
+      display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      border: 1px solid transparent; background: transparent; color: var(--text-secondary);
+      font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: var(--radius-sm);
+      white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+    }
+    .nav-tab:hover { background: var(--bg-card); color: var(--text-primary); }
+    .nav-tab.active { background: var(--bg-card); color: var(--accent); border-color: var(--accent-border); box-shadow: var(--shadow-sm); }
+
+    /* ============================================================
+       Buttons, Inputs, Badges, Kbd
+       ============================================================ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+      background: var(--bg-card); color: var(--text-primary);
+      font-size: 13px; font-weight: 700; padding: 8px 13px; transition: all 0.15s;
+      white-space: nowrap; text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { background: var(--bg-elevated); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { font-size: 12px; padding: 6px 10px; }
+    .btn-xs { font-size: 11px; padding: 4px 8px; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-soft { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+    .btn-emerald { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald); }
+    .btn-amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .btn-danger { background: var(--rose-soft); border-color: var(--rose-border); color: var(--rose); }
+
+    .select-input, .text-input, .textarea-input {
+      border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      background: var(--bg-input); color: var(--text-primary);
+      padding: 7px 10px; font-size: 13px; outline: none;
+    }
+    .select-input:focus, .text-input:focus, .textarea-input:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .badge-source { background: var(--bg-elevated); color: var(--text-primary); border-color: var(--border-strong); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .badge-basic { background: rgba(37, 99, 235, 0.12); color: #2563eb; border-color: rgba(37, 99, 235, 0.35); }
+    .badge-hard { background: rgba(220, 38, 38, 0.12); color: #dc2626; border-color: rgba(220, 38, 38, 0.35); }
+    html[data-theme="dark"] .badge-basic { color: #7dd3fc; background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.38); }
+    html[data-theme="dark"] .badge-hard { color: #fdba74; background: rgba(251, 146, 60, 0.16); border-color: rgba(251, 146, 60, 0.42); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+
+    .kbd {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 21px; height: 21px; padding: 0 5px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      color: var(--text-primary); background: var(--bg-elevated);
+      border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 5px;
+    }
+
+    /* ============================================================
+       Layout, Cards & Zero-Data Onboarding
+       ============================================================ */
+    .main-container { max-width: 1080px; margin: 0 auto; padding: 16px 16px 68px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+    }
+
+    .onboarding-card {
+      padding: 32px 24px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    .privacy-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--emerald-soft); border: 1px solid var(--emerald-border);
+      color: var(--emerald); padding: 8px 14px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; text-align: left; max-width: 680px;
+    }
+    .onboarding-title { font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 900; margin: 0; }
+    .onboarding-desc { font-size: 13.5px; color: var(--text-secondary); max-width: 620px; margin: 0; }
+    .onboarding-cta {
+      padding: 14px 26px; font-size: 15.5px; font-weight: 900; border-radius: var(--radius-md);
+      background: var(--accent-gradient); color: #ffffff; border: none;
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+    .onboarding-cta:hover { filter: brightness(1.06); }
+    .onboarding-format-box {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 12px 16px; max-width: 660px; width: 100%;
+      font-size: 12.5px; color: var(--text-secondary); text-align: left;
+    }
+
+    /* ============================================================
+       Filter Bar & Voice Sync Tuner
+       ============================================================ */
+    .filter-bar {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 11px 14px; margin-bottom: 12px;
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .toggle-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+      border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-input);
+      font-size: 12px; font-weight: 700; color: var(--text-secondary); cursor: pointer; user-select: none;
+    }
+    .toggle-pill input { accent-color: var(--accent); margin: 0; cursor: pointer; }
+    .toggle-pill.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+    .range-slider { accent-color: var(--accent); cursor: pointer; width: 100%; }
+
+    .tuner-panel {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-md); margin-bottom: 14px; overflow: hidden;
+    }
+    .tuner-header {
+      width: 100%; border: none; background: var(--bg-elevated); color: var(--text-primary);
+      padding: 9px 14px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; font-size: 13px; font-weight: 700; flex-wrap: wrap;
+    }
+    .tuner-body { padding: 14px 16px 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
+    .tuner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
+    .tuner-item {
+      background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 9px 11px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .tuner-item-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+    .tuner-slider-labels { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-muted); }
+    .tuner-test-box {
+      background: var(--bg-input); border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm); padding: 11px 13px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .tuner-test-text { font-size: 14.5px; line-height: 1.75; color: var(--text-muted); }
+    .tuner-test-text .lit { color: var(--text-primary); font-weight: 700; }
+    .tuner-test-text .cur { background: var(--accent-soft); color: var(--accent); border-radius: 3px; padding: 0 2px; }
+
+    /* ============================================================
+       Stage & Buzzer UI
+       ============================================================ */
+    .stage-card { padding: 20px 22px 24px; }
+    .stage-meta {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .stage-meta-left, .stage-meta-right { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+    .progress-wrap {
+      position: relative; height: 8px; background: var(--bg-elevated);
+      border: 1px solid var(--border); border-radius: 99px; overflow: visible; margin-bottom: 14px;
+    }
+    .progress-fill { height: 100%; background: var(--accent-gradient); border-radius: 99px; width: 0%; transition: width 0.05s linear; }
+    .progress-ideal-marker {
+      position: absolute; top: -4px; width: 3px; height: 14px; background: var(--emerald);
+      border-radius: 2px; transform: translateX(-50%); pointer-events: none;
+    }
+
+    .question-box {
+      min-height: 148px; padding: 22px 24px; border-radius: var(--radius-md);
+      background: var(--bg-input); border: 1px solid var(--border); margin-bottom: 16px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .question-text {
+      font-size: clamp(1.15rem, 2.2vw, 1.42rem); line-height: 1.9; font-weight: 500;
+      letter-spacing: 0.02em; color: var(--text-primary); word-break: break-word;
+    }
+    .char-unrevealed { color: var(--text-muted); opacity: 0.55; }
+    .char-clickable { cursor: pointer; border-radius: 3px; }
+    .char-clickable:hover { background: var(--accent-soft); color: var(--accent); }
+    .reading-cursor {
+      display: inline-block; width: 3px; height: 1.2em; background: var(--accent);
+      vertical-align: -0.18em; margin-left: 2px; animation: blink 0.7s infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    .slash-buzz {
+      display: inline-block; color: var(--amber); font-weight: 900; font-family: var(--font-mono);
+      padding: 0 3px; margin: 0 1px; background: var(--amber-soft); border: 1px solid var(--amber-border); border-radius: 4px; line-height: 1.15;
+    }
+    .slash-ideal {
+      display: inline-block; color: var(--emerald); font-weight: 900; font-family: var(--font-mono);
+      padding: 0 3px; margin: 0 1px; background: var(--emerald-soft); border: 1px solid var(--emerald-border); border-radius: 4px; line-height: 1.15;
+    }
+    .slash-legend {
+      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; padding-top: 10px;
+      border-top: 1px dashed var(--border-strong); font-size: 12px; color: var(--text-secondary);
+    }
+
+    .blind-indicator { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 0; color: var(--accent); text-align: center; }
+    .wave-bars { display: flex; align-items: flex-end; gap: 5px; height: 28px; }
+    .wave-bar { width: 5px; border-radius: 99px; background: var(--accent); animation: wavePulse 0.85s ease-in-out infinite; }
+    .wave-bar:nth-child(2) { animation-delay: 0.14s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.28s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.42s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.56s; }
+    @keyframes wavePulse { 0%, 100% { height: 7px; opacity: 0.4; } 50% { height: 28px; opacity: 1; } }
+
+    .action-row-dual { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+    .buzzer-btn {
+      width: 100%; padding: 16px 24px; border-radius: var(--radius-md); border: none;
+      background: var(--accent-gradient); color: #ffffff; font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      box-shadow: 0 6px 20px var(--accent-glow); transition: transform 0.08s;
+    }
+    .buzzer-btn:active { transform: scale(0.985); }
+    .buzzer-btn.secondary-action {
+      background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-strong); box-shadow: none;
+    }
+    .buzzer-btn .kbd { background: rgba(0, 0, 0, 0.24); border-color: rgba(255, 255, 255, 0.35); color: #ffffff; }
+    .buzzer-btn.secondary-action .kbd { background: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary); }
+
+    .answer-panel {
+      margin-top: 14px; padding: 18px 20px; border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong); background: var(--bg-elevated);
+    }
+    .answer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .answer-label { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; }
+    .answer-main { font-size: clamp(1.35rem, 2.6vw, 1.8rem); font-weight: 900; color: var(--text-primary); line-height: 1.3; margin-top: 2px; }
+
+    .buzz-metrics {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin: 12px 0; padding: 10px 12px; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 13px;
+    }
+    .notes-box {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 10px 12px; margin: 10px 0; display: flex; flex-direction: column; gap: 5px; font-size: 13px;
+    }
+    .note-line { display: flex; align-items: baseline; gap: 8px; }
+    .note-tag { font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 4px; flex-shrink: 0; }
+    .note-tag-ok { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .note-tag-tri { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .note-tag-ng { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+    .note-tag-en { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .note-tag-info { background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-strong); }
+
+    .memo-box { margin: 12px 0; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 10px 12px; }
+    .memo-box-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+    .memo-textarea {
+      width: 100%; min-height: 54px; resize: vertical; background: var(--bg-input);
+      border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; font-size: 13px; outline: none;
+    }
+    .memo-textarea:focus { border-color: var(--accent); }
+
+    .srs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+    .srs-btn {
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+      padding: 11px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg-card);
+    }
+    .srs-btn-title { font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 5px; }
+    .srs-btn-sub { font-size: 11px; color: var(--text-secondary); font-family: var(--font-mono); }
+    .srs-again { border-color: var(--rose-border); background: var(--rose-soft); color: var(--rose); }
+    .srs-hard { border-color: var(--amber-border); background: var(--amber-soft); color: var(--amber); }
+    .srs-good { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+    .srs-perfect { border-color: var(--emerald-border); background: var(--emerald-soft); color: var(--emerald); }
+
+    .kbd-hint-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px;
+      padding: 9px 12px; font-size: 12px; color: var(--text-secondary);
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    }
+    .kbd-hint-item { display: inline-flex; align-items: center; gap: 5px; }
+    .custom-queue-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent);
+      border-radius: var(--radius-sm); padding: 8px 12px; margin-bottom: 12px; font-size: 13px; font-weight: 700; gap: 8px;
+    }
+
+    /* Other Tabs */
+    .clause-front { color: var(--text-primary); background: var(--accent-soft); border-bottom: 2px solid var(--accent); padding: 1px 3px; border-radius: 3px; }
+    .clause-hidden {
+      display: inline-block; color: var(--text-muted); background: var(--bg-elevated);
+      border: 1px dashed var(--border-strong); border-radius: 6px; padding: 2px 12px; font-size: 0.84em; margin-left: 6px;
+    }
+    .cross-grid { display: flex; flex-direction: column; gap: 14px; }
+    .cross-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+    .cross-card-head {
+      padding: 12px 16px; background: var(--bg-elevated); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .cross-row { padding: 12px 16px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 140px 1fr; gap: 12px; align-items: start; }
+    .cross-row:first-child { border-top: none; }
+    .front-highlight { background: var(--accent-soft); border-bottom: 1px solid var(--accent-border); padding: 0 2px; border-radius: 3px; }
+
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 16px; }
+    .kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; }
+    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
+    .kpi-value { font-family: var(--font-mono); font-size: 22px; font-weight: 900; color: var(--text-primary); line-height: 1.15; }
+    .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+    .table-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+    .problem-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .problem-table th {
+      text-align: left; padding: 10px 12px; background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border); font-size: 11.5px; font-weight: 700; color: var(--text-secondary); white-space: nowrap;
+    }
+    .problem-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .problem-table tr:last-child td { border-bottom: none; }
+    .pagination {
+      display: flex; align-items: center; justify-content: space-between; padding: 12px 16px;
+      border-top: 1px solid var(--border); background: var(--bg-elevated); font-size: 12.5px; color: var(--text-secondary); flex-wrap: wrap; gap: 8px;
+    }
+
+    /* ============================================================
+       CSV Import & Data Management Modal
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      background: var(--bg-card); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg); width: 100%; max-width: 780px; max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-md);
+    }
+    .modal-header {
+      position: sticky; top: 0; z-index: 5; background: var(--bg-card);
+      padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-title { font-size: 16px; font-weight: 800; margin: 0; }
+    .modal-body { padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+
+    .dropzone {
+      position: relative; border: 2px dashed var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px 18px; text-align: center; background: var(--bg-input); transition: all 0.15s; width: 100%; max-width: 660px;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--accent-soft); }
+    .dropzone-native-overlay { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 2; }
+
+    .preview-stack { display: flex; flex-direction: column; gap: 12px; }
+    .preview-card {
+      background: var(--bg-elevated); border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .preview-controls-grid { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+    .preview-col-map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .preview-table {
+      width: 100%; border-collapse: collapse; font-size: 12px; background: var(--bg-card);
+      border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border);
+    }
+    .preview-table th, .preview-table td {
+      padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top;
+      max-width: 240px; overflow: hidden; text-overflow: ellipsis;
+    }
+    .preview-table th { background: var(--bg-elevated); color: var(--text-secondary); font-weight: 700; }
+
+    .cat-toggle-group { display: inline-flex; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 2px; gap: 2px; }
+    .cat-toggle-btn { border: none; background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 6px; }
+    .cat-toggle-btn.active-basic { background: rgba(37, 99, 235, 0.16); color: #2563eb; }
+    .cat-toggle-btn.active-hard { background: rgba(220, 38, 38, 0.16); color: #dc2626; }
+    html[data-theme="dark"] .cat-toggle-btn.active-basic { color: #7dd3fc; }
+    html[data-theme="dark"] .cat-toggle-btn.active-hard { color: #fdba74; }
+
+    .paste-panel { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .dataset-list { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; }
+    .dataset-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-input); font-size: 13px;
+    }
+
+    .feedback-option {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+      padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-strong);
+      background: var(--bg-input); color: var(--text-primary); text-decoration: none; transition: all 0.15s;
+    }
+    .feedback-option:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .feedback-option-icon { font-size: 22px; flex-shrink: 0; }
+    .feedback-option-title { font-size: 14px; font-weight: 800; display: block; }
+    .feedback-option-sub { font-size: 12px; color: var(--text-secondary); display: block; }
+    .app-footer {
+      max-width: 1080px; margin: 0 auto; padding: 0 16px 28px; text-align: center;
+      font-size: 12px; color: var(--text-muted);
+    }
+    .app-footer button { border: none; background: none; color: var(--accent); font-weight: 700; padding: 0; text-decoration: underline; }
+
+    .empty-state { text-align: center; padding: 40px 20px; color: var(--text-secondary); }
+    .empty-state h3 { margin: 0 0 8px; color: var(--text-primary); }
+
+    .toast-stack {
+      position: fixed; bottom: 20px; right: 20px; z-index: 80;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: calc(100vw - 32px);
+    }
+    .toast {
+      pointer-events: none; background: #0f172a; color: #f8fafc; border: 1px solid #334155;
+      padding: 11px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; box-shadow: var(--shadow-md);
+    }
+    .toast.success { background: #065f46; border-color: #10b981; color: #ecfdf5; }
+    .toast.error { background: #991b1b; border-color: #f43f5e; color: #fef2f2; }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .preview-controls-grid, .preview-col-map { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .brand-sub { display: none; }
+      .srs-grid { grid-template-columns: repeat(2, 1fr); }
+      .stage-card { padding: 15px; }
+      .question-box { padding: 16px; min-height: 120px; }
+      .cross-row, .action-row-dual { grid-template-columns: 1fr; gap: 6px; }
+      .problem-table thead { display: none; }
+      .problem-table tr { display: block; border-bottom: 1px solid var(--border); padding: 10px 12px; }
+      .problem-table td { display: block; border: none; padding: 3px 0; }
+    }
+
+    /* ============================================================
+       v1.1 見た目の調整: 影をやめて罫線で区切る / 問題文は明朝 / 押し込める早押しボタン
+       ============================================================ */
+    .mono { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .brand-icon {
+      border-radius: 7px; box-shadow: none; background: var(--accent); color: var(--accent-ink);
+      font-family: var(--font-serif); font-size: 19px; font-weight: 700;
+    }
+    .brand-title { letter-spacing: 0.02em; }
+    .mode-switcher { border-radius: 10px; }
+    .mode-btn { border-radius: 7px; }
+    .mode-btn .mode-count { border-radius: 4px; }
+
+    .nav-bar-wrap { background: var(--bg-card); }
+    .nav-tabs { padding: 0 16px; gap: 2px; }
+    .nav-tab { border: none; border-bottom: 2px solid transparent; border-radius: 0; padding: 10px 12px; }
+    .nav-tab:hover { background: transparent; }
+    .nav-tab.active { background: transparent; box-shadow: none; border-bottom-color: var(--accent); }
+
+    .badge { border-radius: 5px; padding: 2px 8px; }
+    .badge-basic { background: rgba(31, 79, 191, 0.10); color: #1f4fbf; border-color: rgba(31, 79, 191, 0.34); }
+    .badge-hard { background: rgba(207, 58, 31, 0.10); color: #cf3a1f; border-color: rgba(207, 58, 31, 0.36); }
+    html[data-theme="dark"] .badge-basic { color: #7aa7ff; background: rgba(122, 167, 255, 0.13); border-color: rgba(122, 167, 255, 0.42); }
+    html[data-theme="dark"] .badge-hard { color: #ff8f66; background: rgba(255, 143, 102, 0.14); border-color: rgba(255, 143, 102, 0.44); }
+    .cat-toggle-btn.active-basic { background: rgba(31, 79, 191, 0.14); color: #1f4fbf; }
+    .cat-toggle-btn.active-hard { background: rgba(207, 58, 31, 0.14); color: #cf3a1f; }
+    html[data-theme="dark"] .cat-toggle-btn.active-basic { color: #7aa7ff; }
+    html[data-theme="dark"] .cat-toggle-btn.active-hard { color: #ff8f66; }
+
+    .stage-card { padding: 22px 24px 26px; }
+    .progress-wrap { height: 6px; border: none; }
+    .question-box { background: transparent; border: none; padding: 10px 2px 14px; min-height: 168px; margin-bottom: 18px; }
+    .question-text {
+      font-family: var(--font-serif); font-weight: 600;
+      font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 2; letter-spacing: 0.03em;
+    }
+
+    .buzzer-btn {
+      background: var(--accent); color: var(--accent-ink); border-radius: 14px; min-height: 66px;
+      font-size: 19px; letter-spacing: 0.1em; box-shadow: 0 6px 0 var(--accent-deep); margin-bottom: 6px;
+      transition: transform 0.06s, box-shadow 0.06s; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    }
+    .buzzer-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--accent-deep); }
+    .buzzer-btn.secondary-action { background: var(--bg-card); box-shadow: 0 4px 0 var(--border-strong); letter-spacing: 0.04em; }
+    .buzzer-btn.secondary-action:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--border-strong); }
+    .buzzer-btn .kbd { background: transparent; border-color: currentColor; color: inherit; opacity: 0.75; }
+    .onboarding-cta { background: var(--accent); color: var(--accent-ink); box-shadow: 0 5px 0 var(--accent-deep); transition: transform 0.06s, box-shadow 0.06s; }
+    .onboarding-cta:hover { filter: none; }
+    .onboarding-cta:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--accent-deep); }
+
+    .answer-panel { background: var(--bg-input); }
+    .srs-btn { border-radius: var(--radius-md); min-height: 60px; justify-content: center; }
+    .kpi-value { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+    .toast { border-radius: var(--radius-md); }
+
+    @media (max-width: 680px) {
+      .stage-card { padding: 16px 16px 20px; }
+      .question-box { min-height: 150px; padding: 6px 0 10px; }
+      .stage-card > .buzzer-btn { position: sticky; bottom: 14px; z-index: 5; }
+      /* ヘッダーは「ロゴ＋操作」「モード切替」の2段に、絞り込みは2列に詰める */
+      .header-inner { padding: 8px 12px; }
+      .mode-switcher { order: 3; width: 100%; }
+      .mode-btn { flex: 1; justify-content: center; }
+      .filter-bar { padding: 10px; }
+      .filter-row .select-input { flex: 1 1 130px; min-width: 0 !important; }
+    }
+    .onboarding-card { padding: 44px 24px 32px; gap: 14px; }
+    .onboarding-title { font-family: var(--font-serif); font-weight: 700; font-size: clamp(1.5rem, 5vw, 2rem); letter-spacing: 0.04em; }
+    .onboarding-title span { display: inline-block; }
+    .onboarding-desc { font-size: 14px; margin-bottom: 8px; }
+    .onboard-drop { max-width: 420px; padding: 16px; }
+    .onboarding-privacy { margin: 10px 0 0; font-size: 12px; color: var(--text-muted); }
+    #loadSampleBtn { padding: 10px 16px; font-size: 13.5px; margin-top: 2px; }
+    .onboarding-browser-note {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--text-secondary); padding: 10px 14px;
+      border: 1px dashed var(--border-strong); border-radius: var(--radius-md);
+    }
+    .onboarding-browser-note span span { display: inline-block; }
+    .onboarding-details { font-size: 12.5px; color: var(--text-secondary); max-width: 460px; }
+    .onboarding-details summary { cursor: pointer; color: var(--text-muted); }
+    .onboarding-details div { margin-top: 6px; text-align: left; line-height: 1.7; }
+    /* 確認中は他の項目を隠し、確定ボタンを画面下に固定する */
+    .modal-body.previewing > :not(#importPreviewSection) { display: none; }
+    .import-action-bar {
+      position: sticky; bottom: 0; z-index: 4; display: flex; gap: 8px; margin: 14px -20px -24px; padding: 12px 20px;
+      background: var(--bg-card); border-top: 1px solid var(--border);
+    }
+    .import-action-bar .btn { padding: 13px 14px; font-size: 14px; }
+    .import-action-bar .btn-primary { flex: 1; font-size: 15px; font-weight: 900; }
+    .settings-group h3 { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--text-secondary); }
+    .settings-group + .settings-group { border-top: 1px solid var(--border); padding-top: 16px; }
+    .settings-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .settings-note { margin: 8px 0 0; font-size: 12.5px; color: var(--text-muted); }
+    .settings-group .tuner-grid { margin-bottom: 10px; }
+    .reveal-text { user-select: none; -webkit-user-select: none; }
+    .reveal-text .rc { opacity: 0; transition: opacity 0.1s ease-out; }
+    .reveal-text .rc.on { opacity: 1; }
+    .reveal-text .rc.cur { position: relative; }
+    .reveal-text .rc.cur::after {
+      content: ''; position: absolute; left: 100%; top: 0.08em; bottom: 0.08em; margin-left: 2px;
+      width: 3px; border-radius: 2px; background: var(--accent); animation: blink 0.7s infinite;
+    }
+    .progress-fill { transition: width 0.12s linear; }
+    .changelog-list { display: flex; flex-direction: column; gap: 16px; }
+    .changelog-entry { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+    .changelog-entry + .changelog-entry { border-top: 1px solid var(--border); padding-top: 14px; }
+    .changelog-head { display: flex; align-items: baseline; gap: 10px; font-size: 15px; }
+    .changelog-head span { font-size: 12px; color: var(--text-muted); }
+    /* 問題文中のスラッシュ: 幅を持たない目印にして、入れても行の折り返しが変わらないようにする */
+    .sl-mark { position: relative; }
+    .sl-mark::after {
+      content: ''; position: absolute; left: -1px; top: 0.02em; bottom: 0.02em; width: 4px;
+      border-radius: 2px; transform: skewX(-16deg); pointer-events: none;
+    }
+    .sl-mark.buzz::after { background: var(--amber); }
+    .sl-mark.ideal::after { background: var(--emerald); }
+    .sl-mark.ideal.both::after { left: 4px; }
+    .question-box { justify-content: flex-start; }
+    /* 1.00x は 0.70〜2.00 の範囲の約23%の位置。つまみの真下に来るように置く */
+    .rate-labels { position: relative; }
+    .rate-labels .rate-mid { position: absolute; left: calc(10px + (100% - 20px) * 0.2308); transform: translateX(-50%); }
+    .calib-box {
+      margin: 16px auto 0; max-width: 360px; padding: 12px 14px; border: 1px dashed var(--accent-border);
+      border-radius: var(--radius-md); font-size: 12.5px; display: flex; flex-direction: column; gap: 10px; align-items: center;
+    }
+    .syncwiz-status { font-size: 13.5px; font-weight: 700; text-align: center; min-height: 1.5em; }
+    .syncwiz-text { margin: 12px 0; padding: 16px 14px; min-height: 5.2em; background: var(--bg-elevated); border-radius: var(--radius-md); }
+    .syncwiz-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .syncwiz-choices .btn { padding: 14px 4px; font-weight: 700; }
+    .syncwiz-sub { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--text-muted); }
+    .inapp-notice {
+      margin-bottom: 12px; padding: 12px 14px; border: 1px solid var(--amber-border); background: var(--amber-soft);
+      border-radius: var(--radius-md); font-size: 13px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
+    }
+    .inapp-notice .inapp-sub { font-size: 12px; color: var(--text-secondary); }
+    .today-strip { margin: 16px auto 0; max-width: 340px; display: flex; flex-direction: column; gap: 7px; text-align: center; font-size: 13px; color: var(--text-secondary); }
+    .today-num { font-size: 30px; font-weight: 900; line-height: 1; color: var(--text-primary); font-variant-numeric: tabular-nums; margin-right: 3px; }
+    .today-sub { display: block; margin-top: 4px; font-size: 12px; color: var(--text-muted); }
+    .today-track { height: 6px; background: var(--bg-elevated); border-radius: 99px; overflow: hidden; }
+    .today-fill { height: 100%; background: var(--accent); border-radius: 99px; }
+    .today-streak { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); }
+
+    .daily-card { padding: 14px 16px 12px; margin-bottom: 16px; }
+    .daily-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 13.5px; margin-bottom: 8px; }
+    .daily-head span { font-size: 12px; color: var(--text-secondary); }
+    .daily-plot { position: relative; height: 116px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--border); }
+    .daily-col { flex: 1; height: 100%; padding: 0; border: none; background: transparent; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; z-index: 1; }
+    .daily-bar { display: block; width: 64%; max-width: 22px; background: var(--accent); border-radius: 4px 4px 0 0; opacity: 0.55; }
+    .daily-col.today .daily-bar, .daily-col.sel .daily-bar { opacity: 1; }
+    .daily-col.empty .daily-bar { background: var(--border-strong); border-radius: 1px; opacity: 1; }
+    .daily-val { font-size: 11px; font-weight: 700; color: var(--text-secondary); font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+    .daily-goal { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--border-strong); pointer-events: none; }
+    .daily-goal span { position: absolute; right: 0; top: -15px; font-size: 10.5px; color: var(--text-muted); background: var(--bg-card); padding-left: 4px; }
+    .daily-axis { display: flex; gap: 2px; margin-top: 4px; }
+    .daily-axis span { flex: 1; text-align: center; font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: visible; }
+    .daily-detail { margin-top: 8px; font-size: 12.5px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .daily-table { margin-top: 6px; font-size: 12px; color: var(--text-muted); }
+    .daily-table summary { cursor: pointer; }
+    .daily-table table { margin-top: 6px; border-collapse: collapse; width: 100%; color: var(--text-secondary); }
+    .daily-table th, .daily-table td { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+    .judge-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 4px; }
+    .judge-btn { min-height: 76px; gap: 6px; touch-action: manipulation; }
+    .judge-btn .srs-btn-title { font-size: 17px; font-weight: 900; }
+    .judge-btn .srs-btn-sub { font-family: var(--font-sans); font-size: 12px; }
+    @media (hover: none) {
+      .onboard-drop { display: none; }
+      .kbd-hint-bar, .buzzer-btn .kbd, .srs-btn .kbd { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reading-cursor, .wave-bar, .reveal-text .rc.cur::after { animation: none; }
+      .reveal-text .rc { transition: none; }
+      .buzzer-btn, .onboarding-cta { transition: none; }
+    }
+    /* ============================================================
+       QuizNote だけの追加スタイル（色と部品は QuizDojo のものを使う）
+       ============================================================ */
+    .quick-card { padding: 14px 16px; margin-bottom: 14px; }
+    .quick-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .quick-row .text-input { flex: 1 1 200px; min-width: 0; font-size: 15px; padding: 10px 12px; }
+    .quick-more { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .quick-more .text-input, .quick-more .textarea-input { width: 100%; }
+    .hint-line { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+    .hint-line.warn { color: var(--amber); font-weight: 700; }
+    .neta-list { display: flex; flex-direction: column; gap: 10px; }
+    .neta-card { padding: 13px 15px; }
+    .neta-head { display: flex; align-items: flex-start; gap: 8px; }
+    .neta-star { border: none; background: none; font-size: 18px; line-height: 1; padding: 2px; color: var(--text-muted); flex-shrink: 0; }
+    .neta-star.on { color: var(--amber); }
+    .neta-kw { font-weight: 900; font-size: 16px; line-height: 1.35; word-break: break-word; flex: 1; min-width: 0; }
+    .neta-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .neta-memo { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; margin-top: 8px; white-space: pre-wrap; word-break: break-word; }
+    .neta-q { font-family: var(--font-serif); font-size: 15.5px; line-height: 1.8; margin-top: 8px; word-break: break-word; }
+    .neta-a { font-size: 13.5px; font-weight: 800; color: var(--accent); margin-top: 4px; word-break: break-word; }
+    .neta-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
+    .neta-date { font-size: 11.5px; color: var(--text-muted); }
+    .neta-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .field-label { display: block; font-size: 12px; font-weight: 800; color: var(--text-secondary); margin-bottom: 5px; }
+    .desk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .desk-card { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .desk-card .text-input, .desk-card .textarea-input, .desk-card .select-input { width: 100%; }
+    .q-area { font-family: var(--font-serif); font-size: 17px !important; line-height: 1.85; padding: 12px 14px !important; resize: vertical; min-height: 150px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .meter { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 12.5px; color: var(--text-secondary); }
+    .meter b { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .check-list { display: flex; flex-direction: column; gap: 7px; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 12px; font-size: 13px; line-height: 1.55; }
+    .check-line { display: flex; gap: 8px; align-items: flex-start; }
+    .desk-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .section-note { font-size: 12.5px; color: var(--text-secondary); line-height: 1.7; }
+    @media (max-width: 680px) {
+      .desk-grid { grid-template-columns: 1fr; }
+      .header-inner { gap: 8px; }
+      .mode-switcher { order: 3; width: 100%; justify-content: space-between; }
+      .mode-btn { flex: 1; justify-content: center; padding: 6px 6px; }
+    }
+  </style>
+</head>
+<body data-mode="basic">
+  <header class="app-header">
+    <div class="header-top-accent"></div>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">種</div>
+        <div>
+          <span class="brand-title">QuizNote</span>
+          <span class="brand-sub">クイズのネタ帳・作問ノート</span>
+        </div>
+      </div>
+      <div class="mode-switcher" id="stageSwitcher" role="group" aria-label="段階の切り替え">
+        <button type="button" class="mode-btn active" data-stage="seed">💡 ネタ <span class="mode-count" id="countSeed">0</span></button>
+        <button type="button" class="mode-btn" data-stage="draft">✏️ 下書き <span class="mode-count" id="countDraft">0</span></button>
+        <button type="button" class="mode-btn" data-stage="done">✅ 完成 <span class="mode-count" id="countDone">0</span></button>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-sm" id="themeBtn" title="明るい画面と暗い画面を切り替える">🌙</button>
+        <button type="button" class="btn btn-primary btn-sm" id="openDataBtn">📂 データ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div id="inAppNotice" class="inapp-notice hidden">
+      <div><strong>LINEの中のブラウザで開いています。</strong>ここで書いたネタは、SafariやChromeで開いたときには引き継がれません。</div>
+      <a class="btn btn-primary btn-sm" id="inAppOpenLink" href="#">SafariやChromeで開く</a>
+      <div class="inapp-sub">開かないときは、画面のメニューから「ブラウザで開く」を選んでください。</div>
+    </div>
+
+    <!-- ネタ帳 -->
+    <section id="tab-list" class="tab-section">
+      <div class="card quick-card">
+        <div class="quick-row">
+          <input type="text" id="quickKw" class="text-input" placeholder="気になった言葉・答えになりそうなもの" autocomplete="off" enterkeyhint="done" />
+          <select id="quickGenre" class="select-input" aria-label="ジャンル"></select>
+          <button type="button" class="btn btn-primary" id="quickAddBtn">＋ 書きとめる</button>
+        </div>
+        <div id="quickMore" class="quick-more hidden">
+          <textarea id="quickMemo" class="textarea-input" rows="2" placeholder="メモ（何が面白いと思ったか、知った事実など）"></textarea>
+          <input type="text" id="quickSrc" class="text-input" placeholder="出典（本の名前、URL など）" autocomplete="off" />
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="hint-line" id="quickHint">Enter でも追加できます。</div>
+          <button type="button" class="btn btn-xs" id="quickMoreBtn" style="margin-top:8px;">メモと出典も書く</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-row">
+          <input type="text" id="searchInput" class="text-input" placeholder="言葉・メモ・問題文をさがす" style="flex:1; min-width:160px;" />
+          <select id="genreFilter" class="select-input" aria-label="ジャンルでしぼる"></select>
+        </div>
+      </div>
+      <div class="neta-list" id="netaList"></div>
+      <div style="text-align:center; margin-top:14px;"><button type="button" class="btn hidden" id="moreBtn">もっと見る</button></div>
+    </section>
+
+    <!-- 作問机 -->
+    <section id="tab-desk" class="tab-section hidden">
+      <div id="deskBody"></div>
+    </section>
+
+  </main>
+
+  <!-- データ -->
+  <div class="modal-backdrop" id="dataModal" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
+    <div class="modal-panel" style="max-width:600px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="dataModalTitle">書き出し・バックアップ</h2>
+        <button type="button" class="btn btn-sm" id="closeDataBtn">閉じる</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div style="font-size:13.5px; font-weight:800; margin-bottom:6px;">📤 完成した問題を書き出す</div>
+          <div class="section-note" id="exportNote"></div>
+          <label class="toggle-pill" style="margin:10px 0;"><input type="checkbox" id="exportDrafts" /> 下書きもふくめる</label>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="exportCsvBtn">CSVファイルで保存</button>
+          </div>
+          <div class="section-note" style="margin-top:8px;">CSVは「問題文, 答え」の2列です。QuizDojo の「📂 問題集」からそのまま読み込めます。</div>
+        </div>
+        <div style="border-top:1px solid var(--border); padding-top:14px;">
+          <div style="font-size:13.5px; font-weight:800; margin-bottom:8px;">💾 バックアップ（機種変更・PCとスマホの間の引っ越し）</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <button type="button" class="btn btn-sm" id="exportJsonBtn">全部をファイルに保存</button>
+            <label for="jsonFileInput" class="btn btn-sm" style="cursor:pointer;">ファイルから戻す
+              <input type="file" id="jsonFileInput" class="sr-file-input" accept=".json,application/json" />
+            </label>
+          </div>
+          <div id="restoreConfirm" class="hidden" style="margin-top:10px; background:var(--rose-soft); border:1px solid var(--rose-border); border-radius:var(--radius-sm); padding:10px 12px; font-size:13px;">
+            <div id="restoreConfirmText" style="margin-bottom:8px;"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-danger btn-sm" id="restoreReplaceBtn">今のネタを消して置きかえる</button>
+              <button type="button" class="btn btn-sm" id="restoreMergeBtn">今のネタに足す</button>
+              <button type="button" class="btn btn-sm" id="restoreCancelBtn">やめる</button>
+            </div>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border); padding-top:14px;">
+          <div style="font-size:13.5px; font-weight:800; margin-bottom:8px;">🌱 ためしに使う</div>
+          <button type="button" class="btn btn-sm" id="sampleBtn">サンプルのネタを3つ入れる</button>
+        </div>
+        <div style="border-top:1px solid var(--border); padding-top:14px;">
+          <div style="font-size:13.5px; font-weight:800; margin-bottom:8px; color:var(--rose);">⚠️ 全部消す</div>
+          <button type="button" class="btn btn-danger btn-sm" id="resetBtn">ネタ・下書き・完成をすべて削除</button>
+        </div>
+        <div class="section-note">書いた内容は、このブラウザの中だけに保存されます。外には送られません。ブラウザのデータを消すと一緒に消えるので、ときどきバックアップをとってください。</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    QuizDojo と同じ作者のネタ帳です
+    <div id="installRow" class="hidden" style="margin-top:10px;"><button type="button" id="installAppBtn">📲 アプリとしてインストール</button></div>
+    <div style="margin-top:6px;">作：sylow</div>
+  </footer>
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script>
+  (function () {
+    'use strict';
+    const STORAGE_KEY = 'quiz_neta_v1';
+    const GENRES = ['未分類', '言葉・文学', '歴史', '地理', '社会', '科学', '芸術', 'スポーツ', '芸能', '漫画・アニメ・ゲーム', '生活・雑学'];
+    const STAGES = { seed: { label: 'ネタ', mode: 'basic' }, draft: { label: '下書き', mode: 'hard' }, done: { label: '完成', mode: 'all' } };
+    const PAGE = 30;
+    // 問題文に差しこめる「型」
+    const SNIPPETS = ['といえば何でしょう？', 'を何というでしょう？', 'は誰でしょう？', 'はどこでしょう？', 'ですが、', 'ことから名前がついた、'];
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const uid = () => 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const now = () => Date.now();
+
+    const state = {
+      items: [],           // { id, kw, memo, src, genre, stage, q, a, yomi, verified, star, created, updated }
+      theme: null,         // 'light' | 'dark'
+      stage: 'seed',       // 見ている段階
+      tab: 'list',
+      currentId: null,     // 作問机で開いているもの
+      shown: PAGE,
+      pendingRestore: null
+    };
+
+    // ---------- 保存と読み込み ----------
+    function cleanItem(x) {
+      if (!x || typeof x !== 'object') return null;
+      const str = (v, n) => (typeof v === 'string' ? v : '').slice(0, n);
+      const it = {
+        id: /^[A-Za-z0-9_-]{1,40}$/.test(x.id) ? x.id : uid(),
+        kw: str(x.kw, 200), memo: str(x.memo, 4000), src: str(x.src, 1000),
+        genre: GENRES.includes(x.genre) ? x.genre : GENRES[0],
+        stage: STAGES[x.stage] ? x.stage : 'seed',
+        q: str(x.q, 4000), a: str(x.a, 300), yomi: str(x.yomi, 300),
+        verified: x.verified === true, star: x.star === true,
+        created: Number.isFinite(x.created) ? x.created : now(),
+        updated: Number.isFinite(x.updated) ? x.updated : now()
+      };
+      return (it.kw || it.memo || it.q || it.a) ? it : null;
+    }
+    function load() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && Array.isArray(saved.items)) state.items = saved.items.map(cleanItem).filter(Boolean);
+        if (saved && (saved.theme === 'light' || saved.theme === 'dark')) state.theme = saved.theme;
+      } catch (e) { /* こわれていたら空から始める */ }
+      if (!state.theme) state.theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    function save() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, items: state.items, theme: state.theme })); return true; }
+      catch (e) { toast('保存できませんでした。ブラウザの空き容量を確認してください', 'error'); return false; }
+    }
+    function toast(msg, type) {
+      const el = document.createElement('div');
+      el.className = 'toast ' + (type || 'info');
+      el.textContent = msg;
+      $('toastStack').innerHTML = '';
+      $('toastStack').appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.2s'; setTimeout(() => el.remove(), 220); }, 2000);
+    }
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      $('themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      $('themeColorMeta').setAttribute('content', state.theme === 'dark' ? '#151d31' : '#ffffff');
+    }
+    const byId = id => state.items.find(x => x.id === id);
+    const norm = s => String(s || '').replace(/[\s　]/g, '').toLowerCase();
+    const fmtDate = t => { const d = new Date(t); return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`; };
+
+    // ---------- 共通の表示 ----------
+    function renderCounts() {
+      const c = { seed: 0, draft: 0, done: 0 };
+      state.items.forEach(x => { c[x.stage] += 1; });
+      $('countSeed').textContent = c.seed; $('countDraft').textContent = c.draft; $('countDone').textContent = c.done;
+      return c;
+    }
+    function setStage(stage) {
+      state.stage = stage; state.shown = PAGE;
+      document.body.setAttribute('data-mode', STAGES[stage].mode);
+      document.querySelectorAll('#stageSwitcher .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.stage === stage));
+      renderList();
+    }
+    function switchTab(tab) {
+      state.tab = tab;
+      ['list', 'desk'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== tab));
+      if (tab !== 'desk') {
+        document.body.setAttribute('data-mode', STAGES[state.stage].mode);
+        document.querySelectorAll('#stageSwitcher .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.stage === state.stage));
+      }
+      if (tab === 'list') renderList();
+      if (tab === 'desk') renderDesk();
+      window.scrollTo(0, 0);
+    }
+    function genreOptions(sel, withAll) {
+      return (withAll ? '<option value="all">全ジャンル</option>' : '') + GENRES.map(g => `<option value="${esc(g)}"${g === sel ? ' selected' : ''}>${esc(g)}</option>`).join('');
+    }
+
+    // ---------- ネタ帳 ----------
+    function filteredItems() {
+      const q = norm($('searchInput').value), g = $('genreFilter').value;
+      let list = state.items.filter(x => x.stage === state.stage && (g === 'all' || x.genre === g)
+        && (!q || norm([x.kw, x.memo, x.q, x.a, x.yomi, x.src].join(' ')).includes(q)));
+      list.sort((a, b) => ((b.star ? 1 : 0) - (a.star ? 1 : 0)) || (b.created - a.created));   // ★が先、あとは新しい順
+      return list;
+    }
+    function cardHtml(x) {
+      const badges = [`<span class="badge badge-source">${esc(x.genre)}</span>`];
+      if (x.verified) badges.push('<span class="badge badge-emerald">裏取りずみ</span>');
+      else if (x.stage !== 'seed') badges.push('<span class="badge badge-amber">裏取りまだ</span>');
+      if (x.src) badges.push('<span class="badge badge-accent">出典あり</span>');
+      const title = x.stage === 'seed' ? (x.kw || '（言葉なし）') : (x.a || x.kw || '（答えなし）');
+      const body = x.stage === 'seed'
+        ? (x.memo ? `<div class="neta-memo">${esc(x.memo)}</div>` : '')
+        : (x.q ? `<div class="neta-q">${esc(x.q)}</div>` : '<div class="neta-memo">（問題文はまだありません）</div>');
+      const main = x.stage === 'seed' ? '✏️ 問題にする' : (x.stage === 'draft' ? '✏️ 続きを書く' : '✏️ 直す');
+      return `<div class="card neta-card" data-id="${x.id}">
+        <div class="neta-head">
+          <button type="button" class="neta-star${x.star ? ' on' : ''}" data-act="star" aria-label="★をつける" aria-pressed="${x.star}">${x.star ? '★' : '☆'}</button>
+          <div class="neta-kw">${x.stage === 'seed' ? '' : '<span style="font-size:12px; color:var(--text-muted); font-weight:700;">答え　</span>'}${esc(title)}</div>
+        </div>
+        ${body}
+        <div class="neta-badges">${badges.join('')}</div>
+        <div class="neta-foot">
+          <span class="neta-date">${fmtDate(x.created)}</span>
+          <div class="neta-actions">
+            <button type="button" class="btn btn-soft btn-sm" data-act="open">${main}</button>
+            <button type="button" class="btn btn-danger btn-sm" data-act="del">削除</button>
+          </div>
+        </div>
+      </div>`;
+    }
+    function renderList() {
+      renderCounts();
+      const list = filteredItems(), box = $('netaList');
+      if (!list.length) {
+        const empty = !state.items.length;
+        const msg = empty ? ['まだ何も書いていません', '気になった言葉を、上の欄に1つ書いてみてください。ためしに使うなら、右上の「📂 データ」からサンプルを入れられます。']
+          : state.stage === 'seed' ? ['ネタはありません', '上の欄から書きとめるか、しぼりこみを変えてみてください。']
+          : state.stage === 'draft' ? ['下書きはありません', 'ネタの「問題にする」を押すと、ここにたまっていきます。']
+          : ['完成した問題はありません', '問題を書いて「完成にする」を押すと、ここに並びます。'];
+        box.innerHTML = `<div class="card"><div class="empty-state"><h3>${msg[0]}</h3><p>${msg[1]}</p></div></div>`;
+      } else {
+        box.innerHTML = list.slice(0, state.shown).map(cardHtml).join('');
+      }
+      $('moreBtn').classList.toggle('hidden', list.length <= state.shown);
+      $('moreBtn').textContent = `もっと見る（あと ${Math.max(0, list.length - state.shown)} 件）`;
+    }
+    function quickAdd() {
+      const kw = $('quickKw').value.trim(), memo = $('quickMemo').value.trim(), src = $('quickSrc').value.trim();
+      if (!kw && !memo) { toast('言葉かメモを書いてください', 'error'); $('quickKw').focus(); return; }
+      state.items.push(cleanItem({ id: uid(), kw, memo, src, genre: $('quickGenre').value, stage: 'seed', created: now(), updated: now() }));
+      if (!save()) { state.items.pop(); return; }
+      $('quickKw').value = ''; $('quickMemo').value = ''; $('quickSrc').value = '';
+      updateQuickHint();
+      if (state.stage !== 'seed') setStage('seed'); else renderList();
+      toast('書きとめました', 'success');
+      $('quickKw').focus();
+    }
+    function updateQuickHint() {
+      const kw = norm($('quickKw').value), hint = $('quickHint');
+      const same = kw ? state.items.filter(x => norm(x.kw) === kw || norm(x.a) === kw) : [];
+      hint.classList.toggle('warn', same.length > 0);
+      hint.textContent = same.length ? `同じ言葉がもう ${same.length} 件あります（${same.map(x => STAGES[x.stage].label).join('・')}）。` : 'Enter でも追加できます。';
+    }
+    function deleteItem(id) {
+      const x = byId(id);
+      if (!x) return;
+      if (!window.confirm(`「${x.kw || x.a || 'このネタ'}」を削除します。元に戻せません。`)) return;
+      state.items = state.items.filter(y => y.id !== id);
+      if (state.currentId === id) state.currentId = null;
+      save(); renderList();
+    }
+    function openDesk(id) {
+      const x = byId(id);
+      if (!x) return;
+      if (x.stage === 'seed') {            // 問題にし始めたら下書きへ
+        x.stage = 'draft'; if (!x.a) x.a = x.kw; x.updated = now(); save();
+      }
+      state.currentId = id;
+      switchTab('desk');
+    }
+
+    // ---------- 作問机 ----------
+    function checksHtml(x) {
+      const lines = [], q = norm(x.q), a = norm(x.a);
+      const add = (cls, tag, text) => lines.push(`<div class="check-line"><span class="note-tag ${cls}">${tag}</span><span>${text}</span></div>`);
+      if (!q) add('note-tag-info', 'まだ', '問題文を書くと、ここでチェックします。');
+      else {
+        if (!a) add('note-tag-tri', '注意', '答えが空です。');
+        else if (q.includes(a)) add('note-tag-ng', '要確認', '問題文の中に、答えがそのまま入っています。');
+        else add('note-tag-ok', 'OK', '問題文に答えは入っていません。');
+        if (/[？?]$/.test(x.q.trim()) || /(でしょう|何|誰|どこ|いつ|ですか|ますか)[。]?$/.test(x.q.trim())) add('note-tag-ok', 'OK', '問いの形で終わっています。');
+        else add('note-tag-tri', '注意', '問いの形（〜でしょう？）で終わっていないようです。');
+      }
+      if (a) {
+        const same = state.items.filter(y => y.id !== x.id && y.stage !== 'seed' && norm(y.a) === a);
+        if (same.length) add('note-tag-en', '同じ答え', `同じ答えの問題がほかに ${same.length} 件あります。切り口がかぶっていないか見てみてください。`);
+      }
+      if (x.a && !x.yomi) add('note-tag-info', 'メモ', '読みを入れておくと、読み上げや正誤判定のときに迷いません。');
+      add(x.verified ? 'note-tag-ok' : 'note-tag-tri', x.verified ? 'OK' : '注意', x.verified ? '裏取りずみです。' : '裏取りがまだです。出典を確かめたら、下のチェックを入れてください。');
+      return lines.join('');
+    }
+    function meterHtml(x) {
+      const n = x.q.replace(/\s/g, '').length;
+      const kind = n === 0 ? '' : n <= 45 ? '短め' : n <= 85 ? '標準' : '長め';
+      return `<span>文字数 <b>${n}</b> 字</span><span>読み上げ 約 <b>${n ? Math.max(1, Math.round(n / 7)) : 0}</b> 秒</span>${kind ? `<span class="badge badge-source">${kind}</span>` : ''}`;
+    }
+    function renderDesk() {
+      const x = byId(state.currentId), box = $('deskBody');
+      if (!x) { switchTab('list'); return; }
+      document.body.setAttribute('data-mode', STAGES[x.stage].mode);   // 机の色と上の切り替えは、開いている問題の段階に合わせる
+      document.querySelectorAll('#stageSwitcher .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.stage === x.stage));
+      const canSpeak = 'speechSynthesis' in window;
+      box.innerHTML = `<div style="margin-bottom:10px;"><button type="button" class="btn btn-sm" id="dBackBtn">← 一覧に戻る</button></div>
+      <div class="card desk-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <span class="badge badge-accent" id="deskStageBadge">${STAGES[x.stage].label}</span>
+            <span class="neta-date">${fmtDate(x.created)} に書きとめ</span>
+          </div>
+          <span class="neta-date" id="deskSaved">書くたびに自動で保存されます</span>
+        </div>
+        <div class="memo-box" style="margin:0;">
+          <div class="memo-box-head"><span>💡 元のネタ</span></div>
+          <div class="desk-grid">
+            <div><label class="field-label" for="dKw">言葉</label><input type="text" id="dKw" class="text-input" value="${esc(x.kw)}" autocomplete="off" /></div>
+            <div><label class="field-label" for="dGenre">ジャンル</label><select id="dGenre" class="select-input">${genreOptions(x.genre)}</select></div>
+          </div>
+          <div style="margin-top:10px;"><label class="field-label" for="dMemo">メモ</label><textarea id="dMemo" class="textarea-input" rows="2">${esc(x.memo)}</textarea></div>
+          <div style="margin-top:10px;"><label class="field-label" for="dSrc">出典</label><input type="text" id="dSrc" class="text-input" value="${esc(x.src)}" autocomplete="off" placeholder="本の名前、URL など" /></div>
+        </div>
+        <div>
+          <label class="field-label" for="dQ">問題文</label>
+          <textarea id="dQ" class="textarea-input q-area" placeholder="ここに問題文を書きます">${esc(x.q)}</textarea>
+          <div class="chip-row" style="margin-top:8px;">${SNIPPETS.map((s, i) => `<button type="button" class="btn btn-xs" data-snip="${i}">${esc(s)}</button>`).join('')}</div>
+          <div class="meter" id="dMeter" style="margin-top:10px;">${meterHtml(x)}</div>
+        </div>
+        <div class="desk-grid">
+          <div><label class="field-label" for="dA">答え</label><input type="text" id="dA" class="text-input" value="${esc(x.a)}" autocomplete="off" /></div>
+          <div><label class="field-label" for="dYomi">読み（ひらがな）</label><input type="text" id="dYomi" class="text-input" value="${esc(x.yomi)}" autocomplete="off" /></div>
+        </div>
+        <div class="check-list" id="dChecks">${checksHtml(x)}</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <label class="toggle-pill${x.verified ? ' active' : ''}" id="dVerifiedPill"><input type="checkbox" id="dVerified"${x.verified ? ' checked' : ''} /> 裏取りした</label>
+          ${canSpeak ? '<button type="button" class="btn btn-sm" id="dSpeakBtn">🔊 読み上げてみる</button>' : ''}
+        </div>
+        <div class="desk-actions">
+          <button type="button" class="btn" id="dToSeedBtn">ネタに戻す</button>
+          ${x.stage === 'done' ? '<button type="button" class="btn" id="dToDraftBtn">下書きに戻す</button>' : '<button type="button" class="btn btn-primary" id="dDoneBtn">✅ 完成にする</button>'}
+        </div>
+      </div>`;
+      $('dBackBtn').addEventListener('click', () => { state.currentId = null; setStage(x.stage); switchTab('list'); });
+      const bind = (id, key) => $(id).addEventListener('input', () => { x[key] = $(id).value; touch(); });
+      function touch() {
+        x.updated = now();
+        if (save()) $('deskSaved').textContent = '保存しました';
+        $('dMeter').innerHTML = meterHtml(x); $('dChecks').innerHTML = checksHtml(x);
+      }
+      bind('dKw', 'kw'); bind('dMemo', 'memo'); bind('dSrc', 'src'); bind('dQ', 'q'); bind('dA', 'a'); bind('dYomi', 'yomi');
+      $('dGenre').addEventListener('change', () => { x.genre = $('dGenre').value; touch(); });
+      $('dVerified').addEventListener('change', () => { x.verified = $('dVerified').checked; $('dVerifiedPill').classList.toggle('active', x.verified); touch(); });
+      box.querySelectorAll('[data-snip]').forEach(b => b.addEventListener('click', () => {
+        const ta = $('dQ'), s = SNIPPETS[parseInt(b.dataset.snip, 10)];
+        const st = ta.selectionStart == null ? ta.value.length : ta.selectionStart, en = ta.selectionEnd == null ? st : ta.selectionEnd;
+        ta.value = ta.value.slice(0, st) + s + ta.value.slice(en);
+        ta.focus(); ta.selectionStart = ta.selectionEnd = st + s.length;
+        x.q = ta.value; touch();
+      }));
+      if (canSpeak) $('dSpeakBtn').addEventListener('click', () => {
+        if (!x.q.trim()) { toast('問題文がまだありません', 'error'); return; }
+        try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(x.q); u.lang = 'ja-JP'; window.speechSynthesis.speak(u); }
+        catch (e) { toast('この端末では読み上げが使えません', 'error'); }
+      });
+      const move = (stage, msg) => { x.stage = stage; x.updated = now(); save(); renderCounts(); toast(msg, 'success'); };
+      $('dToSeedBtn').addEventListener('click', () => { move('seed', 'ネタに戻しました'); state.currentId = null; setStage('seed'); switchTab('list'); });
+      if ($('dDoneBtn')) $('dDoneBtn').addEventListener('click', () => {
+        if (!x.q.trim() || !x.a.trim()) { toast('問題文と答えを書いてから完成にできます', 'error'); return; }
+        move('done', '完成にしました'); state.currentId = null; setStage('done'); switchTab('list');
+      });
+      if ($('dToDraftBtn')) $('dToDraftBtn').addEventListener('click', () => { move('draft', '下書きに戻しました'); renderDesk(); });
+      window.scrollTo(0, 0);
+    }
+
+    // ---------- 書き出し・バックアップ ----------
+    function download(name, text, type) {
+      const blob = new Blob([text], { type }), url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+    const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`; };
+    function exportRows() {
+      const withDrafts = $('exportDrafts').checked;
+      return state.items.filter(x => (x.stage === 'done' || (withDrafts && x.stage === 'draft')) && x.q.trim() && x.a.trim())
+        .sort((a, b) => a.created - b.created).map(x => [x.q.trim().replace(/\s*\n\s*/g, ' '), x.a.trim()]);
+    }
+    function renderExportNote() {
+      const n = exportRows().length;
+      $('exportNote').textContent = n ? `書き出せる問題：${n} 問` : '書き出せる問題がまだありません（問題文と答えがそろった「完成」が対象です）。';
+      $('exportCsvBtn').disabled = !n;
+    }
+    const SAMPLES = [
+      { kw: '金平糖', memo: '語源はポルトガル語の「コンフェイト」。作るのに2週間くらいかかるらしい（要確認）', genre: '生活・雑学', stage: 'seed' },
+      { kw: 'ハシビロコウ', memo: '動かない鳥。学名は「クジラ頭の王様」という意味', genre: '科学', stage: 'seed' },
+      { kw: 'エベレスト', memo: '国によって呼び名がちがう', genre: '地理', stage: 'draft', q: 'ネパール語では「サガルマータ」、チベット語では「チョモランマ」と呼ばれる、世界で最も高い山は何でしょう？', a: 'エベレスト', yomi: 'えべれすと' }
+    ];
+
+    // ---------- 起動 ----------
+    function init() {
+      load(); applyTheme();
+      $('quickGenre').innerHTML = genreOptions(GENRES[0]);
+      $('genreFilter').innerHTML = genreOptions('all', true);
+      document.body.setAttribute('data-mode', STAGES[state.stage].mode);
+      renderList();
+
+      $('themeBtn').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save(); });
+      document.querySelectorAll('#stageSwitcher .mode-btn').forEach(b => b.addEventListener('click', () => { setStage(b.dataset.stage); if (state.tab !== 'list') switchTab('list'); }));
+      $('quickAddBtn').addEventListener('click', quickAdd);
+      $('quickKw').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); quickAdd(); } });
+      $('quickKw').addEventListener('input', updateQuickHint);
+      $('quickMoreBtn').addEventListener('click', () => {
+        const open = $('quickMore').classList.toggle('hidden');
+        $('quickMoreBtn').textContent = open ? 'メモと出典も書く' : 'メモと出典をしまう';
+      });
+      ['searchInput', 'genreFilter'].forEach(id => $(id).addEventListener(id === 'searchInput' ? 'input' : 'change', () => { state.shown = PAGE; renderList(); }));
+      $('moreBtn').addEventListener('click', () => { state.shown += PAGE; renderList(); });
+      $('netaList').addEventListener('click', e => {
+        const btn = e.target.closest('[data-act]'), card = e.target.closest('.neta-card');
+        if (!btn || !card) return;
+        const id = card.dataset.id, x = byId(id);
+        if (!x) return;
+        if (btn.dataset.act === 'star') { x.star = !x.star; save(); renderList(); }
+        if (btn.dataset.act === 'open') openDesk(id);
+        if (btn.dataset.act === 'del') deleteItem(id);
+      });
+
+      const modal = $('dataModal');
+      const closeModal = () => { modal.classList.remove('open'); $('restoreConfirm').classList.add('hidden'); state.pendingRestore = null; };
+      $('openDataBtn').addEventListener('click', () => { renderExportNote(); modal.classList.add('open'); });
+      $('closeDataBtn').addEventListener('click', closeModal);
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+      $('exportDrafts').addEventListener('change', renderExportNote);
+      $('exportCsvBtn').addEventListener('click', () => {
+        const cell = s => '"' + s.replace(/"/g, '""') + '"';
+        download(`quiznote_${stamp()}.csv`, '﻿' + exportRows().map(r => r.map(cell).join(',')).join('\r\n') + '\r\n', 'text/csv');
+        toast('CSVを保存しました', 'success');
+      });
+      $('exportJsonBtn').addEventListener('click', () => {
+        download(`quiznote_backup_${stamp()}.json`, JSON.stringify({ app: 'quiznote', v: 1, items: state.items }, null, 1), 'application/json');
+        toast('バックアップを保存しました', 'success');
+      });
+      $('jsonFileInput').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const data = JSON.parse(String(r.result));
+            const items = (data && Array.isArray(data.items) ? data.items : []).map(cleanItem).filter(Boolean);
+            if (!items.length) throw new Error('empty');
+            state.pendingRestore = items;
+            $('restoreConfirmText').textContent = `ファイルには ${items.length} 件あります。今は ${state.items.length} 件です。どうしますか？`;
+            $('restoreConfirm').classList.remove('hidden');
+          } catch (err) { toast('このファイルは読み込めませんでした', 'error'); }
+        };
+        r.onerror = () => toast('ファイルを読めませんでした', 'error');
+        r.readAsText(f);
+      });
+      const finishRestore = replace => {
+        if (!state.pendingRestore) return;
+        const incoming = state.pendingRestore;
+        if (replace) state.items = incoming;
+        else { const have = new Set(state.items.map(x => x.id)); incoming.forEach(x => { if (have.has(x.id)) x.id = uid(); state.items.push(x); }); }
+        state.currentId = null;
+        save(); closeModal(); renderList(); toast(`${incoming.length} 件を読み込みました`, 'success');
+      };
+      $('restoreReplaceBtn').addEventListener('click', () => finishRestore(true));
+      $('restoreMergeBtn').addEventListener('click', () => finishRestore(false));
+      $('restoreCancelBtn').addEventListener('click', () => { state.pendingRestore = null; $('restoreConfirm').classList.add('hidden'); });
+      $('sampleBtn').addEventListener('click', () => {
+        SAMPLES.forEach((s, i) => state.items.push(cleanItem(Object.assign({ id: uid(), created: now() - (3 - i) * 86400000 * 4, updated: now() }, s))));
+        save(); closeModal(); renderList(); toast('サンプルを3つ入れました', 'success');
+      });
+      $('resetBtn').addEventListener('click', () => {
+        if (!state.items.length) { toast('消すものがありません'); return; }
+        if (!window.confirm(`ネタ・下書き・完成の ${state.items.length} 件をすべて削除します。元に戻せません。`)) return;
+        state.items = []; state.currentId = null; save(); closeModal(); renderList(); toast('すべて削除しました', 'success');
+      });
+
+      // ホーム画面に追加（対応しているブラウザだけボタンを出す）。オフラインでも開けるようにする
+      let installEvt = null;
+      window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('installRow').classList.remove('hidden'); });
+      $('installAppBtn').addEventListener('click', () => { if (installEvt) { installEvt.prompt(); installEvt = null; $('installRow').classList.add('hidden'); } });
+      if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+      // LINE の中のブラウザでは、保存先が別になることを知らせる
+      if (/Line\//i.test(navigator.userAgent)) {
+        $('inAppNotice').classList.remove('hidden');
+        const u = new URL(location.href); u.searchParams.set('openExternalBrowser', '1'); $('inAppOpenLink').href = u.toString();
+      }
+    }
+    init();
+  })();
+  </script>
+</body>
+</html>
