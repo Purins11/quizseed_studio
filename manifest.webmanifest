@@ -1,7 +1,7 @@
 {
-  "name": "QuizNote",
-  "short_name": "QuizNote",
-  "description": "クイズのネタを書きとめて、問題に育てるためのネタ帳。データは端末の中だけに保存されます。",
+  "name": "QuizSeed Studio",
+  "short_name": "QuizSeed",
+  "description": "クイズのネタを書きとめて、問題に育てるための作問ネタ帳。データは端末の中だけに保存されます。",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
