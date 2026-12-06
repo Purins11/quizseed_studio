@@ -202,18 +202,18 @@
           <!-- エディタ上部バー（モバイル戻る・ステータス育成ピル・操作） -->
           <div class="px-5 py-3.5 bg-stone-50/80 border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
-              <button id="btn-mobile-back" type="button" class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-stone-200 text-xs font-semibold text-stone-700">
+              <button id="btn-mobile-back" type="button" class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-stone-200 text-xs font-semibold whitespace-nowrap text-stone-700">
                 ← 一覧へ
               </button>
               <!-- ステータス育成ステップ -->
               <div id="editor-status-pills" class="inline-flex items-center bg-white border border-stone-200 rounded-xl p-1 gap-0.5">
-                <button type="button" data-set-status="seed" class="ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">🌱 種</button>
+                <button type="button" data-set-status="seed" class="ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition">🌱 種</button>
                 <span class="text-stone-300 text-[10px] select-none">▶</span>
-                <button type="button" data-set-status="research" class="ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">🔍 調査</button>
+                <button type="button" data-set-status="research" class="ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition">🔍 調査</button>
                 <span class="text-stone-300 text-[10px] select-none">▶</span>
-                <button type="button" data-set-status="drafting" class="ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">✍️ 執筆</button>
+                <button type="button" data-set-status="drafting" class="ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition">✍️ 執筆</button>
                 <span class="text-stone-300 text-[10px] select-none">▶</span>
-                <button type="button" data-set-status="done" class="ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">✅ 完成</button>
+                <button type="button" data-set-status="done" class="ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition">✅ 完成</button>
               </div>
             </div>
 
@@ -279,23 +279,9 @@
                 <button type="button" data-search-engine="wiki_en" class="search-link-btn px-2.5 py-1 rounded-lg bg-white border border-indigo-200/80 text-xs font-semibold text-stone-700 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition">English Wiki</button>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-stone-600 mb-1">許容解答（別解）</label>
-                  <input id="ed-alt-answers" type="text" placeholder="別解・別表記" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-stone-600 mb-1">きっかけ・出典メモ</label>
-                  <input id="ed-trigger" type="text" placeholder="どこで聞いたか・思いついた理由" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                </div>
-              </div>
+              
 
-              <!-- タグ -->
-              <div>
-                <label class="block text-xs font-bold text-stone-600 mb-1">タグ <span class="font-normal text-stone-400">（スペースまたはカンマ区切り）</span></label>
-                <input id="ed-tags" type="text" placeholder="タグ" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                <div id="ed-quick-tags" class="flex flex-wrap gap-1.5 mt-1.5"></div>
-              </div>
+              
             </div>
 
             <hr class="border-stone-200" />
@@ -309,10 +295,7 @@
                 <span class="text-[11px] text-stone-400">事実・フック・数字・由来などを箇条書きでストック → ③の問題文の材料になります</span>
               </div>
               <textarea id="ed-elements" rows="4" placeholder="事実・フック・数字・由来などを箇条書きで" class="w-full rounded-xl border border-stone-200 bg-amber-50/30 focus:bg-white px-3.5 py-2.5 text-sm leading-relaxed text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-              <div>
-                <label class="block text-xs font-bold text-stone-600 mb-1">関連語・ダミー候補（パラレル作問のヒント）</label>
-                <input id="ed-related" type="text" placeholder="関連語・ダミー候補" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              </div>
+              
             </div>
 
             <hr class="border-stone-200" />
@@ -350,8 +333,36 @@
                 <button type="button" data-ending="はどこでしょう？" class="ending-btn px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-medium text-stone-700 transition">〜はどこでしょう？</button>
               </div>
 
-              <!-- 解説・ファクトチェック用URL -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              
+            </div>
+
+            <hr class="border-stone-200" />
+
+            <!-- 詳細（あとでOK） -->
+            <details class="group">
+              <summary class="cursor-pointer text-sm font-bold text-stone-700 flex flex-wrap items-center gap-1.5 select-none list-none">
+                <span>詳細（あとでOK）</span>
+                <span class="text-[11px] font-normal text-stone-400">別解・きっかけ・タグ・関連語・解説・参照URLは、書きたいときにここから</span>
+              </summary>
+              <div class="space-y-4 pt-4">
+<div>
+                  <label class="block text-xs font-bold text-stone-600 mb-1">許容解答（別解）</label>
+                  <input id="ed-alt-answers" type="text" placeholder="別解・別表記" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+<div>
+                  <label class="block text-xs font-bold text-stone-600 mb-1">きっかけ・出典メモ</label>
+                  <input id="ed-trigger" type="text" placeholder="どこで聞いたか・思いついた理由" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+<div>
+                <label class="block text-xs font-bold text-stone-600 mb-1">タグ <span class="font-normal text-stone-400">（スペースまたはカンマ区切り）</span></label>
+                <input id="ed-tags" type="text" placeholder="タグ" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <div id="ed-quick-tags" class="flex flex-wrap gap-1.5 mt-1.5"></div>
+              </div>
+<div>
+                <label class="block text-xs font-bold text-stone-600 mb-1">関連語・ダミー候補（パラレル作問のヒント）</label>
+                <input id="ed-related" type="text" placeholder="関連語・ダミー候補" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div>
                   <label class="block text-xs font-bold text-stone-600 mb-1">解説メモ（Anki裏面にも出力可）</label>
                   <textarea id="ed-explanation" rows="2" placeholder="出題時の補足や覚え方など" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-xs leading-relaxed text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
@@ -361,9 +372,8 @@
                   <textarea id="ed-source-url" rows="2" placeholder="https://..." class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-xs leading-relaxed text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
                 </div>
               </div>
-            </div>
-
-            <hr class="border-stone-200" />
+              </div>
+            </details>
 
           </div>
         </div>
@@ -933,16 +943,16 @@
         document.querySelectorAll('.ed-status-btn').forEach(btn => {
           const st = btn.getAttribute('data-set-status');
           if (st === item.status) {
-            btn.className = 'ed-status-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition';
+            btn.className = 'ed-status-btn px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap bg-indigo-600 text-white shadow-sm transition';
           } else {
-            btn.className = 'ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-stone-600 hover:bg-stone-100 transition';
+            btn.className = 'ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap text-stone-600 hover:bg-stone-100 transition';
           }
         });
 
         const NEXT_HINTS = {
-          seed: '次は：下の「すぐ調べる」で材料を集めて、上のピルを 🔍 調査 へ進めよう',
-          research: '次は：②に材料をメモしたら、③で問題文を書き始めて、ピルを ✍️ 執筆 へ',
-          drafting: '次は：「／」と結びを入れて読み返したら、ピルを ✅ 完成 へ',
+          seed: '次は：下の「すぐ調べる」で材料を集める → 集まったら、上の「🔍 調査」ボタンを押す',
+          research: '次は：②に材料をメモする → ③で問題文を書き始める → 上の「✍️ 執筆」ボタンを押す',
+          drafting: '次は：「／」と結びを入れて読み返す → 上の「✅ 完成」ボタンを押す',
           done: '完成！右上の「CSV出力」から QuizDojo や Anki に書き出せます',
         };
         el.editorNextHint.textContent = NEXT_HINTS[item.status] || '';
