@@ -110,18 +110,7 @@
         </div>
         <input id="quick-answer" type="text" required placeholder="答えにしたい言葉（例：MCP、ペトリコール...）" class="flex-1 md:max-w-[260px] rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm" />
         <input id="quick-trigger" type="text" placeholder="きっかけ・思いつきメモ（任意：AI界隈でよく聞く、響きがいい等）" class="flex-[1.6] rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm" />
-        <select id="quick-genre" class="md:w-36 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm">
-          <option value="科学・IT">科学・IT</option>
-          <option value="文学・言葉">文学・言葉</option>
-          <option value="歴史">歴史</option>
-          <option value="地理・公民">地理・公民</option>
-          <option value="芸術・音楽">芸術・音楽</option>
-          <option value="スポーツ">スポーツ</option>
-          <option value="芸能・サブカル">芸能・サブカル</option>
-          <option value="雑学・生活">雑学・生活</option>
-          <option value="時事">時事</option>
-          <option value="その他">その他</option>
-        </select>
+        <input id="quick-genre" type="text" list="genre-suggestions" value="科学・IT" class="md:w-36 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm" />
         <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition shrink-0">
           <span>種を投下</span>
           <kbd class="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/70 text-emerald-50">Enter</kbd>
@@ -256,18 +245,20 @@
                 </div>
                 <div class="sm:col-span-3">
                   <label class="block text-xs font-bold text-stone-600 mb-1">ジャンル</label>
-                  <select id="ed-genre" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    <option value="科学・IT">科学・IT</option>
-                    <option value="文学・言葉">文学・言葉</option>
-                    <option value="歴史">歴史</option>
-                    <option value="地理・公民">地理・公民</option>
-                    <option value="芸術・音楽">芸術・音楽</option>
-                    <option value="スポーツ">スポーツ</option>
-                    <option value="芸能・サブカル">芸能・サブカル</option>
-                    <option value="雑学・生活">雑学・生活</option>
-                    <option value="時事">時事</option>
-                    <option value="その他">その他</option>
-                  </select>
+                  <input id="ed-genre" type="text" list="genre-suggestions" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <datalist id="genre-suggestions">
+                    <option value="科学・IT"></option>
+                    <option value="文学・言葉"></option>
+                    <option value="歴史"></option>
+                    <option value="地理・公民"></option>
+                    <option value="芸術・音楽"></option>
+                    <option value="スポーツ"></option>
+                    <option value="芸能・サブカル"></option>
+                    <option value="雑学・生活"></option>
+                    <option value="時事"></option>
+                    <option value="その他"></option>
+                  </datalist>
+                  <p class="text-[10px] text-stone-400 mt-1">候補から選んでも、自分で入力して新しいジャンルを作ってもOK</p>
                 </div>
               </div>
 
@@ -334,7 +325,7 @@
                 </button>
               </div>
 
-              <textarea id="ed-question" rows="4" placeholder="例：2024年にAnthropicが発表した、AIモデルと外部ツールをつなぐオープン標準で／「AI界のUSB-C」とも例えられるのは何でしょう？（確定ポイントに「／」を入れます）" class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-[15px] leading-relaxed text-stone-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-inner"></textarea>
+              <textarea id="ed-question" rows="4" placeholder="ここに早押し問題文を執筆します。確定ポイントには「／」を入れてください。" class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-[15px] leading-relaxed text-stone-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-inner"></textarea>
 
               <!-- リアルタイム作問メトリクス -->
               <div class="flex flex-wrap items-center justify-between gap-2 bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2 text-xs">
@@ -854,6 +845,13 @@
       // ==========================================
       // レンダリング：一覧 & カンバン
       // ==========================================
+      function refreshGenreFilter() {
+        const cur = el.filterGenre.value;
+        const genres = [...new Set(items.map(i => i.genre).filter(Boolean))].sort();
+        el.filterGenre.innerHTML = '<option value="all">全ジャンル</option>' + genres.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join('');
+        el.filterGenre.value = [...el.filterGenre.options].some(o => o.value === cur) ? cur : 'all';
+      }
+
       function updateCounts() {
         $('count-all').textContent = items.length;
         $('count-seed').textContent = items.filter(i => i.status === 'seed').length;
@@ -861,10 +859,6 @@
         $('count-drafting').textContent = items.filter(i => i.status === 'drafting').length;
         $('count-done').textContent = items.filter(i => i.status === 'done').length;
 
-        $('kb-count-seed').textContent = items.filter(i => i.status === 'seed').length;
-        $('kb-count-research').textContent = items.filter(i => i.status === 'research').length;
-        $('kb-count-drafting').textContent = items.filter(i => i.status === 'drafting').length;
-        $('kb-count-done').textContent = items.filter(i => i.status === 'done').length;
       }
 
       function renderList() {
@@ -901,6 +895,11 @@
               </div>
               <h3 class="text-sm font-bold text-stone-900 truncate">${esc(item.answer)}</h3>
               <p class="text-xs text-stone-500 line-clamp-2 mt-1 leading-relaxed">${esc(previewText)}</p>
+              <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-stone-100">
+                <button type="button" data-move-id="${esc(item.id)}" data-move-dir="-1" ${item.status === 'seed' ? 'disabled class="px-2 py-1 text-[10px] font-semibold rounded-lg text-stone-300 cursor-not-allowed"' : 'class="px-2 py-1 text-[10px] font-semibold rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-600 transition"'}>◀ 戻す</button>
+                <span class="text-[10px] text-stone-400">${meta.label}のカード</span>
+                <button type="button" data-move-id="${esc(item.id)}" data-move-dir="1" ${item.status === 'done' ? 'disabled class="px-2 py-1 text-[10px] font-semibold rounded-lg text-stone-300 cursor-not-allowed"' : 'class="px-2 py-1 text-[10px] font-bold rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition"'}>${item.status === 'seed' ? '🔍 調査へ' : item.status === 'research' ? '✍️ 執筆へ' : '✅ 完成へ'} ▶</button>
+              </div>
               ${(item.tags && item.tags.length > 0) ? `
                 <div class="flex flex-wrap gap-1 mt-2">
                   ${item.tags.map(t => `<button type="button" data-filter-tag="${esc(t)}" class="px-1.5 py-0.5 text-[10px] rounded bg-stone-100 hover:bg-indigo-100 text-stone-600 hover:text-indigo-700 transition">#${esc(t)}</button>`).join('')}
@@ -988,6 +987,7 @@
 
       function renderAll() {
         updateCounts();
+        refreshGenreFilter();
         renderList();
         renderEditor();
       }
@@ -1247,6 +1247,24 @@
 
         // 一覧クリック
         el.seedList.addEventListener('click', e => {
+          const moveBtn = e.target.closest('[data-move-id]');
+          if (moveBtn && !moveBtn.disabled) {
+            e.stopPropagation();
+            const target = items.find(i => i.id === moveBtn.getAttribute('data-move-id'));
+            if (target) {
+              const order = ['seed', 'research', 'drafting', 'done'];
+              const idx = order.indexOf(target.status);
+              const next = Math.min(order.length - 1, Math.max(0, idx + parseInt(moveBtn.getAttribute('data-move-dir'), 10)));
+              if (order[next] !== target.status) {
+                target.status = order[next];
+                target.updatedAt = Date.now();
+                saveItems();
+                updateCounts();
+                renderList();
+              }
+            }
+            return;
+          }
           const tagBtn = e.target.closest('[data-filter-tag]');
           if (tagBtn) {
             e.stopPropagation();
