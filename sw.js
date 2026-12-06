@@ -1,7 +1,7 @@
-/* QuizNote のオフライン対応。
+/* QuizSeed Studio のオフライン対応。
    方針: いつもまずネットから最新版を取りに行き、つながらないときだけ保存してある版を使う。
    （古い版が出続けるのを防ぐため、保存してある版を優先することはしない） */
-const CACHE = 'quiznote-cache-v1';
+const CACHE = 'quizseed-cache-v1';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', event => {
