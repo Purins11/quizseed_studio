@@ -108,9 +108,12 @@
             🌱 3秒種キャッチ
           </span>
         </div>
-        <input id="quick-answer" type="text" required placeholder="答えにしたい言葉（例：MCP、ペトリコール...）" class="flex-1 md:max-w-[260px] rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm" />
-        <input id="quick-trigger" type="text" placeholder="きっかけ・思いつきメモ（任意：AI界隈でよく聞く、響きがいい等）" class="flex-[1.6] rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm" />
-        <input id="quick-genre" type="text" list="genre-suggestions" value="科学・IT" class="md:w-36 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm" />
+        <input id="quick-answer" type="text" required placeholder="答えにしたい言葉" class="flex-1 md:max-w-[260px] rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm" />
+        <input id="quick-trigger" type="text" placeholder="きっかけ・思いつきメモ（任意）" class="flex-[1.6] rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm" />
+        <div class="md:w-auto">
+          <div id="quick-genre-chips" class="flex flex-wrap gap-1.5 mb-1.5"></div>
+          <input id="quick-genre" type="text" list="genre-suggestions" value="科学・IT" placeholder="ジャンル（タップで選択／自由入力も可）" class="w-full md:w-56 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm" />
+        </div>
         <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition shrink-0">
           <span>種を投下</span>
           <kbd class="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/70 text-emerald-50">Enter</kbd>
@@ -226,6 +229,7 @@
           </div>
 
           <div class="p-5 sm:p-6 space-y-6">
+            <div id="editor-next-hint" class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-indigo-900"></div>
             <!-- セクション1：基本情報 & ワンクリック調べ物リンク -->
             <div class="space-y-4">
               <div class="flex items-center justify-between">
@@ -241,7 +245,7 @@
                 </div>
                 <div class="sm:col-span-4">
                   <label class="block text-xs font-bold text-stone-600 mb-1">読み仮名（ふりがな）</label>
-                  <input id="ed-reading" type="text" placeholder="例：えむしーぴー" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input id="ed-reading" type="text" placeholder="読み仮名" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                 </div>
                 <div class="sm:col-span-3">
                   <label class="block text-xs font-bold text-stone-600 mb-1">ジャンル</label>
@@ -278,7 +282,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label class="block text-xs font-bold text-stone-600 mb-1">許容解答（別解）</label>
-                  <input id="ed-alt-answers" type="text" placeholder="例：Model Context Protocol" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input id="ed-alt-answers" type="text" placeholder="別解・別表記" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-stone-600 mb-1">きっかけ・出典メモ</label>
@@ -289,7 +293,7 @@
               <!-- タグ -->
               <div>
                 <label class="block text-xs font-bold text-stone-600 mb-1">タグ <span class="font-normal text-stone-400">（スペースまたはカンマ区切り）</span></label>
-                <input id="ed-tags" type="text" placeholder="例：時事 AI ベタ問" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="ed-tags" type="text" placeholder="タグ" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                 <div id="ed-quick-tags" class="flex flex-wrap gap-1.5 mt-1.5"></div>
               </div>
             </div>
@@ -304,10 +308,10 @@
                 </h3>
                 <span class="text-[11px] text-stone-400">事実・フック・数字・由来などを箇条書きでストック → ③の問題文の材料になります</span>
               </div>
-              <textarea id="ed-elements" rows="4" placeholder="・2024年11月にAnthropicが発表&#10;・AIモデルと外部ツールをつなぐオープン標準プロトコル&#10;・「AI界のUSB-C」とも例えられる" class="w-full rounded-xl border border-stone-200 bg-amber-50/30 focus:bg-white px-3.5 py-2.5 text-sm leading-relaxed text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              <textarea id="ed-elements" rows="4" placeholder="事実・フック・数字・由来などを箇条書きで" class="w-full rounded-xl border border-stone-200 bg-amber-50/30 focus:bg-white px-3.5 py-2.5 text-sm leading-relaxed text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
               <div>
                 <label class="block text-xs font-bold text-stone-600 mb-1">関連語・ダミー候補（パラレル作問のヒント）</label>
-                <input id="ed-related" type="text" placeholder="例：A2A、Function Calling、RAG、LSP" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="ed-related" type="text" placeholder="関連語・ダミー候補" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
             </div>
 
@@ -653,6 +657,7 @@
         quickAnswer: $('quick-answer'),
         quickTrigger: $('quick-trigger'),
         quickGenre: $('quick-genre'),
+        editorNextHint: $('editor-next-hint'),
 
         filterSearch: $('filter-search'),
         filterGenre: $('filter-genre'),
@@ -934,6 +939,13 @@
           }
         });
 
+        const NEXT_HINTS = {
+          seed: '次は：下の「すぐ調べる」で材料を集めて、上のピルを 🔍 調査 へ進めよう',
+          research: '次は：②に材料をメモしたら、③で問題文を書き始めて、ピルを ✍️ 執筆 へ',
+          drafting: '次は：「／」と結びを入れて読み返したら、ピルを ✅ 完成 へ',
+          done: '完成！右上の「CSV出力」から QuizDojo や Anki に書き出せます',
+        };
+        el.editorNextHint.textContent = NEXT_HINTS[item.status] || '';
         el.edAnswer.value = item.answer || '';
         el.edReading.value = item.reading || '';
         el.edGenre.value = item.genre || 'その他';
@@ -1496,9 +1508,28 @@
         });
       }
 
+      // 種キャッチのジャンルチップ
+      const GENRE_PRESETS = ['科学・IT', '文学・言葉', '歴史', '地理・公民', '芸術・音楽', 'スポーツ', '芸能・サブカル', '雑学・生活', '時事', 'その他'];
+      function renderQuickGenreChips() {
+        const wrap = $('quick-genre-chips');
+        if (!wrap) return;
+        const cur = el.quickGenre.value.trim();
+        wrap.innerHTML = GENRE_PRESETS.map(g => `
+          <button type="button" data-quick-genre="${esc(g)}" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition ${g === cur ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-stone-300 text-stone-600 hover:border-emerald-500 hover:text-emerald-700'}">${esc(g)}</button>
+        `).join('');
+      }
+
       // 初期化
       loadItems();
       bindEvents();
+      renderQuickGenreChips();
+      el.quickGenre.addEventListener('input', renderQuickGenreChips);
+      $('quick-genre-chips').addEventListener('click', e => {
+        const chip = e.target.closest('[data-quick-genre]');
+        if (!chip) return;
+        el.quickGenre.value = chip.getAttribute('data-quick-genre');
+        renderQuickGenreChips();
+      });
       renderAll();
     })();
   </script>
