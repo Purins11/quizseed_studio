@@ -1,1335 +1,1667 @@
 <!DOCTYPE html>
-<html lang="ja" data-theme="light">
+<html lang="ja">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="author" content="sylow" />
-  <meta name="description" content="クイズのネタを書きとめて、問題に育てるための無料のネタ帳アプリ。登録なし、データは端末の中だけに保存されます。" />
-  <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
-  <meta name="apple-mobile-web-app-title" content="QuizNote" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="theme-color" id="themeColorMeta" content="#ffffff" />
-  <title>QuizNote — クイズのネタ帳・作問ノート</title>
+  <title>作問ネタ帳 | QuizSeed Studio</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            studio: {
+              bg: '#FAF9F6',
+              surface: '#FFFFFF',
+              border: '#E7E5E4',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    /* ============================================================
-       Design Tokens — Clean Light Default + 1-Click Dark Mode
-       Mode-Aware Accents (Basic: Blue / Hard: Crimson-Orange / All: Violet)
-       ============================================================ */
-    /* 紙と墨の明るい面 / 消灯した舞台の暗い面。アクセントはモードごとに 藍・朱・紫 */
-    :root {
-      --bg-canvas: #f1f3f6;
-      --bg-card: #ffffff;
-      --bg-elevated: #e9ecf2;
-      --bg-input: #f7f8fa;
-      --border: #dce0e8;
-      --border-strong: #bcc4d2;
-      --text-primary: #141b2b;
-      --text-secondary: #47526a;
-      --text-muted: #6d7890;
-
-      --accent: #1f4fbf;
-      --accent-2: #1f4fbf;
-      --accent-hover: #183f9c;
-      --accent-deep: #143277;
-      --accent-soft: rgba(31, 79, 191, 0.09);
-      --accent-border: rgba(31, 79, 191, 0.34);
-      --accent-glow: transparent;
-      --accent-gradient: #1f4fbf;
-      --accent-ink: #ffffff;
-
-      --emerald: #05875f;
-      --emerald-soft: rgba(5, 135, 95, 0.10);
-      --emerald-border: rgba(5, 135, 95, 0.35);
-      --amber: #b96a04;
-      --amber-soft: rgba(217, 119, 6, 0.13);
-      --amber-border: rgba(217, 119, 6, 0.40);
-      --rose: #cf2a2a;
-      --rose-soft: rgba(207, 42, 42, 0.09);
-      --rose-border: rgba(207, 42, 42, 0.35);
-
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --shadow-sm: none;
-      --shadow-md: 0 16px 40px rgba(20, 27, 43, 0.18);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
-      --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
-      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-    }
-
-    html[data-theme="dark"] {
-      color-scheme: dark;
-      --bg-canvas: #0d1322;
-      --bg-card: #151d31;
-      --bg-elevated: #1c2640;
-      --bg-input: #101829;
-      --border: #27334f;
-      --border-strong: #3a4a6e;
-      --text-primary: #e9edf6;
-      --text-secondary: #a3aec6;
-      --text-muted: #7684a2;
-      --accent: #7aa7ff;
-      --accent-2: #7aa7ff;
-      --accent-hover: #96baff;
-      --accent-deep: #3f6fd0;
-      --accent-soft: rgba(122, 167, 255, 0.13);
-      --accent-border: rgba(122, 167, 255, 0.42);
-      --accent-gradient: #7aa7ff;
-      --accent-ink: #0a1430;
-      --emerald: #2fcf96;
-      --emerald-soft: rgba(47, 207, 150, 0.13);
-      --emerald-border: rgba(47, 207, 150, 0.38);
-      --amber: #f5b13d;
-      --amber-soft: rgba(245, 177, 61, 0.14);
-      --amber-border: rgba(245, 177, 61, 0.40);
-      --rose: #ff6b7d;
-      --rose-soft: rgba(255, 107, 125, 0.13);
-      --rose-border: rgba(255, 107, 125, 0.40);
-      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.55);
-    }
-
-    body[data-mode="hard"] {
-      --accent: #cf3a1f; --accent-2: #cf3a1f; --accent-hover: #ad2e17; --accent-deep: #86220f;
-      --accent-soft: rgba(207, 58, 31, 0.09); --accent-border: rgba(207, 58, 31, 0.36);
-      --accent-gradient: #cf3a1f; --accent-ink: #ffffff;
-    }
-    html[data-theme="dark"] body[data-mode="hard"] {
-      --accent: #ff8f66; --accent-2: #ff8f66; --accent-hover: #ffa685; --accent-deep: #c4572f;
-      --accent-soft: rgba(255, 143, 102, 0.14); --accent-border: rgba(255, 143, 102, 0.44);
-      --accent-gradient: #ff8f66; --accent-ink: #2b0f05;
-    }
-    body[data-mode="all"] {
-      --accent: #6a45c9; --accent-2: #6a45c9; --accent-hover: #5836ad; --accent-deep: #44288a;
-      --accent-soft: rgba(106, 69, 201, 0.09); --accent-border: rgba(106, 69, 201, 0.36);
-      --accent-gradient: #6a45c9; --accent-ink: #ffffff;
-    }
-    html[data-theme="dark"] body[data-mode="all"] {
-      --accent: #b6a2ff; --accent-2: #b6a2ff; --accent-hover: #c8b9ff; --accent-deep: #7b65d4;
-      --accent-soft: rgba(182, 162, 255, 0.14); --accent-border: rgba(182, 162, 255, 0.44);
-      --accent-gradient: #b6a2ff; --accent-ink: #160d33;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0; padding: 0;
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
-    button { cursor: pointer; }
-    .hidden { display: none !important; }
-    .mono { font-family: var(--font-mono); }
-
-    /* Accessible visually-hidden file input (NEVER display:none) */
-    .sr-file-input {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; opacity: 0;
-    }
-
-    /* ============================================================
-       Header & Global 3-Way Mode Switcher
-       ============================================================ */
-    .app-header {
-      position: sticky; top: 0; z-index: 40;
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-    .header-top-accent { height: 3px; width: 100%; background: var(--accent-gradient); }
-    .header-inner {
-      max-width: 1200px; margin: 0 auto; padding: 8px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .brand-icon {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: var(--accent-gradient); color: #ffffff;
-      display: grid; place-items: center; font-weight: 900; font-size: 16px;
-      box-shadow: 0 2px 10px var(--accent-glow);
-    }
-    .brand-title { font-weight: 900; font-size: 15px; display: block; line-height: 1.15; }
-    .brand-sub { font-size: 11px; color: var(--text-secondary); display: block; }
-
-    .mode-switcher {
-      display: inline-flex; align-items: center;
-      background: var(--bg-elevated); border: 1px solid var(--border-strong);
-      border-radius: 999px; padding: 3px; gap: 3px;
-    }
-    .mode-btn {
-      border: 1px solid transparent; background: transparent; color: var(--text-secondary);
-      padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
-      display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; white-space: nowrap;
-    }
-    .mode-btn:hover { color: var(--text-primary); }
-    .mode-btn .mode-count {
-      font-family: var(--font-mono); font-size: 11px; padding: 1px 6px;
-      border-radius: 999px; background: rgba(148, 163, 184, 0.18);
-    }
-    .mode-btn.active {
-      background: var(--bg-card); border-color: var(--accent-border); color: var(--accent);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-
-    .nav-bar-wrap { border-top: 1px solid var(--border); background: var(--bg-elevated); }
-    .nav-tabs {
-      max-width: 1200px; margin: 0 auto; padding: 5px 16px;
-      display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none;
-    }
-    .nav-tabs::-webkit-scrollbar { display: none; }
-    .nav-tab {
-      border: 1px solid transparent; background: transparent; color: var(--text-secondary);
-      font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: var(--radius-sm);
-      white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
-    }
-    .nav-tab:hover { background: var(--bg-card); color: var(--text-primary); }
-    .nav-tab.active { background: var(--bg-card); color: var(--accent); border-color: var(--accent-border); box-shadow: var(--shadow-sm); }
-
-    /* ============================================================
-       Buttons, Inputs, Badges, Kbd
-       ============================================================ */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
-      background: var(--bg-card); color: var(--text-primary);
-      font-size: 13px; font-weight: 700; padding: 8px 13px; transition: all 0.15s;
-      white-space: nowrap; text-decoration: none;
-    }
-    .btn:hover:not(:disabled) { background: var(--bg-elevated); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-sm { font-size: 12px; padding: 6px 10px; }
-    .btn-xs { font-size: 11px; padding: 4px 8px; }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
-    .btn-soft { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
-    .btn-emerald { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald); }
-    .btn-amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
-    .btn-danger { background: var(--rose-soft); border-color: var(--rose-border); color: var(--rose); }
-
-    .select-input, .text-input, .textarea-input {
-      border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-      background: var(--bg-input); color: var(--text-primary);
-      padding: 7px 10px; font-size: 13px; outline: none;
-    }
-    .select-input:focus, .text-input:focus, .textarea-input:focus {
-      border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    .badge {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-      border: 1px solid transparent; white-space: nowrap;
-    }
-    .badge-source { background: var(--bg-elevated); color: var(--text-primary); border-color: var(--border-strong); }
-    .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
-    .badge-basic { background: rgba(37, 99, 235, 0.12); color: #2563eb; border-color: rgba(37, 99, 235, 0.35); }
-    .badge-hard { background: rgba(220, 38, 38, 0.12); color: #dc2626; border-color: rgba(220, 38, 38, 0.35); }
-    html[data-theme="dark"] .badge-basic { color: #7dd3fc; background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.38); }
-    html[data-theme="dark"] .badge-hard { color: #fdba74; background: rgba(251, 146, 60, 0.16); border-color: rgba(251, 146, 60, 0.42); }
-    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
-    .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
-    .badge-rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
-
-    .kbd {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-width: 21px; height: 21px; padding: 0 5px;
-      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-      color: var(--text-primary); background: var(--bg-elevated);
-      border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 5px;
-    }
-
-    /* ============================================================
-       Layout, Cards & Zero-Data Onboarding
-       ============================================================ */
-    .main-container { max-width: 1080px; margin: 0 auto; padding: 16px 16px 68px; }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
-    }
-
-    .onboarding-card {
-      padding: 32px 24px; text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 16px;
-    }
-    .privacy-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--emerald-soft); border: 1px solid var(--emerald-border);
-      color: var(--emerald); padding: 8px 14px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 700; text-align: left; max-width: 680px;
-    }
-    .onboarding-title { font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 900; margin: 0; }
-    .onboarding-desc { font-size: 13.5px; color: var(--text-secondary); max-width: 620px; margin: 0; }
-    .onboarding-cta {
-      padding: 14px 26px; font-size: 15.5px; font-weight: 900; border-radius: var(--radius-md);
-      background: var(--accent-gradient); color: #ffffff; border: none;
-      box-shadow: 0 6px 20px var(--accent-glow);
-    }
-    .onboarding-cta:hover { filter: brightness(1.06); }
-    .onboarding-format-box {
-      background: var(--bg-elevated); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 12px 16px; max-width: 660px; width: 100%;
-      font-size: 12.5px; color: var(--text-secondary); text-align: left;
-    }
-
-    /* ============================================================
-       Filter Bar & Voice Sync Tuner
-       ============================================================ */
-    .filter-bar {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 11px 14px; margin-bottom: 12px;
-      display: flex; flex-direction: column; gap: 9px;
-    }
-    .filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .toggle-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
-      border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-input);
-      font-size: 12px; font-weight: 700; color: var(--text-secondary); cursor: pointer; user-select: none;
-    }
-    .toggle-pill input { accent-color: var(--accent); margin: 0; cursor: pointer; }
-    .toggle-pill.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
-    .range-slider { accent-color: var(--accent); cursor: pointer; width: 100%; }
-
-    .tuner-panel {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius-md); margin-bottom: 14px; overflow: hidden;
-    }
-    .tuner-header {
-      width: 100%; border: none; background: var(--bg-elevated); color: var(--text-primary);
-      padding: 9px 14px; display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; font-size: 13px; font-weight: 700; flex-wrap: wrap;
-    }
-    .tuner-body { padding: 14px 16px 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
-    .tuner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
-    .tuner-item {
-      background: var(--bg-input); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 9px 11px; display: flex; flex-direction: column; gap: 6px;
-    }
-    .tuner-item-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--text-secondary); }
-    .tuner-slider-labels { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-muted); }
-    .tuner-test-box {
-      background: var(--bg-input); border: 1px solid var(--accent-border);
-      border-radius: var(--radius-sm); padding: 11px 13px; display: flex; flex-direction: column; gap: 7px;
-    }
-    .tuner-test-text { font-size: 14.5px; line-height: 1.75; color: var(--text-muted); }
-    .tuner-test-text .lit { color: var(--text-primary); font-weight: 700; }
-    .tuner-test-text .cur { background: var(--accent-soft); color: var(--accent); border-radius: 3px; padding: 0 2px; }
-
-    /* ============================================================
-       Stage & Buzzer UI
-       ============================================================ */
-    .stage-card { padding: 20px 22px 24px; }
-    .stage-meta {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-      gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
-    }
-    .stage-meta-left, .stage-meta-right { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
-    .progress-wrap {
-      position: relative; height: 8px; background: var(--bg-elevated);
-      border: 1px solid var(--border); border-radius: 99px; overflow: visible; margin-bottom: 14px;
-    }
-    .progress-fill { height: 100%; background: var(--accent-gradient); border-radius: 99px; width: 0%; transition: width 0.05s linear; }
-    .progress-ideal-marker {
-      position: absolute; top: -4px; width: 3px; height: 14px; background: var(--emerald);
-      border-radius: 2px; transform: translateX(-50%); pointer-events: none;
-    }
-
-    .question-box {
-      min-height: 148px; padding: 22px 24px; border-radius: var(--radius-md);
-      background: var(--bg-input); border: 1px solid var(--border); margin-bottom: 16px;
-      display: flex; flex-direction: column; justify-content: center;
-    }
-    .question-text {
-      font-size: clamp(1.15rem, 2.2vw, 1.42rem); line-height: 1.9; font-weight: 500;
-      letter-spacing: 0.02em; color: var(--text-primary); word-break: break-word;
-    }
-    .char-unrevealed { color: var(--text-muted); opacity: 0.55; }
-    .char-clickable { cursor: pointer; border-radius: 3px; }
-    .char-clickable:hover { background: var(--accent-soft); color: var(--accent); }
-    .reading-cursor {
-      display: inline-block; width: 3px; height: 1.2em; background: var(--accent);
-      vertical-align: -0.18em; margin-left: 2px; animation: blink 0.7s infinite;
-    }
-    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-
-    .slash-buzz {
-      display: inline-block; color: var(--amber); font-weight: 900; font-family: var(--font-mono);
-      padding: 0 3px; margin: 0 1px; background: var(--amber-soft); border: 1px solid var(--amber-border); border-radius: 4px; line-height: 1.15;
-    }
-    .slash-ideal {
-      display: inline-block; color: var(--emerald); font-weight: 900; font-family: var(--font-mono);
-      padding: 0 3px; margin: 0 1px; background: var(--emerald-soft); border: 1px solid var(--emerald-border); border-radius: 4px; line-height: 1.15;
-    }
-    .slash-legend {
-      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; padding-top: 10px;
-      border-top: 1px dashed var(--border-strong); font-size: 12px; color: var(--text-secondary);
-    }
-
-    .blind-indicator { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 0; color: var(--accent); text-align: center; }
-    .wave-bars { display: flex; align-items: flex-end; gap: 5px; height: 28px; }
-    .wave-bar { width: 5px; border-radius: 99px; background: var(--accent); animation: wavePulse 0.85s ease-in-out infinite; }
-    .wave-bar:nth-child(2) { animation-delay: 0.14s; }
-    .wave-bar:nth-child(3) { animation-delay: 0.28s; }
-    .wave-bar:nth-child(4) { animation-delay: 0.42s; }
-    .wave-bar:nth-child(5) { animation-delay: 0.56s; }
-    @keyframes wavePulse { 0%, 100% { height: 7px; opacity: 0.4; } 50% { height: 28px; opacity: 1; } }
-
-    .action-row-dual { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
-    .buzzer-btn {
-      width: 100%; padding: 16px 24px; border-radius: var(--radius-md); border: none;
-      background: var(--accent-gradient); color: #ffffff; font-size: 17px; font-weight: 900;
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      box-shadow: 0 6px 20px var(--accent-glow); transition: transform 0.08s;
-    }
-    .buzzer-btn:active { transform: scale(0.985); }
-    .buzzer-btn.secondary-action {
-      background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-strong); box-shadow: none;
-    }
-    .buzzer-btn .kbd { background: rgba(0, 0, 0, 0.24); border-color: rgba(255, 255, 255, 0.35); color: #ffffff; }
-    .buzzer-btn.secondary-action .kbd { background: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary); }
-
-    .answer-panel {
-      margin-top: 14px; padding: 18px 20px; border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong); background: var(--bg-elevated);
-    }
-    .answer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .answer-label { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; }
-    .answer-main { font-size: clamp(1.35rem, 2.6vw, 1.8rem); font-weight: 900; color: var(--text-primary); line-height: 1.3; margin-top: 2px; }
-
-    .buzz-metrics {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      margin: 12px 0; padding: 10px 12px; background: var(--bg-card);
-      border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 13px;
-    }
-    .notes-box {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);
-      padding: 10px 12px; margin: 10px 0; display: flex; flex-direction: column; gap: 5px; font-size: 13px;
-    }
-    .note-line { display: flex; align-items: baseline; gap: 8px; }
-    .note-tag { font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 4px; flex-shrink: 0; }
-    .note-tag-ok { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
-    .note-tag-tri { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
-    .note-tag-ng { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
-    .note-tag-en { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
-    .note-tag-info { background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-strong); }
-
-    .memo-box { margin: 12px 0; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 10px 12px; }
-    .memo-box-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
-    .memo-textarea {
-      width: 100%; min-height: 54px; resize: vertical; background: var(--bg-input);
-      border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; font-size: 13px; outline: none;
-    }
-    .memo-textarea:focus { border-color: var(--accent); }
-
-    .srs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
-    .srs-btn {
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
-      padding: 11px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg-card);
-    }
-    .srs-btn-title { font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 5px; }
-    .srs-btn-sub { font-size: 11px; color: var(--text-secondary); font-family: var(--font-mono); }
-    .srs-again { border-color: var(--rose-border); background: var(--rose-soft); color: var(--rose); }
-    .srs-hard { border-color: var(--amber-border); background: var(--amber-soft); color: var(--amber); }
-    .srs-good { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
-    .srs-perfect { border-color: var(--emerald-border); background: var(--emerald-soft); color: var(--emerald); }
-
-    .kbd-hint-bar {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px;
-      padding: 9px 12px; font-size: 12px; color: var(--text-secondary);
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);
-    }
-    .kbd-hint-item { display: inline-flex; align-items: center; gap: 5px; }
-    .custom-queue-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent);
-      border-radius: var(--radius-sm); padding: 8px 12px; margin-bottom: 12px; font-size: 13px; font-weight: 700; gap: 8px;
-    }
-
-    /* Other Tabs */
-    .clause-front { color: var(--text-primary); background: var(--accent-soft); border-bottom: 2px solid var(--accent); padding: 1px 3px; border-radius: 3px; }
-    .clause-hidden {
-      display: inline-block; color: var(--text-muted); background: var(--bg-elevated);
-      border: 1px dashed var(--border-strong); border-radius: 6px; padding: 2px 12px; font-size: 0.84em; margin-left: 6px;
-    }
-    .cross-grid { display: flex; flex-direction: column; gap: 14px; }
-    .cross-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
-    .cross-card-head {
-      padding: 12px 16px; background: var(--bg-elevated); border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-    }
-    .cross-row { padding: 12px 16px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 140px 1fr; gap: 12px; align-items: start; }
-    .cross-row:first-child { border-top: none; }
-    .front-highlight { background: var(--accent-soft); border-bottom: 1px solid var(--accent-border); padding: 0 2px; border-radius: 3px; }
-
-
-    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 16px; }
-    .kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; }
-    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
-    .kpi-value { font-family: var(--font-mono); font-size: 22px; font-weight: 900; color: var(--text-primary); line-height: 1.15; }
-    .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
-
-    .table-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
-    .problem-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .problem-table th {
-      text-align: left; padding: 10px 12px; background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border); font-size: 11.5px; font-weight: 700; color: var(--text-secondary); white-space: nowrap;
-    }
-    .problem-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    .problem-table tr:last-child td { border-bottom: none; }
-    .pagination {
-      display: flex; align-items: center; justify-content: space-between; padding: 12px 16px;
-      border-top: 1px solid var(--border); background: var(--bg-elevated); font-size: 12.5px; color: var(--text-secondary); flex-wrap: wrap; gap: 8px;
-    }
-
-    /* ============================================================
-       CSV Import & Data Management Modal
-       ============================================================ */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 14px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-panel {
-      background: var(--bg-card); border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg); width: 100%; max-width: 780px; max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-md);
-    }
-    .modal-header {
-      position: sticky; top: 0; z-index: 5; background: var(--bg-card);
-      padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;
-    }
-    .modal-title { font-size: 16px; font-weight: 800; margin: 0; }
-    .modal-body { padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 16px; }
-
-    .dropzone {
-      position: relative; border: 2px dashed var(--border-strong); border-radius: var(--radius-md);
-      padding: 22px 18px; text-align: center; background: var(--bg-input); transition: all 0.15s; width: 100%; max-width: 660px;
-    }
-    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--accent-soft); }
-    .dropzone-native-overlay { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 2; }
-
-    .preview-stack { display: flex; flex-direction: column; gap: 12px; }
-    .preview-card {
-      background: var(--bg-elevated); border: 1px solid var(--accent-border);
-      border-radius: var(--radius-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
-    }
-    .preview-controls-grid { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
-    .preview-col-map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .preview-table {
-      width: 100%; border-collapse: collapse; font-size: 12px; background: var(--bg-card);
-      border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border);
-    }
-    .preview-table th, .preview-table td {
-      padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top;
-      max-width: 240px; overflow: hidden; text-overflow: ellipsis;
-    }
-    .preview-table th { background: var(--bg-elevated); color: var(--text-secondary); font-weight: 700; }
-
-    .cat-toggle-group { display: inline-flex; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 2px; gap: 2px; }
-    .cat-toggle-btn { border: none; background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 6px; }
-    .cat-toggle-btn.active-basic { background: rgba(37, 99, 235, 0.16); color: #2563eb; }
-    .cat-toggle-btn.active-hard { background: rgba(220, 38, 38, 0.16); color: #dc2626; }
-    html[data-theme="dark"] .cat-toggle-btn.active-basic { color: #7dd3fc; }
-    html[data-theme="dark"] .cat-toggle-btn.active-hard { color: #fdba74; }
-
-    .paste-panel { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
-    .dataset-list { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; }
-    .dataset-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-input); font-size: 13px;
-    }
-
-    .feedback-option {
-      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
-      padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-strong);
-      background: var(--bg-input); color: var(--text-primary); text-decoration: none; transition: all 0.15s;
-    }
-    .feedback-option:hover { border-color: var(--accent); background: var(--accent-soft); }
-    .feedback-option-icon { font-size: 22px; flex-shrink: 0; }
-    .feedback-option-title { font-size: 14px; font-weight: 800; display: block; }
-    .feedback-option-sub { font-size: 12px; color: var(--text-secondary); display: block; }
-    .app-footer {
-      max-width: 1080px; margin: 0 auto; padding: 0 16px 28px; text-align: center;
-      font-size: 12px; color: var(--text-muted);
-    }
-    .app-footer button { border: none; background: none; color: var(--accent); font-weight: 700; padding: 0; text-decoration: underline; }
-
-    .empty-state { text-align: center; padding: 40px 20px; color: var(--text-secondary); }
-    .empty-state h3 { margin: 0 0 8px; color: var(--text-primary); }
-
-    .toast-stack {
-      position: fixed; bottom: 20px; right: 20px; z-index: 80;
-      display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: calc(100vw - 32px);
-    }
-    .toast {
-      pointer-events: none; background: #0f172a; color: #f8fafc; border: 1px solid #334155;
-      padding: 11px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; box-shadow: var(--shadow-md);
-    }
-    .toast.success { background: #065f46; border-color: #10b981; color: #ecfdf5; }
-    .toast.error { background: #991b1b; border-color: #f43f5e; color: #fef2f2; }
-
-    @media (max-width: 900px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .preview-controls-grid, .preview-col-map { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 680px) {
-      .brand-sub { display: none; }
-      .srs-grid { grid-template-columns: repeat(2, 1fr); }
-      .stage-card { padding: 15px; }
-      .question-box { padding: 16px; min-height: 120px; }
-      .cross-row, .action-row-dual { grid-template-columns: 1fr; gap: 6px; }
-      .problem-table thead { display: none; }
-      .problem-table tr { display: block; border-bottom: 1px solid var(--border); padding: 10px 12px; }
-      .problem-table td { display: block; border: none; padding: 3px 0; }
-    }
-
-    /* ============================================================
-       v1.1 見た目の調整: 影をやめて罫線で区切る / 問題文は明朝 / 押し込める早押しボタン
-       ============================================================ */
-    .mono { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-    .brand-icon {
-      border-radius: 7px; box-shadow: none; background: var(--accent); color: var(--accent-ink);
-      font-family: var(--font-serif); font-size: 19px; font-weight: 700;
-    }
-    .brand-title { letter-spacing: 0.02em; }
-    .mode-switcher { border-radius: 10px; }
-    .mode-btn { border-radius: 7px; }
-    .mode-btn .mode-count { border-radius: 4px; }
-
-    .nav-bar-wrap { background: var(--bg-card); }
-    .nav-tabs { padding: 0 16px; gap: 2px; }
-    .nav-tab { border: none; border-bottom: 2px solid transparent; border-radius: 0; padding: 10px 12px; }
-    .nav-tab:hover { background: transparent; }
-    .nav-tab.active { background: transparent; box-shadow: none; border-bottom-color: var(--accent); }
-
-    .badge { border-radius: 5px; padding: 2px 8px; }
-    .badge-basic { background: rgba(31, 79, 191, 0.10); color: #1f4fbf; border-color: rgba(31, 79, 191, 0.34); }
-    .badge-hard { background: rgba(207, 58, 31, 0.10); color: #cf3a1f; border-color: rgba(207, 58, 31, 0.36); }
-    html[data-theme="dark"] .badge-basic { color: #7aa7ff; background: rgba(122, 167, 255, 0.13); border-color: rgba(122, 167, 255, 0.42); }
-    html[data-theme="dark"] .badge-hard { color: #ff8f66; background: rgba(255, 143, 102, 0.14); border-color: rgba(255, 143, 102, 0.44); }
-    .cat-toggle-btn.active-basic { background: rgba(31, 79, 191, 0.14); color: #1f4fbf; }
-    .cat-toggle-btn.active-hard { background: rgba(207, 58, 31, 0.14); color: #cf3a1f; }
-    html[data-theme="dark"] .cat-toggle-btn.active-basic { color: #7aa7ff; }
-    html[data-theme="dark"] .cat-toggle-btn.active-hard { color: #ff8f66; }
-
-    .stage-card { padding: 22px 24px 26px; }
-    .progress-wrap { height: 6px; border: none; }
-    .question-box { background: transparent; border: none; padding: 10px 2px 14px; min-height: 168px; margin-bottom: 18px; }
-    .question-text {
-      font-family: var(--font-serif); font-weight: 600;
-      font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 2; letter-spacing: 0.03em;
-    }
-
-    .buzzer-btn {
-      background: var(--accent); color: var(--accent-ink); border-radius: 14px; min-height: 66px;
-      font-size: 19px; letter-spacing: 0.1em; box-shadow: 0 6px 0 var(--accent-deep); margin-bottom: 6px;
-      transition: transform 0.06s, box-shadow 0.06s; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-    }
-    .buzzer-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--accent-deep); }
-    .buzzer-btn.secondary-action { background: var(--bg-card); box-shadow: 0 4px 0 var(--border-strong); letter-spacing: 0.04em; }
-    .buzzer-btn.secondary-action:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--border-strong); }
-    .buzzer-btn .kbd { background: transparent; border-color: currentColor; color: inherit; opacity: 0.75; }
-    .onboarding-cta { background: var(--accent); color: var(--accent-ink); box-shadow: 0 5px 0 var(--accent-deep); transition: transform 0.06s, box-shadow 0.06s; }
-    .onboarding-cta:hover { filter: none; }
-    .onboarding-cta:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--accent-deep); }
-
-    .answer-panel { background: var(--bg-input); }
-    .srs-btn { border-radius: var(--radius-md); min-height: 60px; justify-content: center; }
-    .kpi-value { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
-    .toast { border-radius: var(--radius-md); }
-
-    @media (max-width: 680px) {
-      .stage-card { padding: 16px 16px 20px; }
-      .question-box { min-height: 150px; padding: 6px 0 10px; }
-      .stage-card > .buzzer-btn { position: sticky; bottom: 14px; z-index: 5; }
-      /* ヘッダーは「ロゴ＋操作」「モード切替」の2段に、絞り込みは2列に詰める */
-      .header-inner { padding: 8px 12px; }
-      .mode-switcher { order: 3; width: 100%; }
-      .mode-btn { flex: 1; justify-content: center; }
-      .filter-bar { padding: 10px; }
-      .filter-row .select-input { flex: 1 1 130px; min-width: 0 !important; }
-    }
-    .onboarding-card { padding: 44px 24px 32px; gap: 14px; }
-    .onboarding-title { font-family: var(--font-serif); font-weight: 700; font-size: clamp(1.5rem, 5vw, 2rem); letter-spacing: 0.04em; }
-    .onboarding-title span { display: inline-block; }
-    .onboarding-desc { font-size: 14px; margin-bottom: 8px; }
-    .onboard-drop { max-width: 420px; padding: 16px; }
-    .onboarding-privacy { margin: 10px 0 0; font-size: 12px; color: var(--text-muted); }
-    #loadSampleBtn { padding: 10px 16px; font-size: 13.5px; margin-top: 2px; }
-    .onboarding-browser-note {
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
-      font-size: 12px; color: var(--text-secondary); padding: 10px 14px;
-      border: 1px dashed var(--border-strong); border-radius: var(--radius-md);
-    }
-    .onboarding-browser-note span span { display: inline-block; }
-    .onboarding-details { font-size: 12.5px; color: var(--text-secondary); max-width: 460px; }
-    .onboarding-details summary { cursor: pointer; color: var(--text-muted); }
-    .onboarding-details div { margin-top: 6px; text-align: left; line-height: 1.7; }
-    /* 確認中は他の項目を隠し、確定ボタンを画面下に固定する */
-    .modal-body.previewing > :not(#importPreviewSection) { display: none; }
-    .import-action-bar {
-      position: sticky; bottom: 0; z-index: 4; display: flex; gap: 8px; margin: 14px -20px -24px; padding: 12px 20px;
-      background: var(--bg-card); border-top: 1px solid var(--border);
-    }
-    .import-action-bar .btn { padding: 13px 14px; font-size: 14px; }
-    .import-action-bar .btn-primary { flex: 1; font-size: 15px; font-weight: 900; }
-    .settings-group h3 { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--text-secondary); }
-    .settings-group + .settings-group { border-top: 1px solid var(--border); padding-top: 16px; }
-    .settings-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .settings-note { margin: 8px 0 0; font-size: 12.5px; color: var(--text-muted); }
-    .settings-group .tuner-grid { margin-bottom: 10px; }
-    .reveal-text { user-select: none; -webkit-user-select: none; }
-    .reveal-text .rc { opacity: 0; transition: opacity 0.1s ease-out; }
-    .reveal-text .rc.on { opacity: 1; }
-    .reveal-text .rc.cur { position: relative; }
-    .reveal-text .rc.cur::after {
-      content: ''; position: absolute; left: 100%; top: 0.08em; bottom: 0.08em; margin-left: 2px;
-      width: 3px; border-radius: 2px; background: var(--accent); animation: blink 0.7s infinite;
-    }
-    .progress-fill { transition: width 0.12s linear; }
-    .changelog-list { display: flex; flex-direction: column; gap: 16px; }
-    .changelog-entry { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
-    .changelog-entry + .changelog-entry { border-top: 1px solid var(--border); padding-top: 14px; }
-    .changelog-head { display: flex; align-items: baseline; gap: 10px; font-size: 15px; }
-    .changelog-head span { font-size: 12px; color: var(--text-muted); }
-    /* 問題文中のスラッシュ: 幅を持たない目印にして、入れても行の折り返しが変わらないようにする */
-    .sl-mark { position: relative; }
-    .sl-mark::after {
-      content: ''; position: absolute; left: -1px; top: 0.02em; bottom: 0.02em; width: 4px;
-      border-radius: 2px; transform: skewX(-16deg); pointer-events: none;
-    }
-    .sl-mark.buzz::after { background: var(--amber); }
-    .sl-mark.ideal::after { background: var(--emerald); }
-    .sl-mark.ideal.both::after { left: 4px; }
-    .question-box { justify-content: flex-start; }
-    /* 1.00x は 0.70〜2.00 の範囲の約23%の位置。つまみの真下に来るように置く */
-    .rate-labels { position: relative; }
-    .rate-labels .rate-mid { position: absolute; left: calc(10px + (100% - 20px) * 0.2308); transform: translateX(-50%); }
-    .calib-box {
-      margin: 16px auto 0; max-width: 360px; padding: 12px 14px; border: 1px dashed var(--accent-border);
-      border-radius: var(--radius-md); font-size: 12.5px; display: flex; flex-direction: column; gap: 10px; align-items: center;
-    }
-    .syncwiz-status { font-size: 13.5px; font-weight: 700; text-align: center; min-height: 1.5em; }
-    .syncwiz-text { margin: 12px 0; padding: 16px 14px; min-height: 5.2em; background: var(--bg-elevated); border-radius: var(--radius-md); }
-    .syncwiz-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .syncwiz-choices .btn { padding: 14px 4px; font-weight: 700; }
-    .syncwiz-sub { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--text-muted); }
-    .inapp-notice {
-      margin-bottom: 12px; padding: 12px 14px; border: 1px solid var(--amber-border); background: var(--amber-soft);
-      border-radius: var(--radius-md); font-size: 13px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
-    }
-    .inapp-notice .inapp-sub { font-size: 12px; color: var(--text-secondary); }
-    .today-strip { margin: 16px auto 0; max-width: 340px; display: flex; flex-direction: column; gap: 7px; text-align: center; font-size: 13px; color: var(--text-secondary); }
-    .today-num { font-size: 30px; font-weight: 900; line-height: 1; color: var(--text-primary); font-variant-numeric: tabular-nums; margin-right: 3px; }
-    .today-sub { display: block; margin-top: 4px; font-size: 12px; color: var(--text-muted); }
-    .today-track { height: 6px; background: var(--bg-elevated); border-radius: 99px; overflow: hidden; }
-    .today-fill { height: 100%; background: var(--accent); border-radius: 99px; }
-    .today-streak { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); }
-
-    .daily-card { padding: 14px 16px 12px; margin-bottom: 16px; }
-    .daily-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 13.5px; margin-bottom: 8px; }
-    .daily-head span { font-size: 12px; color: var(--text-secondary); }
-    .daily-plot { position: relative; height: 116px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--border); }
-    .daily-col { flex: 1; height: 100%; padding: 0; border: none; background: transparent; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; z-index: 1; }
-    .daily-bar { display: block; width: 64%; max-width: 22px; background: var(--accent); border-radius: 4px 4px 0 0; opacity: 0.55; }
-    .daily-col.today .daily-bar, .daily-col.sel .daily-bar { opacity: 1; }
-    .daily-col.empty .daily-bar { background: var(--border-strong); border-radius: 1px; opacity: 1; }
-    .daily-val { font-size: 11px; font-weight: 700; color: var(--text-secondary); font-variant-numeric: tabular-nums; margin-bottom: 2px; }
-    .daily-goal { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--border-strong); pointer-events: none; }
-    .daily-goal span { position: absolute; right: 0; top: -15px; font-size: 10.5px; color: var(--text-muted); background: var(--bg-card); padding-left: 4px; }
-    .daily-axis { display: flex; gap: 2px; margin-top: 4px; }
-    .daily-axis span { flex: 1; text-align: center; font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: visible; }
-    .daily-detail { margin-top: 8px; font-size: 12.5px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-    .daily-table { margin-top: 6px; font-size: 12px; color: var(--text-muted); }
-    .daily-table summary { cursor: pointer; }
-    .daily-table table { margin-top: 6px; border-collapse: collapse; width: 100%; color: var(--text-secondary); }
-    .daily-table th, .daily-table td { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
-    .judge-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 4px; }
-    .judge-btn { min-height: 76px; gap: 6px; touch-action: manipulation; }
-    .judge-btn .srs-btn-title { font-size: 17px; font-weight: 900; }
-    .judge-btn .srs-btn-sub { font-family: var(--font-sans); font-size: 12px; }
-    @media (hover: none) {
-      .onboard-drop { display: none; }
-      .kbd-hint-bar, .buzzer-btn .kbd, .srs-btn .kbd { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reading-cursor, .wave-bar, .reveal-text .rc.cur::after { animation: none; }
-      .reveal-text .rc { transition: none; }
-      .buzzer-btn, .onboarding-cta { transition: none; }
-    }
-    /* ============================================================
-       QuizNote だけの追加スタイル（色と部品は QuizDojo のものを使う）
-       ============================================================ */
-    .quick-card { padding: 14px 16px; margin-bottom: 14px; }
-    .quick-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .quick-row .text-input { flex: 1 1 200px; min-width: 0; font-size: 15px; padding: 10px 12px; }
-    .quick-more { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .quick-more .text-input, .quick-more .textarea-input { width: 100%; }
-    .hint-line { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
-    .hint-line.warn { color: var(--amber); font-weight: 700; }
-    .neta-list { display: flex; flex-direction: column; gap: 10px; }
-    .neta-card { padding: 13px 15px; }
-    .neta-head { display: flex; align-items: flex-start; gap: 8px; }
-    .neta-star { border: none; background: none; font-size: 18px; line-height: 1; padding: 2px; color: var(--text-muted); flex-shrink: 0; }
-    .neta-star.on { color: var(--amber); }
-    .neta-kw { font-weight: 900; font-size: 16px; line-height: 1.35; word-break: break-word; flex: 1; min-width: 0; }
-    .neta-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-    .neta-memo { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; margin-top: 8px; white-space: pre-wrap; word-break: break-word; }
-    .neta-q { font-family: var(--font-serif); font-size: 15.5px; line-height: 1.8; margin-top: 8px; word-break: break-word; }
-    .neta-a { font-size: 13.5px; font-weight: 800; color: var(--accent); margin-top: 4px; word-break: break-word; }
-    .neta-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
-    .neta-date { font-size: 11.5px; color: var(--text-muted); }
-    .neta-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .field-label { display: block; font-size: 12px; font-weight: 800; color: var(--text-secondary); margin-bottom: 5px; }
-    .desk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .desk-card { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 14px; }
-    .desk-card .text-input, .desk-card .textarea-input, .desk-card .select-input { width: 100%; }
-    .q-area { font-family: var(--font-serif); font-size: 17px !important; line-height: 1.85; padding: 12px 14px !important; resize: vertical; min-height: 150px; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .meter { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 12.5px; color: var(--text-secondary); }
-    .meter b { color: var(--text-primary); font-variant-numeric: tabular-nums; }
-    .check-list { display: flex; flex-direction: column; gap: 7px; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 12px; font-size: 13px; line-height: 1.55; }
-    .check-line { display: flex; gap: 8px; align-items: flex-start; }
-    .desk-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-    .section-note { font-size: 12.5px; color: var(--text-secondary); line-height: 1.7; }
-    @media (max-width: 680px) {
-      .desk-grid { grid-template-columns: 1fr; }
-      .header-inner { gap: 8px; }
-      .mode-switcher { order: 3; width: 100%; justify-content: space-between; }
-      .mode-btn { flex: 1; justify-content: center; padding: 6px 6px; }
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #FAF9F6;
+      color: #1C1917;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(168, 162, 158, 0.45);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(120, 113, 108, 0.7);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-anim {
+      animation: toastIn 0.2s ease-out forwards;
     }
   </style>
 </head>
-<body data-mode="basic">
-  <header class="app-header">
-    <div class="header-top-accent"></div>
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-icon">種</div>
-        <div>
-          <span class="brand-title">QuizNote</span>
-          <span class="brand-sub">クイズのネタ帳・作問ノート</span>
+<body class="min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== ヘッダー ==================== -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-[1520px] mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+      <!-- ロゴ -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-stone-900 leading-none">作問ネタ帳</h1>
+            <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">QuizSeed Studio</span>
+          </div>
+          <p class="text-[11px] text-stone-500 hidden md:block mt-0.5">思いつきの種から、早押し問題・Ankiカードへ</p>
         </div>
       </div>
-      <div class="mode-switcher" id="stageSwitcher" role="group" aria-label="段階の切り替え">
-        <button type="button" class="mode-btn active" data-stage="seed">💡 ネタ <span class="mode-count" id="countSeed">0</span></button>
-        <button type="button" class="mode-btn" data-stage="draft">✏️ 下書き <span class="mode-count" id="countDraft">0</span></button>
-        <button type="button" class="mode-btn" data-stage="done">✅ 完成 <span class="mode-count" id="countDone">0</span></button>
-      </div>
-      <div class="header-actions">
-        <button type="button" class="btn btn-sm" id="themeBtn" title="明るい画面と暗い画面を切り替える">🌙</button>
-        <button type="button" class="btn btn-primary btn-sm" id="openDataBtn">📂 データ</button>
+
+      <!-- ビュー切替 & アクション -->
+      <div class="flex items-center gap-2">
+        <!-- ビュー切替スイッチ -->
+        <div class="inline-flex items-center p-1 rounded-xl bg-stone-100 border border-stone-200/80">
+          <button id="btn-view-workspace" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-stone-900 shadow-sm transition">
+            執筆スタジオ
+          </button>
+          <button id="btn-view-kanban" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-lg text-stone-600 hover:text-stone-900 transition">
+            カンバン
+          </button>
+        </div>
+
+        <!-- データ管理 -->
+        <button id="btn-open-data" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">
+          <svg class="w-4 h-4 text-stone-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+          </svg>
+          <span class="hidden sm:inline">データ</span>
+        </button>
+
+        <!-- Anki出力 -->
+        <button id="btn-open-anki" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Anki出力</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="main-container">
-    <div id="inAppNotice" class="inapp-notice hidden">
-      <div><strong>LINEの中のブラウザで開いています。</strong>ここで書いたネタは、SafariやChromeで開いたときには引き継がれません。</div>
-      <a class="btn btn-primary btn-sm" id="inAppOpenLink" href="#">SafariやChromeで開く</a>
-      <div class="inapp-sub">開かないときは、画面のメニューから「ブラウザで開く」を選んでください。</div>
+  <!-- ==================== 3秒クイック投下（種キャッチバー） ==================== -->
+  <section class="bg-gradient-to-r from-indigo-50/80 via-white to-emerald-50/70 border-b border-stone-200">
+    <div class="max-w-[1520px] mx-auto px-4 sm:px-6 py-3">
+      <form id="quick-seed-form" class="flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+            🌱 3秒種キャッチ
+          </span>
+        </div>
+        <input id="quick-answer" type="text" required placeholder="答えにしたい言葉（例：MCP、ペトリコール...）" class="flex-1 md:max-w-[260px] rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm" />
+        <input id="quick-trigger" type="text" placeholder="きっかけ・思いつきメモ（任意：AI界隈でよく聞く、響きがいい等）" class="flex-[1.6] rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm" />
+        <select id="quick-genre" class="md:w-36 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm">
+          <option value="科学・IT">科学・IT</option>
+          <option value="文学・言葉">文学・言葉</option>
+          <option value="歴史">歴史</option>
+          <option value="地理・公民">地理・公民</option>
+          <option value="芸術・音楽">芸術・音楽</option>
+          <option value="スポーツ">スポーツ</option>
+          <option value="芸能・サブカル">芸能・サブカル</option>
+          <option value="雑学・生活">雑学・生活</option>
+          <option value="時事">時事</option>
+          <option value="その他">その他</option>
+        </select>
+        <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition shrink-0">
+          <span>種を投下</span>
+          <kbd class="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/70 text-emerald-50">Enter</kbd>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== メインコンテンツ ==================== -->
+  <main class="flex-1 max-w-[1520px] w-full mx-auto px-4 sm:px-6 py-5">
+
+    <!-- ===== 1. 執筆スタジオ（2ペインビュー） ===== -->
+    <div id="view-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- 左ペイン：ネタ一覧 & フィルタ -->
+      <aside id="pane-list" class="lg:col-span-5 xl:col-span-4 space-y-3">
+        <!-- ステータス絞り込みピル -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-3 shadow-sm space-y-3">
+          <div id="status-filter-bar" class="grid grid-cols-5 gap-1">
+            <button type="button" data-status-filter="all" class="status-tab py-1.5 px-1 rounded-xl text-[11px] font-bold bg-stone-900 text-white transition text-center">
+              すべて<span class="block text-[10px] font-normal opacity-80" id="count-all">0</span>
+            </button>
+            <button type="button" data-status-filter="seed" class="status-tab py-1.5 px-1 rounded-xl text-[11px] font-semibold bg-stone-50 text-stone-600 hover:bg-stone-100 transition text-center">
+              🌱 種<span class="block text-[10px] font-normal opacity-80" id="count-seed">0</span>
+            </button>
+            <button type="button" data-status-filter="research" class="status-tab py-1.5 px-1 rounded-xl text-[11px] font-semibold bg-stone-50 text-stone-600 hover:bg-stone-100 transition text-center">
+              🔍 調査<span class="block text-[10px] font-normal opacity-80" id="count-research">0</span>
+            </button>
+            <button type="button" data-status-filter="drafting" class="status-tab py-1.5 px-1 rounded-xl text-[11px] font-semibold bg-stone-50 text-stone-600 hover:bg-stone-100 transition text-center">
+              ✍️ 執筆<span class="block text-[10px] font-normal opacity-80" id="count-drafting">0</span>
+            </button>
+            <button type="button" data-status-filter="done" class="status-tab py-1.5 px-1 rounded-xl text-[11px] font-semibold bg-stone-50 text-stone-600 hover:bg-stone-100 transition text-center">
+              ✅ 完成<span class="block text-[10px] font-normal opacity-80" id="count-done">0</span>
+            </button>
+          </div>
+
+          <!-- 検索・ジャンル・タグ絞り込み -->
+          <div class="flex gap-2">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input id="filter-search" type="search" placeholder="答え・メモ・問題文・タグ検索..." class="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-stone-200 bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" />
+            </div>
+            <select id="filter-genre" class="w-28 text-xs rounded-xl border border-stone-200 bg-stone-50 px-2 py-1.5 text-stone-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">全ジャンル</option>
+              <option value="科学・IT">科学・IT</option>
+              <option value="文学・言葉">文学・言葉</option>
+              <option value="歴史">歴史</option>
+              <option value="地理・公民">地理・公民</option>
+              <option value="芸術・音楽">芸術・音楽</option>
+              <option value="スポーツ">スポーツ</option>
+              <option value="芸能・サブカル">芸能・サブカル</option>
+              <option value="雑学・生活">雑学・生活</option>
+              <option value="時事">時事</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+
+          <!-- アクティブタグフィルタ表示 -->
+          <div id="active-tag-filter" class="hidden flex items-center justify-between bg-indigo-50 text-indigo-800 px-2.5 py-1.5 rounded-lg text-xs">
+            <span>タグ絞り込み: <strong id="active-tag-name"></strong></span>
+            <button id="btn-clear-tag-filter" type="button" class="text-indigo-600 hover:underline font-semibold">解除</button>
+          </div>
+        </div>
+
+        <!-- ネタカードリスト -->
+        <div id="seed-list" class="space-y-2.5 lg:max-h-[calc(100vh-275px)] lg:overflow-y-auto custom-scrollbar pr-0.5"></div>
+      </aside>
+
+      <!-- 右ペイン：作問・育成ワークスペース -->
+      <section id="pane-editor" class="lg:col-span-7 xl:col-span-8 hidden lg:block">
+        <!-- 未選択時のプレースホルダー -->
+        <div id="editor-empty" class="bg-white rounded-2xl border border-dashed border-stone-300 p-12 text-center">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-stone-100 text-stone-400 flex items-center justify-center mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+          </div>
+          <p class="text-sm font-bold text-stone-700">ネタを選択して作問・育成を始めましょう</p>
+          <p class="text-xs text-stone-500 mt-1">左の一覧から選ぶか、上の「3秒種キャッチ」から新しい言葉を投下してください。</p>
+        </div>
+
+        <!-- エディタ本体 -->
+        <div id="editor-body" class="hidden bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+          <!-- エディタ上部バー（モバイル戻る・ステータス育成ピル・操作） -->
+          <div class="px-5 py-3.5 bg-stone-50/80 border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button id="btn-mobile-back" type="button" class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-stone-200 text-xs font-semibold text-stone-700">
+                ← 一覧へ
+              </button>
+              <!-- ステータス育成ステップ -->
+              <div id="editor-status-pills" class="inline-flex items-center bg-white border border-stone-200 rounded-xl p-1 gap-0.5">
+                <button type="button" data-set-status="seed" class="ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">🌱 種</button>
+                <button type="button" data-set-status="research" class="ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">🔍 調査</button>
+                <button type="button" data-set-status="drafting" class="ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">✍️ 執筆</button>
+                <button type="button" data-set-status="done" class="ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">✅ 完成</button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span id="editor-save-indicator" class="text-[11px] font-medium text-emerald-600 hidden sm:inline">自動保存済み</span>
+              <button id="btn-duplicate-item" type="button" title="複製" class="p-1.5 rounded-lg text-stone-500 hover:text-indigo-600 hover:bg-stone-100 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              </button>
+              <button id="btn-delete-item" type="button" title="削除" class="p-1.5 rounded-lg text-stone-500 hover:text-rose-600 hover:bg-rose-50 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-6">
+            <!-- セクション1：基本情報 & ワンクリック調べ物リンク -->
+            <div class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <div class="sm:col-span-5">
+                  <label class="block text-xs font-bold text-stone-600 mb-1">答え（解答）<span class="text-rose-500">*</span></label>
+                  <input id="ed-answer" type="text" class="w-full rounded-xl border border-stone-300 bg-stone-50/50 focus:bg-white px-3.5 py-2 text-base font-bold text-stone-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div class="sm:col-span-4">
+                  <label class="block text-xs font-bold text-stone-600 mb-1">読み仮名（ふりがな）</label>
+                  <input id="ed-reading" type="text" placeholder="例：えむしーぴー" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div class="sm:col-span-3">
+                  <label class="block text-xs font-bold text-stone-600 mb-1">ジャンル</label>
+                  <select id="ed-genre" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="科学・IT">科学・IT</option>
+                    <option value="文学・言葉">文学・言葉</option>
+                    <option value="歴史">歴史</option>
+                    <option value="地理・公民">地理・公民</option>
+                    <option value="芸術・音楽">芸術・音楽</option>
+                    <option value="スポーツ">スポーツ</option>
+                    <option value="芸能・サブカル">芸能・サブカル</option>
+                    <option value="雑学・生活">雑学・生活</option>
+                    <option value="時事">時事</option>
+                    <option value="その他">その他</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- ワンクリック調べ物リンク -->
+              <div class="flex flex-wrap items-center gap-1.5 bg-indigo-50/60 border border-indigo-100 rounded-xl px-3.5 py-2.5">
+                <span class="text-[11px] font-bold text-indigo-800 mr-1 flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                  すぐ調べる:
+                </span>
+                <button type="button" data-search-engine="google" class="search-link-btn px-2.5 py-1 rounded-lg bg-white border border-indigo-200/80 text-xs font-semibold text-stone-700 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition">Google</button>
+                <button type="button" data-search-engine="wiki_ja" class="search-link-btn px-2.5 py-1 rounded-lg bg-white border border-indigo-200/80 text-xs font-semibold text-stone-700 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition">Wikipedia(日)</button>
+                <button type="button" data-search-engine="x" class="search-link-btn px-2.5 py-1 rounded-lg bg-white border border-indigo-200/80 text-xs font-semibold text-stone-700 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition">X / Twitter</button>
+                <button type="button" data-search-engine="kotobank" class="search-link-btn px-2.5 py-1 rounded-lg bg-white border border-indigo-200/80 text-xs font-semibold text-stone-700 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition">コトバンク</button>
+                <button type="button" data-search-engine="wiki_en" class="search-link-btn px-2.5 py-1 rounded-lg bg-white border border-indigo-200/80 text-xs font-semibold text-stone-700 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition">English Wiki</button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-stone-600 mb-1">許容解答（別解）</label>
+                  <input id="ed-alt-answers" type="text" placeholder="例：Model Context Protocol" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-stone-600 mb-1">きっかけ・出典メモ</label>
+                  <input id="ed-trigger" type="text" placeholder="どこで聞いたか・思いついた理由" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+              </div>
+
+              <!-- タグ -->
+              <div>
+                <label class="block text-xs font-bold text-stone-600 mb-1">タグ <span class="font-normal text-stone-400">（スペースまたはカンマ区切り）</span></label>
+                <input id="ed-tags" type="text" placeholder="例：時事 AI ベタ問" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <div id="ed-quick-tags" class="flex flex-wrap gap-1.5 mt-1.5"></div>
+              </div>
+            </div>
+
+            <hr class="border-stone-200" />
+
+            <!-- セクション2：前フリ材料・要素メモ -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-stone-800 flex items-center gap-1.5">
+                  <span class="text-base">🔍</span> 前フリ材料・要素メモ
+                </h3>
+                <span class="text-[11px] text-stone-400">事実・フック・数字・由来などを箇条書きでストック</span>
+              </div>
+              <textarea id="ed-elements" rows="4" placeholder="・2024年11月にAnthropicが発表&#10;・AIモデルと外部ツールをつなぐオープン標準プロトコル&#10;・「AI界のUSB-C」とも例えられる" class="w-full rounded-xl border border-stone-200 bg-amber-50/30 focus:bg-white px-3.5 py-2.5 text-sm leading-relaxed text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              <div>
+                <label class="block text-xs font-bold text-stone-600 mb-1">関連語・ダミー候補（パラレル作問のヒント）</label>
+                <input id="ed-related" type="text" placeholder="例：A2A、Function Calling、RAG、LSP" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+
+            <hr class="border-stone-200" />
+
+            <!-- セクション3：早押し問題文エディタ -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-stone-800 flex items-center gap-1.5">
+                  <span class="text-base">✍️</span> 早押し問題文エディタ
+                </h3>
+                <button id="btn-insert-slash" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 text-xs font-bold transition">
+                  <span>／</span> 確定ポイント挿入
+                  <kbd class="hidden sm:inline text-[10px] opacity-75 ml-0.5">Alt+/</kbd>
+                </button>
+              </div>
+
+              <textarea id="ed-question" rows="4" placeholder="ここに早押し問題文を執筆します。確定ポイントには「／」を入れてください。" class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-[15px] leading-relaxed text-stone-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-inner"></textarea>
+
+              <!-- リアルタイム作問メトリクス -->
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2 text-xs">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-stone-600">
+                  <span>総文字数: <strong id="metric-total-chars" class="text-stone-900">0</strong>文字</span>
+                  <span>前フリ（／まで）: <strong id="metric-pre-chars" class="text-indigo-700">-</strong></span>
+                  <span>推定読み上げ: <strong id="metric-read-sec" class="text-stone-900">0.0</strong>秒 <span class="text-[10px] text-stone-400">(5.5文字/秒)</span></span>
+                </div>
+                <span id="metric-length-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-200/70 text-stone-600">未執筆</span>
+              </div>
+
+              <!-- 結びの定型句ワンクリック挿入 -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-stone-500 mr-1">結びを挿入:</span>
+                <button type="button" data-ending="は何でしょう？" class="ending-btn px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-medium text-stone-700 transition">〜は何でしょう？</button>
+                <button type="button" data-ending="とは誰でしょう？" class="ending-btn px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-medium text-stone-700 transition">〜とは誰でしょう？</button>
+                <button type="button" data-ending="を何というでしょう？" class="ending-btn px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-medium text-stone-700 transition">〜を何というでしょう？</button>
+                <button type="button" data-ending="はどこでしょう？" class="ending-btn px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-medium text-stone-700 transition">〜はどこでしょう？</button>
+              </div>
+
+              <!-- 解説・ファクトチェック用URL -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div>
+                  <label class="block text-xs font-bold text-stone-600 mb-1">解説メモ（Anki裏面にも出力可）</label>
+                  <textarea id="ed-explanation" rows="2" placeholder="出題時の補足や覚え方など" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-xs leading-relaxed text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-stone-600 mb-1">ファクトチェック用URL・参照元</label>
+                  <textarea id="ed-source-url" rows="2" placeholder="https://..." class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-xs leading-relaxed text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <hr class="border-stone-200" />
+
+            <!-- セクション4：作問推敲チェックリスト -->
+            <div class="bg-stone-50 rounded-2xl border border-stone-200 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold text-stone-800">✅ 作問推敲チェックリスト</h3>
+                <span id="checklist-progress-text" class="text-xs font-bold text-indigo-700">0 / 4 (0%)</span>
+              </div>
+              <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                <div id="checklist-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                <label class="flex items-center gap-2 text-xs text-stone-700 cursor-pointer select-none">
+                  <input id="chk-fact" type="checkbox" class="ed-check rounded text-emerald-600 focus:ring-emerald-500" />
+                  <span>ファクトチェック済み</span>
+                </label>
+                <label class="flex items-center gap-2 text-xs text-stone-700 cursor-pointer select-none">
+                  <input id="chk-unique" type="checkbox" class="ed-check rounded text-emerald-600 focus:ring-emerald-500" />
+                  <span>一意に定まる（別解確認）</span>
+                </label>
+                <label class="flex items-center gap-2 text-xs text-stone-700 cursor-pointer select-none">
+                  <input id="chk-slash" type="checkbox" class="ed-check rounded text-emerald-600 focus:ring-emerald-500" />
+                  <span>確定ポイントが自然</span>
+                </label>
+                <label class="flex items-center gap-2 text-xs text-stone-700 cursor-pointer select-none">
+                  <input id="chk-rhythm" type="checkbox" class="ed-check rounded text-emerald-600 focus:ring-emerald-500" />
+                  <span>読み上げリズム確認済み</span>
+                </label>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
     </div>
 
-    <!-- ネタ帳 -->
-    <section id="tab-list" class="tab-section">
-      <div class="card quick-card">
-        <div class="quick-row">
-          <input type="text" id="quickKw" class="text-input" placeholder="気になった言葉・答えになりそうなもの" autocomplete="off" enterkeyhint="done" />
-          <select id="quickGenre" class="select-input" aria-label="ジャンル"></select>
-          <button type="button" class="btn btn-primary" id="quickAddBtn">＋ 書きとめる</button>
+    <!-- ===== 2. カンバンボードビュー ===== -->
+    <div id="view-kanban" class="hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-start">
+        <!-- 各カラムはJSでレンダリング -->
+        <div class="bg-stone-100/80 rounded-2xl border border-stone-200 p-3 space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="text-xs font-bold text-emerald-800 flex items-center gap-1.5">🌱 ネタの種 <span id="kb-count-seed" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px]">0</span></h2>
+          </div>
+          <div id="kb-col-seed" class="space-y-2.5 min-h-[120px]"></div>
         </div>
-        <div id="quickMore" class="quick-more hidden">
-          <textarea id="quickMemo" class="textarea-input" rows="2" placeholder="メモ（何が面白いと思ったか、知った事実など）"></textarea>
-          <input type="text" id="quickSrc" class="text-input" placeholder="出典（本の名前、URL など）" autocomplete="off" />
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <div class="hint-line" id="quickHint">Enter でも追加できます。</div>
-          <button type="button" class="btn btn-xs" id="quickMoreBtn" style="margin-top:8px;">メモと出典も書く</button>
-        </div>
-      </div>
-      <div class="filter-bar">
-        <div class="filter-row">
-          <input type="text" id="searchInput" class="text-input" placeholder="言葉・メモ・問題文をさがす" style="flex:1; min-width:160px;" />
-          <select id="genreFilter" class="select-input" aria-label="ジャンルでしぼる"></select>
-        </div>
-      </div>
-      <div class="neta-list" id="netaList"></div>
-      <div style="text-align:center; margin-top:14px;"><button type="button" class="btn hidden" id="moreBtn">もっと見る</button></div>
-    </section>
 
-    <!-- 作問机 -->
-    <section id="tab-desk" class="tab-section hidden">
-      <div id="deskBody"></div>
-    </section>
+        <div class="bg-stone-100/80 rounded-2xl border border-stone-200 p-3 space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="text-xs font-bold text-amber-800 flex items-center gap-1.5">🔍 調査・要素出し <span id="kb-count-research" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px]">0</span></h2>
+          </div>
+          <div id="kb-col-research" class="space-y-2.5 min-h-[120px]"></div>
+        </div>
+
+        <div class="bg-stone-100/80 rounded-2xl border border-stone-200 p-3 space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="text-xs font-bold text-indigo-800 flex items-center gap-1.5">✍️ 執筆・推敲中 <span id="kb-count-drafting" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px]">0</span></h2>
+          </div>
+          <div id="kb-col-drafting" class="space-y-2.5 min-h-[120px]"></div>
+        </div>
+
+        <div class="bg-stone-100/80 rounded-2xl border border-stone-200 p-3 space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="text-xs font-bold text-teal-800 flex items-center gap-1.5">✅ 完成 <span id="kb-count-done" class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px]">0</span></h2>
+          </div>
+          <div id="kb-col-done" class="space-y-2.5 min-h-[120px]"></div>
+        </div>
+      </div>
+    </div>
 
   </main>
 
-  <!-- データ -->
-  <div class="modal-backdrop" id="dataModal" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
-    <div class="modal-panel" style="max-width:600px;">
-      <div class="modal-header">
-        <h2 class="modal-title" id="dataModalTitle">書き出し・バックアップ</h2>
-        <button type="button" class="btn btn-sm" id="closeDataBtn">閉じる</button>
-      </div>
-      <div class="modal-body">
+  <!-- ==================== Anki出力モーダル ==================== -->
+  <div id="modal-anki" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/50 backdrop-blur-sm p-3 sm:p-5">
+    <div class="bg-white w-full max-w-4xl max-h-[92vh] rounded-2xl border border-stone-200 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
         <div>
-          <div style="font-size:13.5px; font-weight:800; margin-bottom:6px;">📤 完成した問題を書き出す</div>
-          <div class="section-note" id="exportNote"></div>
-          <label class="toggle-pill" style="margin:10px 0;"><input type="checkbox" id="exportDrafts" /> 下書きもふくめる</label>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button type="button" class="btn btn-primary btn-sm" id="exportCsvBtn">CSVファイルで保存</button>
-          </div>
-          <div class="section-note" style="margin-top:8px;">CSVは「問題文, 答え」の2列です。QuizDojo の「📂 問題集」からそのまま読み込めます。</div>
+          <h3 class="text-base sm:text-lg font-bold text-stone-900">Ankiインポート用 CSV / TSV 出力</h3>
+          <p class="text-xs text-stone-500 mt-0.5">作問した早押し問題や、調査中の単語メモをAnkiへそのまま取り込めます。QuizDojo用CSV（④）も選べます</p>
         </div>
-        <div style="border-top:1px solid var(--border); padding-top:14px;">
-          <div style="font-size:13.5px; font-weight:800; margin-bottom:8px;">💾 バックアップ（機種変更・PCとスマホの間の引っ越し）</div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <button type="button" class="btn btn-sm" id="exportJsonBtn">全部をファイルに保存</button>
-            <label for="jsonFileInput" class="btn btn-sm" style="cursor:pointer;">ファイルから戻す
-              <input type="file" id="jsonFileInput" class="sr-file-input" accept=".json,application/json" />
-            </label>
+        <button id="btn-close-anki" type="button" class="p-2 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- 左：出力オプション -->
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1.5">1. 出力対象フィルタ</label>
+              <select id="anki-scope" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs sm:text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="done">✅ 完成のみ（推奨）</option>
+                <option value="drafting_done">✍️ 推敲中 ＋ ✅ 完成</option>
+                <option value="all">すべて（🌱 種・🔍 調査も含む）</option>
+                <option value="unexported">Anki未出力のみ</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1.5">2. 出力モード（プリセット）</label>
+              <select id="anki-preset" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs sm:text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="quiz">① 早押し問題カード（標準3列：表面 / 裏面 / タグ）</option>
+                <option value="vocab">② 単語・要素インプットカード（種・調査メモ学習用）</option>
+                <option value="full">③ フルデータCSV（表計算・他クイズアプリ転用向け12列）</option>
+                <option value="quizdojo">④ QuizDojo用CSV（No. / 問題文 / 答え の3列）</option>
+              </select>
+              <p class="text-[11px] leading-relaxed text-stone-500 mt-1.5">④ QuizDojo用CSVは、<b>QuizDojo</b>（purins11.github.io/quizdojo）の読み込みにそのまま使えます。問題文の「／」（確定ポイント）もQuizDojo側でそのまま目印として使えます。ヘッダー行は自動で付きます。</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">区切り文字</label>
+                <select id="anki-delimiter" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-2.5 py-1.5 text-xs text-stone-900">
+                  <option value="comma">カンマ (CSV)</option>
+                  <option value="tab">タブ (TSV)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">確定ポイント「／」</label>
+                <select id="anki-slash" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-2.5 py-1.5 text-xs text-stone-900">
+                  <option value="highlight">色付きHTMLで強調</option>
+                  <option value="keep">そのまま残す</option>
+                  <option value="remove">削除する</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <label class="flex items-center gap-2 text-xs text-stone-700 cursor-pointer">
+                <input id="anki-opt-header" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+                <span>Anki 2.1.54+ 推奨ヘッダー行を自動付与 (<code class="bg-stone-100 px-1 rounded">#separator</code> 等)</span>
+              </label>
+              <label class="flex items-center gap-2 text-xs text-stone-700 cursor-pointer">
+                <input id="anki-opt-bom" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                <span>UTF-8 BOMを付与（Excelで直接開く場合向け／Anki推奨はOFF）</span>
+              </label>
+              <label class="flex items-center gap-2 text-xs font-semibold text-indigo-700 cursor-pointer pt-1">
+                <input id="anki-opt-mark" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+                <span>出力したネタに「Anki出力済み」フラグを自動付与する</span>
+              </label>
+            </div>
           </div>
-          <div id="restoreConfirm" class="hidden" style="margin-top:10px; background:var(--rose-soft); border:1px solid var(--rose-border); border-radius:var(--radius-sm); padding:10px 12px; font-size:13px;">
-            <div id="restoreConfirmText" style="margin-bottom:8px;"></div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-danger btn-sm" id="restoreReplaceBtn">今のネタを消して置きかえる</button>
-              <button type="button" class="btn btn-sm" id="restoreMergeBtn">今のネタに足す</button>
-              <button type="button" class="btn btn-sm" id="restoreCancelBtn">やめる</button>
+
+          <!-- 右：リアルタイムプレビュー -->
+          <div class="flex flex-col bg-stone-50 rounded-2xl border border-stone-200 overflow-hidden">
+            <div class="flex items-center justify-between px-3 py-2 border-b border-stone-200 bg-white">
+              <div class="flex gap-1">
+                <button id="tab-anki-card" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-indigo-100 text-indigo-700">カードプレビュー</button>
+                <button id="tab-anki-raw" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-stone-500 hover:bg-stone-100">生CSV</button>
+              </div>
+              <button id="btn-copy-anki" type="button" class="text-xs font-semibold text-indigo-600 hover:underline">クリップボードにコピー</button>
+            </div>
+
+            <div id="pane-anki-card" class="p-4 flex-1 flex flex-col justify-between min-h-[260px]">
+              <div id="anki-card-preview-body" class="space-y-3 text-sm"></div>
+              <div class="flex items-center justify-between pt-3 mt-3 border-t border-stone-200 text-xs">
+                <button id="btn-anki-prev" type="button" class="px-2.5 py-1 rounded-lg border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40">← 前へ</button>
+                <span id="anki-preview-index" class="font-medium text-stone-500">0 / 0</span>
+                <button id="btn-anki-next" type="button" class="px-2.5 py-1 rounded-lg border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40">次へ →</button>
+              </div>
+            </div>
+
+            <div id="pane-anki-raw" class="hidden flex-1 p-3 min-h-[260px]">
+              <textarea id="anki-raw-textarea" readonly class="w-full h-64 text-[11px] font-mono bg-transparent text-stone-700 resize-none focus:outline-none custom-scrollbar"></textarea>
             </div>
           </div>
         </div>
-        <div style="border-top:1px solid var(--border); padding-top:14px;">
-          <div style="font-size:13.5px; font-weight:800; margin-bottom:8px;">🌱 ためしに使う</div>
-          <button type="button" class="btn btn-sm" id="sampleBtn">サンプルのネタを3つ入れる</button>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-stone-200 bg-stone-50 flex items-center justify-between gap-3">
+        <span id="anki-summary" class="text-xs font-semibold text-stone-600">0件を出力します</span>
+        <div class="flex items-center gap-2">
+          <button id="btn-cancel-anki" type="button" class="px-4 py-2 rounded-xl border border-stone-200 bg-white text-xs sm:text-sm font-medium text-stone-700 hover:bg-stone-100">閉じる</button>
+          <button id="btn-download-anki" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition disabled:opacity-40">
+            CSVをダウンロード
+          </button>
         </div>
-        <div style="border-top:1px solid var(--border); padding-top:14px;">
-          <div style="font-size:13.5px; font-weight:800; margin-bottom:8px; color:var(--rose);">⚠️ 全部消す</div>
-          <button type="button" class="btn btn-danger btn-sm" id="resetBtn">ネタ・下書き・完成をすべて削除</button>
-        </div>
-        <div class="section-note">書いた内容は、このブラウザの中だけに保存されます。外には送られません。ブラウザのデータを消すと一緒に消えるので、ときどきバックアップをとってください。</div>
       </div>
     </div>
   </div>
 
-  <footer class="app-footer">
-    QuizDojo と同じ作者のネタ帳です
-    <div id="installRow" class="hidden" style="margin-top:10px;"><button type="button" id="installAppBtn">📲 アプリとしてインストール</button></div>
-    <div style="margin-top:6px;">作：sylow</div>
-  </footer>
-  <div class="toast-stack" id="toastStack"></div>
+  <!-- ==================== データ管理モーダル ==================== -->
+  <div id="modal-data" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/50 backdrop-blur-sm p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl border border-stone-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+        <h3 class="text-base font-bold text-stone-900">データ管理・バックアップ</h3>
+        <button id="btn-close-data" type="button" class="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-5">
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold text-stone-500 uppercase tracking-wider">JSONバックアップ・復元</h4>
+          <p class="text-xs text-stone-600">すべての作問データ（種・調査メモ・推敲チェック含む）をJSONファイルとして保存・復元します。</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="btn-export-json" type="button" class="px-3.5 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 transition">JSONを書き出す</button>
+            <label class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-stone-700 text-xs font-semibold hover:bg-stone-50 cursor-pointer transition">
+              JSONから復元
+              <input id="input-import-json" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+        <hr class="border-stone-200" />
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold text-stone-500 uppercase tracking-wider">サンプルデータ</h4>
+          <p class="text-xs text-stone-600">初期サンプルデータ（MCP・エルデシュ数・ペトリコール・ツァイガルニク効果）を再読み込みまたはリセットします。</p>
+          <button id="btn-reset-samples" type="button" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-100 transition">
+            初期サンプル状態にリセット
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 確認モーダル ==================== -->
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/50 backdrop-blur-sm p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl border border-stone-200 shadow-2xl p-5 space-y-4">
+      <h3 id="confirm-title" class="text-base font-bold text-stone-900">確認</h3>
+      <p id="confirm-message" class="text-xs sm:text-sm text-stone-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2">
+        <button id="btn-confirm-cancel" type="button" class="px-3.5 py-2 rounded-xl border border-stone-200 text-xs font-semibold text-stone-600 hover:bg-stone-100">キャンセル</button>
+        <button id="btn-confirm-ok" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-  (function () {
-    'use strict';
-    const STORAGE_KEY = 'quiz_neta_v1';
-    const GENRES = ['未分類', '言葉・文学', '歴史', '地理', '社会', '科学', '芸術', 'スポーツ', '芸能', '漫画・アニメ・ゲーム', '生活・雑学'];
-    const STAGES = { seed: { label: 'ネタ', mode: 'basic' }, draft: { label: '下書き', mode: 'hard' }, done: { label: '完成', mode: 'all' } };
-    const PAGE = 30;
-    // 問題文に差しこめる「型」
-    const SNIPPETS = ['といえば何でしょう？', 'を何というでしょう？', 'は誰でしょう？', 'はどこでしょう？', 'ですが、', 'ことから名前がついた、'];
-    const $ = id => document.getElementById(id);
-    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const uid = () => 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-    const now = () => Date.now();
+    /**
+     * 作問ネタ帳 (QuizSeed Studio)
+     * 思いつきの種キャッチ → 調査・要素出し → 執筆・推敲 → Anki出力
+     */
+    (function () {
+      'use strict';
 
-    const state = {
-      items: [],           // { id, kw, memo, src, genre, stage, q, a, yomi, verified, star, created, updated }
-      theme: null,         // 'light' | 'dark'
-      stage: 'seed',       // 見ている段階
-      tab: 'list',
-      currentId: null,     // 作問机で開いているもの
-      shown: PAGE,
-      pendingRestore: null
-    };
+      const STORAGE_KEY = 'quizseed_studio_items_v1';
+      const INIT_KEY = 'quizseed_studio_init_v1';
 
-    // ---------- 保存と読み込み ----------
-    function cleanItem(x) {
-      if (!x || typeof x !== 'object') return null;
-      const str = (v, n) => (typeof v === 'string' ? v : '').slice(0, n);
-      const it = {
-        id: /^[A-Za-z0-9_-]{1,40}$/.test(x.id) ? x.id : uid(),
-        kw: str(x.kw, 200), memo: str(x.memo, 4000), src: str(x.src, 1000),
-        genre: GENRES.includes(x.genre) ? x.genre : GENRES[0],
-        stage: STAGES[x.stage] ? x.stage : 'seed',
-        q: str(x.q, 4000), a: str(x.a, 300), yomi: str(x.yomi, 300),
-        verified: x.verified === true, star: x.star === true,
-        created: Number.isFinite(x.created) ? x.created : now(),
-        updated: Number.isFinite(x.updated) ? x.updated : now()
+      const STATUS_META = {
+        seed:     { label: '🌱 種',     full: '🌱 ネタの種',       badge: 'bg-emerald-100 text-emerald-800 border-emerald-200', next: 'research', prev: null },
+        research: { label: '🔍 調査',   full: '🔍 調査・要素出し', badge: 'bg-amber-100 text-amber-800 border-amber-200',       next: 'drafting', prev: 'seed' },
+        drafting: { label: '✍️ 執筆',   full: '✍️ 執筆・推敲中',   badge: 'bg-indigo-100 text-indigo-800 border-indigo-200',    next: 'done',     prev: 'research' },
+        done:     { label: '✅ 完成',   full: '✅ 完成',           badge: 'bg-teal-100 text-teal-800 border-teal-200',          next: null,       prev: 'drafting' },
       };
-      return (it.kw || it.memo || it.q || it.a) ? it : null;
-    }
-    function load() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        if (saved && Array.isArray(saved.items)) state.items = saved.items.map(cleanItem).filter(Boolean);
-        if (saved && (saved.theme === 'light' || saved.theme === 'dark')) state.theme = saved.theme;
-      } catch (e) { /* こわれていたら空から始める */ }
-      if (!state.theme) state.theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-    }
-    function save() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, items: state.items, theme: state.theme })); return true; }
-      catch (e) { toast('保存できませんでした。ブラウザの空き容量を確認してください', 'error'); return false; }
-    }
-    function toast(msg, type) {
-      const el = document.createElement('div');
-      el.className = 'toast ' + (type || 'info');
-      el.textContent = msg;
-      $('toastStack').innerHTML = '';
-      $('toastStack').appendChild(el);
-      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.2s'; setTimeout(() => el.remove(), 220); }, 2000);
-    }
-    function applyTheme() {
-      document.documentElement.setAttribute('data-theme', state.theme);
-      $('themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
-      $('themeColorMeta').setAttribute('content', state.theme === 'dark' ? '#151d31' : '#ffffff');
-    }
-    const byId = id => state.items.find(x => x.id === id);
-    const norm = s => String(s || '').replace(/[\s　]/g, '').toLowerCase();
-    const fmtDate = t => { const d = new Date(t); return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`; };
 
-    // ---------- 共通の表示 ----------
-    function renderCounts() {
-      const c = { seed: 0, draft: 0, done: 0 };
-      state.items.forEach(x => { c[x.stage] += 1; });
-      $('countSeed').textContent = c.seed; $('countDraft').textContent = c.draft; $('countDone').textContent = c.done;
-      return c;
-    }
-    function setStage(stage) {
-      state.stage = stage; state.shown = PAGE;
-      document.body.setAttribute('data-mode', STAGES[stage].mode);
-      document.querySelectorAll('#stageSwitcher .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.stage === stage));
-      renderList();
-    }
-    function switchTab(tab) {
-      state.tab = tab;
-      ['list', 'desk'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== tab));
-      if (tab !== 'desk') {
-        document.body.setAttribute('data-mode', STAGES[state.stage].mode);
-        document.querySelectorAll('#stageSwitcher .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.stage === state.stage));
+      const QUICK_TAGS = ['時事', 'ベタ問', 'パラレル', '語源', '理系', '書き出し', 'アルファベット', '難問'];
+
+      const SAMPLE_DATA = [
+        {
+          id: 'seed-mcp',
+          status: 'seed',
+          answer: 'MCP',
+          reading: 'えむしーぴー',
+          altAnswers: 'Model Context Protocol',
+          genre: '科学・IT',
+          trigger: 'AI関連でよく聞くけど意味は知らない。アルファベット3文字で響きが良く、時事・IT問題になりそう',
+          elements: '',
+          related: '',
+          question: '',
+          explanation: '',
+          sourceUrl: '',
+          tags: ['時事', 'AI', 'アルファベット'],
+          checklist: { fact: false, unique: false, slash: false, rhythm: false },
+          exportedToAnki: false,
+          createdAt: Date.now() - 1000,
+          updatedAt: Date.now() - 1000,
+        },
+        {
+          id: 'seed-erdos',
+          status: 'research',
+          answer: 'エルデシュ数',
+          reading: 'えるでしゅすう',
+          altAnswers: '',
+          genre: '科学・IT',
+          trigger: '数学者の共著論文の距離を表す指標。ベーコン数との組み合わせが面白そう',
+          elements: '・ハンガリーの数学者ポール・エルデシュとの共著論文の距離を表す数値\n・エルデシュ本人は0、直接共著があると1、1の人と共著があると2\n・俳優のケビン・ベーコンとの共演距離「ベーコン数」と足した「エルデシュ＝ベーコン数」もある\n・ナタリー・ポートマンはエルデシュ＝ベーコン数が7（エルデシュ数5＋ベーコン数2）',
+          related: 'ベーコン数、六次の隔たり、ポール・エルデシュ',
+          question: '',
+          explanation: '',
+          sourceUrl: 'https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%AB%E3%83%87%E3%82%B7%E3%83%A5%E6%95%B0',
+          tags: ['数学', 'パラレル'],
+          checklist: { fact: true, unique: false, slash: false, rhythm: false },
+          exportedToAnki: false,
+          createdAt: Date.now() - 2000,
+          updatedAt: Date.now() - 2000,
+        },
+        {
+          id: 'seed-petrichor',
+          status: 'drafting',
+          answer: 'ペトリコール',
+          reading: 'ぺとりこーる',
+          altAnswers: '',
+          genre: '文学・言葉',
+          trigger: '雨の匂いの名前。語源（石＋神の血）がクイズ向き',
+          elements: '・ギリシャ語で「石」を意味するペトラと「神々の血」を意味するイコールに由来\n・1964年にオーストラリアの科学者イザベル・ベアとリチャード・トーマスが命名\n・原因物質の一つは土壌細菌が作るゲオスミン',
+          related: 'ゲオスミン、オゾン',
+          question: 'ギリシャ語で「石」と「神の血」を意味する言葉に由来する、／雨が降り始めたときに地面から立ち上る独特の匂いを何というでしょう？',
+          explanation: '1964年にオーストラリアの科学者ベアとトーマスが『ネイチャー』誌で命名。',
+          sourceUrl: '',
+          tags: ['語源', 'ベタ問'],
+          checklist: { fact: true, unique: true, slash: true, rhythm: false },
+          exportedToAnki: false,
+          createdAt: Date.now() - 3000,
+          updatedAt: Date.now() - 3000,
+        },
+        {
+          id: 'seed-zeigarnik',
+          status: 'done',
+          answer: 'ツァイガルニク効果',
+          reading: 'つぁいがるにくこうか',
+          altAnswers: 'ゼイガルニク効果',
+          genre: '科学・IT',
+          trigger: '心理学の定番。ドラマの「続きはCMの後で」の例えがわかりやすい',
+          elements: '・達成できた事柄より、途中で中断された未完了の事柄のほうが記憶に残りやすい心理現象\n・ソ連の心理学者ブルーマ・ツァイガルニクが提唱\n・ウェイターが会計前の注文は覚えているのに、会計後はすぐ忘れる観察がきっかけ',
+          related: 'カリギュラ効果、ハロー効果、バーナム効果',
+          question: 'テレビ番組の「続きはCMの後で」などの演出にも応用されている、／達成できた事柄よりも途中で中断された未完了の事柄のほうが強く記憶に残る心理現象を何というでしょう？',
+          explanation: 'ソ連の心理学者ブルーマ・ツァイガルニクが1927年に提唱。',
+          sourceUrl: '',
+          tags: ['心理学', 'ベタ問'],
+          checklist: { fact: true, unique: true, slash: true, rhythm: true },
+          exportedToAnki: false,
+          createdAt: Date.now() - 4000,
+          updatedAt: Date.now() - 4000,
+        },
+      ];
+
+      // ==========================================
+      // 状態
+      // ==========================================
+      let items = [];
+      let selectedId = null;
+      let currentView = 'workspace'; // 'workspace' | 'kanban'
+      let statusFilter = 'all';
+      let tagFilter = '';
+      let ankiPreviewIdx = 0;
+      let confirmCb = null;
+
+      // ==========================================
+      // DOM参照
+      // ==========================================
+      const $ = id => document.getElementById(id);
+      const el = {
+        btnViewWorkspace: $('btn-view-workspace'),
+        btnViewKanban: $('btn-view-kanban'),
+        viewWorkspace: $('view-workspace'),
+        viewKanban: $('view-kanban'),
+        paneList: $('pane-list'),
+        paneEditor: $('pane-editor'),
+
+        quickForm: $('quick-seed-form'),
+        quickAnswer: $('quick-answer'),
+        quickTrigger: $('quick-trigger'),
+        quickGenre: $('quick-genre'),
+
+        filterSearch: $('filter-search'),
+        filterGenre: $('filter-genre'),
+        activeTagFilter: $('active-tag-filter'),
+        activeTagName: $('active-tag-name'),
+        btnClearTagFilter: $('btn-clear-tag-filter'),
+        seedList: $('seed-list'),
+
+        editorEmpty: $('editor-empty'),
+        editorBody: $('editor-body'),
+        btnMobileBack: $('btn-mobile-back'),
+        editorSaveIndicator: $('editor-save-indicator'),
+        btnDuplicateItem: $('btn-duplicate-item'),
+        btnDeleteItem: $('btn-delete-item'),
+
+        edAnswer: $('ed-answer'),
+        edReading: $('ed-reading'),
+        edGenre: $('ed-genre'),
+        edAltAnswers: $('ed-alt-answers'),
+        edTrigger: $('ed-trigger'),
+        edTags: $('ed-tags'),
+        edQuickTags: $('ed-quick-tags'),
+        edElements: $('ed-elements'),
+        edRelated: $('ed-related'),
+        edQuestion: $('ed-question'),
+        edExplanation: $('ed-explanation'),
+        edSourceUrl: $('ed-source-url'),
+        btnInsertSlash: $('btn-insert-slash'),
+
+        metricTotalChars: $('metric-total-chars'),
+        metricPreChars: $('metric-pre-chars'),
+        metricReadSec: $('metric-read-sec'),
+        metricLengthBadge: $('metric-length-badge'),
+
+        chkFact: $('chk-fact'),
+        chkUnique: $('chk-unique'),
+        chkSlash: $('chk-slash'),
+        chkRhythm: $('chk-rhythm'),
+        checklistProgressText: $('checklist-progress-text'),
+        checklistProgressBar: $('checklist-progress-bar'),
+
+        // Ankiモーダル
+        modalAnki: $('modal-anki'),
+        btnOpenAnki: $('btn-open-anki'),
+        btnCloseAnki: $('btn-close-anki'),
+        btnCancelAnki: $('btn-cancel-anki'),
+        ankiScope: $('anki-scope'),
+        ankiPreset: $('anki-preset'),
+        ankiDelimiter: $('anki-delimiter'),
+        ankiSlash: $('anki-slash'),
+        ankiOptHeader: $('anki-opt-header'),
+        ankiOptBom: $('anki-opt-bom'),
+        ankiOptMark: $('anki-opt-mark'),
+        tabAnkiCard: $('tab-anki-card'),
+        tabAnkiRaw: $('tab-anki-raw'),
+        paneAnkiCard: $('pane-anki-card'),
+        paneAnkiRaw: $('pane-anki-raw'),
+        ankiCardPreviewBody: $('anki-card-preview-body'),
+        ankiPreviewIndex: $('anki-preview-index'),
+        btnAnkiPrev: $('btn-anki-prev'),
+        btnAnkiNext: $('btn-anki-next'),
+        ankiRawTextarea: $('anki-raw-textarea'),
+        btnCopyAnki: $('btn-copy-anki'),
+        ankiSummary: $('anki-summary'),
+        btnDownloadAnki: $('btn-download-anki'),
+
+        // データ管理
+        modalData: $('modal-data'),
+        btnOpenData: $('btn-open-data'),
+        btnCloseData: $('btn-close-data'),
+        btnExportJson: $('btn-export-json'),
+        inputImportJson: $('input-import-json'),
+        btnResetSamples: $('btn-reset-samples'),
+
+        // 確認モーダル
+        modalConfirm: $('modal-confirm'),
+        confirmTitle: $('confirm-title'),
+        confirmMessage: $('confirm-message'),
+        btnConfirmCancel: $('btn-confirm-cancel'),
+        btnConfirmOk: $('btn-confirm-ok'),
+
+        toastContainer: $('toast-container'),
+      };
+
+      // ==========================================
+      // ユーティリティ
+      // ==========================================
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
-      if (tab === 'list') renderList();
-      if (tab === 'desk') renderDesk();
-      window.scrollTo(0, 0);
-    }
-    function genreOptions(sel, withAll) {
-      return (withAll ? '<option value="all">全ジャンル</option>' : '') + GENRES.map(g => `<option value="${esc(g)}"${g === sel ? ' selected' : ''}>${esc(g)}</option>`).join('');
-    }
 
-    // ---------- ネタ帳 ----------
-    function filteredItems() {
-      const q = norm($('searchInput').value), g = $('genreFilter').value;
-      let list = state.items.filter(x => x.stage === state.stage && (g === 'all' || x.genre === g)
-        && (!q || norm([x.kw, x.memo, x.q, x.a, x.yomi, x.src].join(' ')).includes(q)));
-      list.sort((a, b) => ((b.star ? 1 : 0) - (a.star ? 1 : 0)) || (b.created - a.created));   // ★が先、あとは新しい順
-      return list;
-    }
-    function cardHtml(x) {
-      const badges = [`<span class="badge badge-source">${esc(x.genre)}</span>`];
-      if (x.verified) badges.push('<span class="badge badge-emerald">裏取りずみ</span>');
-      else if (x.stage !== 'seed') badges.push('<span class="badge badge-amber">裏取りまだ</span>');
-      if (x.src) badges.push('<span class="badge badge-accent">出典あり</span>');
-      const title = x.stage === 'seed' ? (x.kw || '（言葉なし）') : (x.a || x.kw || '（答えなし）');
-      const body = x.stage === 'seed'
-        ? (x.memo ? `<div class="neta-memo">${esc(x.memo)}</div>` : '')
-        : (x.q ? `<div class="neta-q">${esc(x.q)}</div>` : '<div class="neta-memo">（問題文はまだありません）</div>');
-      const main = x.stage === 'seed' ? '✏️ 問題にする' : (x.stage === 'draft' ? '✏️ 続きを書く' : '✏️ 直す');
-      return `<div class="card neta-card" data-id="${x.id}">
-        <div class="neta-head">
-          <button type="button" class="neta-star${x.star ? ' on' : ''}" data-act="star" aria-label="★をつける" aria-pressed="${x.star}">${x.star ? '★' : '☆'}</button>
-          <div class="neta-kw">${x.stage === 'seed' ? '' : '<span style="font-size:12px; color:var(--text-muted); font-weight:700;">答え　</span>'}${esc(title)}</div>
-        </div>
-        ${body}
-        <div class="neta-badges">${badges.join('')}</div>
-        <div class="neta-foot">
-          <span class="neta-date">${fmtDate(x.created)}</span>
-          <div class="neta-actions">
-            <button type="button" class="btn btn-soft btn-sm" data-act="open">${main}</button>
-            <button type="button" class="btn btn-danger btn-sm" data-act="del">削除</button>
-          </div>
-        </div>
-      </div>`;
-    }
-    function renderList() {
-      renderCounts();
-      const list = filteredItems(), box = $('netaList');
-      if (!list.length) {
-        const empty = !state.items.length;
-        const msg = empty ? ['まだ何も書いていません', '気になった言葉を、上の欄に1つ書いてみてください。ためしに使うなら、右上の「📂 データ」からサンプルを入れられます。']
-          : state.stage === 'seed' ? ['ネタはありません', '上の欄から書きとめるか、しぼりこみを変えてみてください。']
-          : state.stage === 'draft' ? ['下書きはありません', 'ネタの「問題にする」を押すと、ここにたまっていきます。']
-          : ['完成した問題はありません', '問題を書いて「完成にする」を押すと、ここに並びます。'];
-        box.innerHTML = `<div class="card"><div class="empty-state"><h3>${msg[0]}</h3><p>${msg[1]}</p></div></div>`;
-      } else {
-        box.innerHTML = list.slice(0, state.shown).map(cardHtml).join('');
+      function genId() {
+        return 'qs_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
       }
-      $('moreBtn').classList.toggle('hidden', list.length <= state.shown);
-      $('moreBtn').textContent = `もっと見る（あと ${Math.max(0, list.length - state.shown)} 件）`;
-    }
-    function quickAdd() {
-      const kw = $('quickKw').value.trim(), memo = $('quickMemo').value.trim(), src = $('quickSrc').value.trim();
-      if (!kw && !memo) { toast('言葉かメモを書いてください', 'error'); $('quickKw').focus(); return; }
-      state.items.push(cleanItem({ id: uid(), kw, memo, src, genre: $('quickGenre').value, stage: 'seed', created: now(), updated: now() }));
-      if (!save()) { state.items.pop(); return; }
-      $('quickKw').value = ''; $('quickMemo').value = ''; $('quickSrc').value = '';
-      updateQuickHint();
-      if (state.stage !== 'seed') setStage('seed'); else renderList();
-      toast('書きとめました', 'success');
-      $('quickKw').focus();
-    }
-    function updateQuickHint() {
-      const kw = norm($('quickKw').value), hint = $('quickHint');
-      const same = kw ? state.items.filter(x => norm(x.kw) === kw || norm(x.a) === kw) : [];
-      hint.classList.toggle('warn', same.length > 0);
-      hint.textContent = same.length ? `同じ言葉がもう ${same.length} 件あります（${same.map(x => STAGES[x.stage].label).join('・')}）。` : 'Enter でも追加できます。';
-    }
-    function deleteItem(id) {
-      const x = byId(id);
-      if (!x) return;
-      if (!window.confirm(`「${x.kw || x.a || 'このネタ'}」を削除します。元に戻せません。`)) return;
-      state.items = state.items.filter(y => y.id !== id);
-      if (state.currentId === id) state.currentId = null;
-      save(); renderList();
-    }
-    function openDesk(id) {
-      const x = byId(id);
-      if (!x) return;
-      if (x.stage === 'seed') {            // 問題にし始めたら下書きへ
-        x.stage = 'draft'; if (!x.a) x.a = x.kw; x.updated = now(); save();
+
+      function parseTags(str) {
+        if (!str) return [];
+        return Array.from(new Set(str.split(/[\s,、]+/).map(t => t.trim()).filter(Boolean)));
       }
-      state.currentId = id;
-      switchTab('desk');
-    }
 
-    // ---------- 作問机 ----------
-    function checksHtml(x) {
-      const lines = [], q = norm(x.q), a = norm(x.a);
-      const add = (cls, tag, text) => lines.push(`<div class="check-line"><span class="note-tag ${cls}">${tag}</span><span>${text}</span></div>`);
-      if (!q) add('note-tag-info', 'まだ', '問題文を書くと、ここでチェックします。');
-      else {
-        if (!a) add('note-tag-tri', '注意', '答えが空です。');
-        else if (q.includes(a)) add('note-tag-ng', '要確認', '問題文の中に、答えがそのまま入っています。');
-        else add('note-tag-ok', 'OK', '問題文に答えは入っていません。');
-        if (/[？?]$/.test(x.q.trim()) || /(でしょう|何|誰|どこ|いつ|ですか|ますか)[。]?$/.test(x.q.trim())) add('note-tag-ok', 'OK', '問いの形で終わっています。');
-        else add('note-tag-tri', '注意', '問いの形（〜でしょう？）で終わっていないようです。');
+      function showToast(msg, type = 'info') {
+        const cls = {
+          info: 'bg-stone-900 text-white',
+          success: 'bg-emerald-600 text-white',
+          error: 'bg-rose-600 text-white',
+        }[type] || 'bg-stone-900 text-white';
+        const node = document.createElement('div');
+        node.className = `toast-anim pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-semibold ${cls}`;
+        node.textContent = msg;
+        el.toastContainer.appendChild(node);
+        setTimeout(() => {
+          node.style.opacity = '0';
+          node.style.transition = 'opacity 0.25s';
+          setTimeout(() => node.remove(), 260);
+        }, 2400);
       }
-      if (a) {
-        const same = state.items.filter(y => y.id !== x.id && y.stage !== 'seed' && norm(y.a) === a);
-        if (same.length) add('note-tag-en', '同じ答え', `同じ答えの問題がほかに ${same.length} 件あります。切り口がかぶっていないか見てみてください。`);
+
+      function openConfirm(title, message, cb) {
+        el.confirmTitle.textContent = title;
+        el.confirmMessage.textContent = message;
+        confirmCb = cb;
+        el.modalConfirm.classList.remove('hidden');
+        el.modalConfirm.classList.add('flex');
       }
-      if (x.a && !x.yomi) add('note-tag-info', 'メモ', '読みを入れておくと、読み上げや正誤判定のときに迷いません。');
-      add(x.verified ? 'note-tag-ok' : 'note-tag-tri', x.verified ? 'OK' : '注意', x.verified ? '裏取りずみです。' : '裏取りがまだです。出典を確かめたら、下のチェックを入れてください。');
-      return lines.join('');
-    }
-    function meterHtml(x) {
-      const n = x.q.replace(/\s/g, '').length;
-      const kind = n === 0 ? '' : n <= 45 ? '短め' : n <= 85 ? '標準' : '長め';
-      return `<span>文字数 <b>${n}</b> 字</span><span>読み上げ 約 <b>${n ? Math.max(1, Math.round(n / 7)) : 0}</b> 秒</span>${kind ? `<span class="badge badge-source">${kind}</span>` : ''}`;
-    }
-    function renderDesk() {
-      const x = byId(state.currentId), box = $('deskBody');
-      if (!x) { switchTab('list'); return; }
-      document.body.setAttribute('data-mode', STAGES[x.stage].mode);   // 机の色と上の切り替えは、開いている問題の段階に合わせる
-      document.querySelectorAll('#stageSwitcher .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.stage === x.stage));
-      const canSpeak = 'speechSynthesis' in window;
-      box.innerHTML = `<div style="margin-bottom:10px;"><button type="button" class="btn btn-sm" id="dBackBtn">← 一覧に戻る</button></div>
-      <div class="card desk-card">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-            <span class="badge badge-accent" id="deskStageBadge">${STAGES[x.stage].label}</span>
-            <span class="neta-date">${fmtDate(x.created)} に書きとめ</span>
-          </div>
-          <span class="neta-date" id="deskSaved">書くたびに自動で保存されます</span>
-        </div>
-        <div class="memo-box" style="margin:0;">
-          <div class="memo-box-head"><span>💡 元のネタ</span></div>
-          <div class="desk-grid">
-            <div><label class="field-label" for="dKw">言葉</label><input type="text" id="dKw" class="text-input" value="${esc(x.kw)}" autocomplete="off" /></div>
-            <div><label class="field-label" for="dGenre">ジャンル</label><select id="dGenre" class="select-input">${genreOptions(x.genre)}</select></div>
-          </div>
-          <div style="margin-top:10px;"><label class="field-label" for="dMemo">メモ</label><textarea id="dMemo" class="textarea-input" rows="2">${esc(x.memo)}</textarea></div>
-          <div style="margin-top:10px;"><label class="field-label" for="dSrc">出典</label><input type="text" id="dSrc" class="text-input" value="${esc(x.src)}" autocomplete="off" placeholder="本の名前、URL など" /></div>
-        </div>
-        <div>
-          <label class="field-label" for="dQ">問題文</label>
-          <textarea id="dQ" class="textarea-input q-area" placeholder="ここに問題文を書きます">${esc(x.q)}</textarea>
-          <div class="chip-row" style="margin-top:8px;">${SNIPPETS.map((s, i) => `<button type="button" class="btn btn-xs" data-snip="${i}">${esc(s)}</button>`).join('')}</div>
-          <div class="meter" id="dMeter" style="margin-top:10px;">${meterHtml(x)}</div>
-        </div>
-        <div class="desk-grid">
-          <div><label class="field-label" for="dA">答え</label><input type="text" id="dA" class="text-input" value="${esc(x.a)}" autocomplete="off" /></div>
-          <div><label class="field-label" for="dYomi">読み（ひらがな）</label><input type="text" id="dYomi" class="text-input" value="${esc(x.yomi)}" autocomplete="off" /></div>
-        </div>
-        <div class="check-list" id="dChecks">${checksHtml(x)}</div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-          <label class="toggle-pill${x.verified ? ' active' : ''}" id="dVerifiedPill"><input type="checkbox" id="dVerified"${x.verified ? ' checked' : ''} /> 裏取りした</label>
-          ${canSpeak ? '<button type="button" class="btn btn-sm" id="dSpeakBtn">🔊 読み上げてみる</button>' : ''}
-        </div>
-        <div class="desk-actions">
-          <button type="button" class="btn" id="dToSeedBtn">ネタに戻す</button>
-          ${x.stage === 'done' ? '<button type="button" class="btn" id="dToDraftBtn">下書きに戻す</button>' : '<button type="button" class="btn btn-primary" id="dDoneBtn">✅ 完成にする</button>'}
-        </div>
-      </div>`;
-      $('dBackBtn').addEventListener('click', () => { state.currentId = null; setStage(x.stage); switchTab('list'); });
-      const bind = (id, key) => $(id).addEventListener('input', () => { x[key] = $(id).value; touch(); });
-      function touch() {
-        x.updated = now();
-        if (save()) $('deskSaved').textContent = '保存しました';
-        $('dMeter').innerHTML = meterHtml(x); $('dChecks').innerHTML = checksHtml(x);
+
+      function closeConfirm() {
+        el.modalConfirm.classList.add('hidden');
+        el.modalConfirm.classList.remove('flex');
+        confirmCb = null;
       }
-      bind('dKw', 'kw'); bind('dMemo', 'memo'); bind('dSrc', 'src'); bind('dQ', 'q'); bind('dA', 'a'); bind('dYomi', 'yomi');
-      $('dGenre').addEventListener('change', () => { x.genre = $('dGenre').value; touch(); });
-      $('dVerified').addEventListener('change', () => { x.verified = $('dVerified').checked; $('dVerifiedPill').classList.toggle('active', x.verified); touch(); });
-      box.querySelectorAll('[data-snip]').forEach(b => b.addEventListener('click', () => {
-        const ta = $('dQ'), s = SNIPPETS[parseInt(b.dataset.snip, 10)];
-        const st = ta.selectionStart == null ? ta.value.length : ta.selectionStart, en = ta.selectionEnd == null ? st : ta.selectionEnd;
-        ta.value = ta.value.slice(0, st) + s + ta.value.slice(en);
-        ta.focus(); ta.selectionStart = ta.selectionEnd = st + s.length;
-        x.q = ta.value; touch();
-      }));
-      if (canSpeak) $('dSpeakBtn').addEventListener('click', () => {
-        if (!x.q.trim()) { toast('問題文がまだありません', 'error'); return; }
-        try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(x.q); u.lang = 'ja-JP'; window.speechSynthesis.speak(u); }
-        catch (e) { toast('この端末では読み上げが使えません', 'error'); }
-      });
-      const move = (stage, msg) => { x.stage = stage; x.updated = now(); save(); renderCounts(); toast(msg, 'success'); };
-      $('dToSeedBtn').addEventListener('click', () => { move('seed', 'ネタに戻しました'); state.currentId = null; setStage('seed'); switchTab('list'); });
-      if ($('dDoneBtn')) $('dDoneBtn').addEventListener('click', () => {
-        if (!x.q.trim() || !x.a.trim()) { toast('問題文と答えを書いてから完成にできます', 'error'); return; }
-        move('done', '完成にしました'); state.currentId = null; setStage('done'); switchTab('list');
-      });
-      if ($('dToDraftBtn')) $('dToDraftBtn').addEventListener('click', () => { move('draft', '下書きに戻しました'); renderDesk(); });
-      window.scrollTo(0, 0);
-    }
 
-    // ---------- 書き出し・バックアップ ----------
-    function download(name, text, type) {
-      const blob = new Blob([text], { type }), url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-    }
-    const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`; };
-    function exportRows() {
-      const withDrafts = $('exportDrafts').checked;
-      return state.items.filter(x => (x.stage === 'done' || (withDrafts && x.stage === 'draft')) && x.q.trim() && x.a.trim())
-        .sort((a, b) => a.created - b.created).map(x => [x.q.trim().replace(/\s*\n\s*/g, ' '), x.a.trim()]);
-    }
-    function renderExportNote() {
-      const n = exportRows().length;
-      $('exportNote').textContent = n ? `書き出せる問題：${n} 問` : '書き出せる問題がまだありません（問題文と答えがそろった「完成」が対象です）。';
-      $('exportCsvBtn').disabled = !n;
-    }
-    const SAMPLES = [
-      { kw: '金平糖', memo: '語源はポルトガル語の「コンフェイト」。作るのに2週間くらいかかるらしい（要確認）', genre: '生活・雑学', stage: 'seed' },
-      { kw: 'ハシビロコウ', memo: '動かない鳥。学名は「クジラ頭の王様」という意味', genre: '科学', stage: 'seed' },
-      { kw: 'エベレスト', memo: '国によって呼び名がちがう', genre: '地理', stage: 'draft', q: 'ネパール語では「サガルマータ」、チベット語では「チョモランマ」と呼ばれる、世界で最も高い山は何でしょう？', a: 'エベレスト', yomi: 'えべれすと' }
-    ];
+      // ==========================================
+      // データ永続化
+      // ==========================================
+      function loadItems() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            items = JSON.parse(raw);
+          } else if (!localStorage.getItem(INIT_KEY)) {
+            items = JSON.parse(JSON.stringify(SAMPLE_DATA));
+            localStorage.setItem(INIT_KEY, '1');
+            saveItems();
+          } else {
+            items = [];
+          }
+        } catch (e) {
+          items = [];
+        }
+        if (items.length > 0 && !selectedId) {
+          selectedId = items[0].id;
+        }
+      }
 
-    // ---------- 起動 ----------
-    function init() {
-      load(); applyTheme();
-      $('quickGenre').innerHTML = genreOptions(GENRES[0]);
-      $('genreFilter').innerHTML = genreOptions('all', true);
-      document.body.setAttribute('data-mode', STAGES[state.stage].mode);
-      renderList();
+      function saveItems() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (e) {
+          showToast('保存に失敗しました', 'error');
+        }
+      }
 
-      $('themeBtn').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save(); });
-      document.querySelectorAll('#stageSwitcher .mode-btn').forEach(b => b.addEventListener('click', () => { setStage(b.dataset.stage); if (state.tab !== 'list') switchTab('list'); }));
-      $('quickAddBtn').addEventListener('click', quickAdd);
-      $('quickKw').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); quickAdd(); } });
-      $('quickKw').addEventListener('input', updateQuickHint);
-      $('quickMoreBtn').addEventListener('click', () => {
-        const open = $('quickMore').classList.toggle('hidden');
-        $('quickMoreBtn').textContent = open ? 'メモと出典も書く' : 'メモと出典をしまう';
-      });
-      ['searchInput', 'genreFilter'].forEach(id => $(id).addEventListener(id === 'searchInput' ? 'input' : 'change', () => { state.shown = PAGE; renderList(); }));
-      $('moreBtn').addEventListener('click', () => { state.shown += PAGE; renderList(); });
-      $('netaList').addEventListener('click', e => {
-        const btn = e.target.closest('[data-act]'), card = e.target.closest('.neta-card');
-        if (!btn || !card) return;
-        const id = card.dataset.id, x = byId(id);
-        if (!x) return;
-        if (btn.dataset.act === 'star') { x.star = !x.star; save(); renderList(); }
-        if (btn.dataset.act === 'open') openDesk(id);
-        if (btn.dataset.act === 'del') deleteItem(id);
-      });
+      function getSelectedItem() {
+        return items.find(i => i.id === selectedId) || null;
+      }
 
-      const modal = $('dataModal');
-      const closeModal = () => { modal.classList.remove('open'); $('restoreConfirm').classList.add('hidden'); state.pendingRestore = null; };
-      $('openDataBtn').addEventListener('click', () => { renderExportNote(); modal.classList.add('open'); });
-      $('closeDataBtn').addEventListener('click', closeModal);
-      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-      $('exportDrafts').addEventListener('change', renderExportNote);
-      $('exportCsvBtn').addEventListener('click', () => {
-        const cell = s => '"' + s.replace(/"/g, '""') + '"';
-        download(`quiznote_${stamp()}.csv`, '﻿' + exportRows().map(r => r.map(cell).join(',')).join('\r\n') + '\r\n', 'text/csv');
-        toast('CSVを保存しました', 'success');
-      });
-      $('exportJsonBtn').addEventListener('click', () => {
-        download(`quiznote_backup_${stamp()}.json`, JSON.stringify({ app: 'quiznote', v: 1, items: state.items }, null, 1), 'application/json');
-        toast('バックアップを保存しました', 'success');
-      });
-      $('jsonFileInput').addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        e.target.value = '';
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          try {
-            const data = JSON.parse(String(r.result));
-            const items = (data && Array.isArray(data.items) ? data.items : []).map(cleanItem).filter(Boolean);
-            if (!items.length) throw new Error('empty');
-            state.pendingRestore = items;
-            $('restoreConfirmText').textContent = `ファイルには ${items.length} 件あります。今は ${state.items.length} 件です。どうしますか？`;
-            $('restoreConfirm').classList.remove('hidden');
-          } catch (err) { toast('このファイルは読み込めませんでした', 'error'); }
+      // ==========================================
+      // フィルタリング
+      // ==========================================
+      function getFilteredItems() {
+        const q = el.filterSearch.value.trim().toLowerCase();
+        const genre = el.filterGenre.value;
+        return items
+          .filter(item => {
+            if (statusFilter !== 'all' && item.status !== statusFilter) return false;
+            if (genre !== 'all' && item.genre !== genre) return false;
+            if (tagFilter && !(item.tags || []).includes(tagFilter)) return false;
+            if (q) {
+              const hay = [
+                item.answer, item.reading, item.altAnswers, item.trigger,
+                item.elements, item.related, item.question, item.explanation,
+                item.genre, ...(item.tags || [])
+              ].join(' ').toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          })
+          .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      }
+
+      // ==========================================
+      // レンダリング：一覧 & カンバン
+      // ==========================================
+      function updateCounts() {
+        $('count-all').textContent = items.length;
+        $('count-seed').textContent = items.filter(i => i.status === 'seed').length;
+        $('count-research').textContent = items.filter(i => i.status === 'research').length;
+        $('count-drafting').textContent = items.filter(i => i.status === 'drafting').length;
+        $('count-done').textContent = items.filter(i => i.status === 'done').length;
+
+        $('kb-count-seed').textContent = items.filter(i => i.status === 'seed').length;
+        $('kb-count-research').textContent = items.filter(i => i.status === 'research').length;
+        $('kb-count-drafting').textContent = items.filter(i => i.status === 'drafting').length;
+        $('kb-count-done').textContent = items.filter(i => i.status === 'done').length;
+      }
+
+      function renderList() {
+        const list = getFilteredItems();
+        el.activeTagFilter.classList.toggle('hidden', !tagFilter);
+        el.activeTagName.textContent = '#' + tagFilter;
+
+        if (list.length === 0) {
+          el.seedList.innerHTML = `
+            <div class="bg-white rounded-2xl border border-dashed border-stone-300 p-8 text-center">
+              <p class="text-xs font-semibold text-stone-600">該当するネタがありません</p>
+              <p class="text-[11px] text-stone-400 mt-1">上の「3秒種キャッチ」から新しい言葉を投下できます。</p>
+            </div>
+          `;
+          return;
+        }
+
+        el.seedList.innerHTML = list.map(item => {
+          const meta = STATUS_META[item.status] || STATUS_META.seed;
+          const isSelected = item.id === selectedId;
+          const previewText = item.question
+            ? item.question.replace(/／/g, '／')
+            : (item.elements || item.trigger || '（メモ未入力）');
+
+          return `
+            <div data-select-id="${esc(item.id)}" class="cursor-pointer rounded-2xl border p-3.5 transition ${isSelected ? 'bg-indigo-50/60 border-indigo-400 ring-1 ring-indigo-400 shadow-sm' : 'bg-white border-stone-200 hover:border-indigo-300 shadow-sm'}">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 text-[10px] font-bold rounded-full border ${meta.badge}">${meta.label}</span>
+                  <span class="text-[10px] font-medium text-stone-500 bg-stone-100 px-2 py-0.5 rounded-full">${esc(item.genre)}</span>
+                  ${item.exportedToAnki ? '<span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded-full">Anki済</span>' : ''}
+                </div>
+                ${item.question ? `<span class="text-[10px] font-mono text-stone-400">${item.question.replace(/／/g, '').length}字</span>` : ''}
+              </div>
+              <h3 class="text-sm font-bold text-stone-900 truncate">${esc(item.answer)}</h3>
+              <p class="text-xs text-stone-500 line-clamp-2 mt-1 leading-relaxed">${esc(previewText)}</p>
+              ${(item.tags && item.tags.length > 0) ? `
+                <div class="flex flex-wrap gap-1 mt-2">
+                  ${item.tags.map(t => `<button type="button" data-filter-tag="${esc(t)}" class="px-1.5 py-0.5 text-[10px] rounded bg-stone-100 hover:bg-indigo-100 text-stone-600 hover:text-indigo-700 transition">#${esc(t)}</button>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderKanban() {
+        const cols = ['seed', 'research', 'drafting', 'done'];
+        cols.forEach(st => {
+          const colEl = $('kb-col-' + st);
+          const colItems = items.filter(i => i.status === st).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+          const meta = STATUS_META[st];
+
+          if (colItems.length === 0) {
+            colEl.innerHTML = '<div class="text-center py-6 text-[11px] text-stone-400 border border-dashed border-stone-300 rounded-xl">ネタなし</div>';
+            return;
+          }
+
+          colEl.innerHTML = colItems.map(item => `
+            <div class="bg-white rounded-xl border border-stone-200 p-3 shadow-sm hover:border-indigo-300 transition space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <button type="button" data-kb-open="${esc(item.id)}" class="text-left flex-1 min-w-0">
+                  <div class="text-sm font-bold text-stone-900 truncate hover:text-indigo-600">${esc(item.answer)}</div>
+                  <div class="text-[10px] text-stone-500 mt-0.5">${esc(item.genre)} ${item.exportedToAnki ? '・Anki済' : ''}</div>
+                </button>
+              </div>
+              <p class="text-xs text-stone-600 line-clamp-2 leading-relaxed">${esc(item.question || item.elements || item.trigger || '（メモ未入力）')}</p>
+              <div class="flex items-center justify-between pt-1 border-t border-stone-100">
+                <button type="button" data-kb-move="${esc(item.id)}" data-kb-target="${meta.prev || ''}" ${!meta.prev ? 'disabled' : ''} class="px-2 py-1 rounded-lg text-[11px] font-semibold text-stone-500 hover:bg-stone-100 disabled:opacity-30">← 戻す</button>
+                <button type="button" data-kb-open="${esc(item.id)}" class="text-[11px] font-semibold text-indigo-600 hover:underline">編集</button>
+                <button type="button" data-kb-move="${esc(item.id)}" data-kb-target="${meta.next || ''}" ${!meta.next ? 'disabled' : ''} class="px-2 py-1 rounded-lg text-[11px] font-semibold text-indigo-700 hover:bg-indigo-50 disabled:opacity-30">進める →</button>
+              </div>
+            </div>
+          `).join('');
+        });
+      }
+
+      // ==========================================
+      // レンダリング：作問ワークスペース（右ペイン）
+      // ==========================================
+      function renderEditor() {
+        const item = getSelectedItem();
+        if (!item) {
+          el.editorEmpty.classList.remove('hidden');
+          el.editorBody.classList.add('hidden');
+          return;
+        }
+        el.editorEmpty.classList.add('hidden');
+        el.editorBody.classList.remove('hidden');
+
+        // ステータスボタンのアクティブ状態
+        document.querySelectorAll('.ed-status-btn').forEach(btn => {
+          const st = btn.getAttribute('data-set-status');
+          if (st === item.status) {
+            btn.className = 'ed-status-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition';
+          } else {
+            btn.className = 'ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-stone-600 hover:bg-stone-100 transition';
+          }
+        });
+
+        el.edAnswer.value = item.answer || '';
+        el.edReading.value = item.reading || '';
+        el.edGenre.value = item.genre || 'その他';
+        el.edAltAnswers.value = item.altAnswers || '';
+        el.edTrigger.value = item.trigger || '';
+        el.edTags.value = (item.tags || []).join(' ');
+        el.edElements.value = item.elements || '';
+        el.edRelated.value = item.related || '';
+        el.edQuestion.value = item.question || '';
+        el.edExplanation.value = item.explanation || '';
+        el.edSourceUrl.value = item.sourceUrl || '';
+
+        const chk = item.checklist || { fact: false, unique: false, slash: false, rhythm: false };
+        el.chkFact.checked = !!chk.fact;
+        el.chkUnique.checked = !!chk.unique;
+        el.chkSlash.checked = !!chk.slash;
+        el.chkRhythm.checked = !!chk.rhythm;
+
+        renderQuickTags();
+        updateQuestionMetrics();
+        updateChecklistProgress();
+      }
+
+      function renderQuickTags() {
+        el.edQuickTags.innerHTML = QUICK_TAGS.map(t => `
+          <button type="button" data-add-qtag="${esc(t)}" class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-stone-100 hover:bg-indigo-100 text-stone-600 hover:text-indigo-700 transition">+${esc(t)}</button>
+        `).join('');
+      }
+
+      function updateQuestionMetrics() {
+        const raw = el.edQuestion.value || '';
+        const clean = raw.replace(/／/g, '').replace(/\r?\n/g, '');
+        const total = clean.length;
+        const slashIdx = raw.indexOf('／');
+        const preChars = slashIdx !== -1 ? raw.slice(0, slashIdx).replace(/\r?\n/g, '').length : null;
+        const readSec = (total / 5.5).toFixed(1);
+
+        el.metricTotalChars.textContent = total;
+        el.metricPreChars.textContent = preChars !== null ? `${preChars}文字` : '未設定';
+        el.metricReadSec.textContent = readSec;
+
+        if (total === 0) {
+          el.metricLengthBadge.textContent = '未執筆';
+          el.metricLengthBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-200/70 text-stone-600';
+        } else if (total < 35) {
+          el.metricLengthBadge.textContent = '短め（短文）';
+          el.metricLengthBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800';
+        } else if (total <= 95) {
+          el.metricLengthBadge.textContent = '適正サイズ';
+          el.metricLengthBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        } else {
+          el.metricLengthBadge.textContent = 'やや長め（要推敲）';
+          el.metricLengthBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        }
+      }
+
+      function updateChecklistProgress() {
+        const checks = [el.chkFact.checked, el.chkUnique.checked, el.chkSlash.checked, el.chkRhythm.checked];
+        const done = checks.filter(Boolean).length;
+        const pct = Math.round((done / 4) * 100);
+        el.checklistProgressText.textContent = `${done} / 4 (${pct}%)`;
+        el.checklistProgressBar.style.width = `${pct}%`;
+      }
+
+      function renderAll() {
+        updateCounts();
+        renderList();
+        renderKanban();
+        renderEditor();
+      }
+
+      // ==========================================
+      // 編集内容の自動保存
+      // ==========================================
+      function syncEditorToItem() {
+        const item = getSelectedItem();
+        if (!item) return;
+        item.answer = el.edAnswer.value.trim() || '（無題）';
+        item.reading = el.edReading.value.trim();
+        item.genre = el.edGenre.value;
+        item.altAnswers = el.edAltAnswers.value.trim();
+        item.trigger = el.edTrigger.value.trim();
+        item.tags = parseTags(el.edTags.value);
+        item.elements = el.edElements.value;
+        item.related = el.edRelated.value.trim();
+        item.question = el.edQuestion.value;
+        item.explanation = el.edExplanation.value;
+        item.sourceUrl = el.edSourceUrl.value.trim();
+        item.checklist = {
+          fact: el.chkFact.checked,
+          unique: el.chkUnique.checked,
+          slash: el.chkSlash.checked,
+          rhythm: el.chkRhythm.checked,
         };
-        r.onerror = () => toast('ファイルを読めませんでした', 'error');
-        r.readAsText(f);
-      });
-      const finishRestore = replace => {
-        if (!state.pendingRestore) return;
-        const incoming = state.pendingRestore;
-        if (replace) state.items = incoming;
-        else { const have = new Set(state.items.map(x => x.id)); incoming.forEach(x => { if (have.has(x.id)) x.id = uid(); state.items.push(x); }); }
-        state.currentId = null;
-        save(); closeModal(); renderList(); toast(`${incoming.length} 件を読み込みました`, 'success');
-      };
-      $('restoreReplaceBtn').addEventListener('click', () => finishRestore(true));
-      $('restoreMergeBtn').addEventListener('click', () => finishRestore(false));
-      $('restoreCancelBtn').addEventListener('click', () => { state.pendingRestore = null; $('restoreConfirm').classList.add('hidden'); });
-      $('sampleBtn').addEventListener('click', () => {
-        SAMPLES.forEach((s, i) => state.items.push(cleanItem(Object.assign({ id: uid(), created: now() - (3 - i) * 86400000 * 4, updated: now() }, s))));
-        save(); closeModal(); renderList(); toast('サンプルを3つ入れました', 'success');
-      });
-      $('resetBtn').addEventListener('click', () => {
-        if (!state.items.length) { toast('消すものがありません'); return; }
-        if (!window.confirm(`ネタ・下書き・完成の ${state.items.length} 件をすべて削除します。元に戻せません。`)) return;
-        state.items = []; state.currentId = null; save(); closeModal(); renderList(); toast('すべて削除しました', 'success');
-      });
-
-      // ホーム画面に追加（対応しているブラウザだけボタンを出す）。オフラインでも開けるようにする
-      let installEvt = null;
-      window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('installRow').classList.remove('hidden'); });
-      $('installAppBtn').addEventListener('click', () => { if (installEvt) { installEvt.prompt(); installEvt = null; $('installRow').classList.add('hidden'); } });
-      if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-
-      // LINE の中のブラウザでは、保存先が別になることを知らせる
-      if (/Line\//i.test(navigator.userAgent)) {
-        $('inAppNotice').classList.remove('hidden');
-        const u = new URL(location.href); u.searchParams.set('openExternalBrowser', '1'); $('inAppOpenLink').href = u.toString();
+        item.updatedAt = Date.now();
+        saveItems();
+        updateCounts();
+        renderList();
+        renderKanban();
       }
-    }
-    init();
-  })();
+
+      function openMobileEditor() {
+        if (window.innerWidth < 1024) {
+          el.paneList.classList.add('hidden');
+          el.paneEditor.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function closeMobileEditor() {
+        if (window.innerWidth < 1024) {
+          el.paneEditor.classList.add('hidden');
+          el.paneList.classList.remove('hidden');
+        }
+      }
+
+      // ==========================================
+      // Anki CSV / TSV 出力エンジン
+      // ==========================================
+      function getAnkiTargets() {
+        const scope = el.ankiScope.value;
+        if (scope === 'done') return items.filter(i => i.status === 'done');
+        if (scope === 'drafting_done') return items.filter(i => i.status === 'drafting' || i.status === 'done');
+        if (scope === 'unexported') return items.filter(i => !i.exportedToAnki);
+        return [...items];
+      }
+
+      function formatAnkiTags(item) {
+        const list = [item.genre ? item.genre.replace(/[\s・]+/g, '_') : '', ...(item.tags || [])];
+        return Array.from(new Set(list.map(t => String(t).trim().replace(/[\s,、]+/g, '_')).filter(Boolean))).join(' ');
+      }
+
+      function formatSlashHtml(text, mode) {
+        let out = esc(text || '');
+        if (mode === 'remove') out = out.replace(/／/g, '');
+        else if (mode === 'highlight') out = out.replace(/／/g, '<span style="color:#e11d48;font-weight:bold;">／</span>');
+        return out.replace(/\r?\n/g, '<br>');
+      }
+
+      function escapeCell(val, delim) {
+        const s = String(val ?? '');
+        if (delim === '\t') return s.replace(/\t/g, ' ').replace(/\r?\n/g, ' ');
+        if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+
+      function buildAnkiData() {
+        const targets = getAnkiTargets();
+        const preset = el.ankiPreset.value;
+        const delimType = el.ankiDelimiter.value;
+        const delim = delimType === 'tab' ? '\t' : ',';
+        const slashMode = el.ankiSlash.value;
+        const useHeader = el.ankiOptHeader.checked;
+
+        const rows = targets.map((item, idx) => {
+          const tags = formatAnkiTags(item);
+          if (preset === 'quiz') {
+            const front = formatSlashHtml(item.question || `（問題文未作成）${item.answer}`, slashMode);
+            let back = `<b>${esc(item.answer)}</b>`;
+            if (item.reading) back += `<br><span style="color:#64748b;font-size:0.9em;">${esc(item.reading)}</span>`;
+            if (item.altAnswers) back += `<br><span style="color:#0f766e;font-size:0.85em;">別解: ${esc(item.altAnswers)}</span>`;
+            if (item.explanation) back += `<br><br>${esc(item.explanation).replace(/\r?\n/g, '<br>')}`;
+            if (item.sourceUrl) back += `<br><span style="color:#94a3b8;font-size:0.8em;">出典: ${esc(item.sourceUrl)}</span>`;
+            return { cols: [front, back, tags], pFront: front, pBack: back, pTags: tags };
+          }
+          if (preset === 'vocab') {
+            const front = `<b>${esc(item.answer)}</b><br><span style="color:#64748b;font-size:0.85em;">[${esc(item.genre)}]</span>`;
+            let back = '';
+            if (item.reading) back += `<div style="color:#64748b;font-size:0.9em;margin-bottom:6px;">${esc(item.reading)}</div>`;
+            if (item.elements) back += esc(item.elements).replace(/\r?\n/g, '<br>');
+            else if (item.trigger) back += esc(item.trigger).replace(/\r?\n/g, '<br>');
+            else back += '（要素メモ未入力）';
+            if (item.related) back += `<br><br><span style="color:#4f46e5;font-size:0.85em;">関連語: ${esc(item.related)}</span>`;
+            return { cols: [front, back, tags], pFront: front, pBack: back, pTags: tags };
+          }
+          if (preset === 'quizdojo') {
+            const q = (item.question || '').replace(/\r?\n/g, ' ');
+            const a = item.answer || '';
+            return { cols: [String(idx + 1), q, a], pFront: esc(q), pBack: `<b>${esc(a)}</b>`, pTags: tags };
+          }
+          // full (12列)
+          const charLen = (item.question || '').replace(/／/g, '').replace(/\r?\n/g, '').length;
+          const cols = [
+            STATUS_META[item.status]?.full || item.status,
+            item.genre || '',
+            item.answer || '',
+            item.reading || '',
+            item.altAnswers || '',
+            item.question || '',
+            String(charLen),
+            item.elements || '',
+            item.explanation || '',
+            tags,
+            item.trigger || '',
+            item.sourceUrl || '',
+          ];
+          return {
+            cols,
+            pFront: `<b>${esc(item.answer)}</b> (${esc(item.genre)})`,
+            pBack: esc(item.question || item.elements || '（未入力）'),
+            pTags: tags,
+          };
+        });
+
+        const lines = [];
+        if (preset === 'quizdojo') {
+          lines.push(['No.', '問題文', '答え'].join(delim));
+        } else if (preset === 'full') {
+          lines.push(['ステータス', 'ジャンル', '答え', '読み', '許容解答', '問題文', '文字数', '要素メモ', '解説', 'タグ', 'きっかけ', '出典URL'].join(delim));
+        } else if (useHeader) {
+          lines.push(`#separator:${delimType === 'tab' ? 'tab' : 'comma'}`);
+          lines.push('#html:true');
+          lines.push('#tags column:3');
+        }
+        rows.forEach(r => lines.push(r.cols.map(c => escapeCell(c, delim)).join(delim)));
+
+        return { text: lines.join('\r\n'), rows, targets };
+      }
+
+      function updateAnkiPreview() {
+        const { text, rows } = buildAnkiData();
+        el.ankiRawTextarea.value = text;
+        el.ankiSummary.textContent = `${rows.length}件を出力します`;
+        el.btnDownloadAnki.disabled = rows.length === 0;
+
+        if (rows.length === 0) {
+          ankiPreviewIdx = 0;
+          el.ankiCardPreviewBody.innerHTML = '<p class="text-xs text-stone-400 text-center py-10">該当する出力対象がありません</p>';
+          el.ankiPreviewIndex.textContent = '0 / 0';
+          el.btnAnkiPrev.disabled = true;
+          el.btnAnkiNext.disabled = true;
+          return;
+        }
+        if (ankiPreviewIdx >= rows.length) ankiPreviewIdx = rows.length - 1;
+        if (ankiPreviewIdx < 0) ankiPreviewIdx = 0;
+
+        const cur = rows[ankiPreviewIdx];
+        el.ankiCardPreviewBody.innerHTML = `
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">表面 (Front)</div>
+            <div class="p-3 rounded-xl bg-white border border-stone-200 text-stone-800 leading-relaxed">${cur.pFront}</div>
+          </div>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">裏面 (Back)</div>
+            <div class="p-3 rounded-xl bg-white border border-stone-200 text-stone-800 leading-relaxed">${cur.pBack}</div>
+          </div>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">タグ (Tags)</div>
+            <div class="text-xs font-mono text-indigo-600 break-all">${esc(cur.pTags || '（なし）')}</div>
+          </div>
+        `;
+        el.ankiPreviewIndex.textContent = `${ankiPreviewIdx + 1} / ${rows.length}`;
+        el.btnAnkiPrev.disabled = ankiPreviewIdx === 0;
+        el.btnAnkiNext.disabled = ankiPreviewIdx === rows.length - 1;
+      }
+
+      function downloadAnki() {
+        const { text, targets } = buildAnkiData();
+        if (targets.length === 0) return;
+        const isTab = el.ankiDelimiter.value === 'tab';
+        const ext = isTab ? 'tsv' : 'csv';
+        const mime = isTab ? 'text/tab-separated-values;charset=utf-8' : 'text/csv;charset=utf-8';
+        const content = (el.ankiOptBom.checked ? '\uFEFF' : '') + text;
+        const ymd = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+        const filename = el.ankiPreset.value === 'quizdojo' ? `quizseed_quizdojo_${ymd}.${ext}` : `quizseed_anki_${ymd}.${ext}`;
+
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+
+        if (el.ankiOptMark.checked) {
+          const ids = new Set(targets.map(t => t.id));
+          items.forEach(i => { if (ids.has(i.id)) i.exportedToAnki = true; });
+          saveItems();
+          renderAll();
+          updateAnkiPreview();
+        }
+        showToast(`${filename} をダウンロードしました`, 'success');
+      }
+
+      // ==========================================
+      // イベントバインド
+      // ==========================================
+      function bindEvents() {
+        // ビュー切替
+        el.btnViewWorkspace.addEventListener('click', () => {
+          currentView = 'workspace';
+          el.viewWorkspace.classList.remove('hidden');
+          el.viewKanban.classList.add('hidden');
+          el.btnViewWorkspace.className = 'px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-stone-900 shadow-sm transition';
+          el.btnViewKanban.className = 'px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-lg text-stone-600 hover:text-stone-900 transition';
+        });
+        el.btnViewKanban.addEventListener('click', () => {
+          currentView = 'kanban';
+          el.viewWorkspace.classList.add('hidden');
+          el.viewKanban.classList.remove('hidden');
+          el.btnViewKanban.className = 'px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-stone-900 shadow-sm transition';
+          el.btnViewWorkspace.className = 'px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-lg text-stone-600 hover:text-stone-900 transition';
+          renderKanban();
+        });
+
+        // 3秒クイック投下
+        el.quickForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const ans = el.quickAnswer.value.trim();
+          if (!ans) return;
+          const now = Date.now();
+          const newItem = {
+            id: genId(),
+            status: 'seed',
+            answer: ans,
+            reading: '',
+            altAnswers: '',
+            genre: el.quickGenre.value,
+            trigger: el.quickTrigger.value.trim(),
+            elements: '',
+            related: '',
+            question: '',
+            explanation: '',
+            sourceUrl: '',
+            tags: [],
+            checklist: { fact: false, unique: false, slash: false, rhythm: false },
+            exportedToAnki: false,
+            createdAt: now,
+            updatedAt: now,
+          };
+          items.unshift(newItem);
+          selectedId = newItem.id;
+          saveItems();
+          el.quickAnswer.value = '';
+          el.quickTrigger.value = '';
+          renderAll();
+          showToast(`🌱 「${ans}」をネタの種に追加しました`, 'success');
+          el.quickAnswer.focus();
+        });
+
+        // ステータス絞り込みタブ
+        document.querySelectorAll('.status-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            statusFilter = btn.getAttribute('data-status-filter');
+            document.querySelectorAll('.status-tab').forEach(b => {
+              b.className = 'status-tab py-1.5 px-1 rounded-xl text-[11px] font-semibold bg-stone-50 text-stone-600 hover:bg-stone-100 transition text-center';
+            });
+            btn.className = 'status-tab py-1.5 px-1 rounded-xl text-[11px] font-bold bg-stone-900 text-white transition text-center';
+            renderList();
+          });
+        });
+
+        el.filterSearch.addEventListener('input', renderList);
+        el.filterGenre.addEventListener('change', renderList);
+        el.btnClearTagFilter.addEventListener('click', () => { tagFilter = ''; renderList(); });
+
+        // 一覧クリック
+        el.seedList.addEventListener('click', e => {
+          const tagBtn = e.target.closest('[data-filter-tag]');
+          if (tagBtn) {
+            e.stopPropagation();
+            tagFilter = tagBtn.getAttribute('data-filter-tag');
+            renderList();
+            return;
+          }
+          const card = e.target.closest('[data-select-id]');
+          if (card) {
+            selectedId = card.getAttribute('data-select-id');
+            renderList();
+            renderEditor();
+            openMobileEditor();
+          }
+        });
+
+        // カンバンクリック
+        el.viewKanban.addEventListener('click', e => {
+          const moveBtn = e.target.closest('[data-kb-move]');
+          if (moveBtn && !moveBtn.disabled) {
+            const id = moveBtn.getAttribute('data-kb-move');
+            const targetStatus = moveBtn.getAttribute('data-kb-target');
+            const item = items.find(i => i.id === id);
+            if (item && targetStatus) {
+              item.status = targetStatus;
+              item.updatedAt = Date.now();
+              saveItems();
+              renderAll();
+              showToast(`ステータスを「${STATUS_META[targetStatus].full}」に移動しました`, 'info');
+            }
+            return;
+          }
+          const openBtn = e.target.closest('[data-kb-open]');
+          if (openBtn) {
+            selectedId = openBtn.getAttribute('data-kb-open');
+            el.btnViewWorkspace.click();
+            renderAll();
+            openMobileEditor();
+          }
+        });
+
+        // モバイル戻る
+        el.btnMobileBack.addEventListener('click', closeMobileEditor);
+
+        // エディタ内ステータス変更
+        document.querySelectorAll('.ed-status-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = getSelectedItem();
+            if (!item) return;
+            item.status = btn.getAttribute('data-set-status');
+            item.updatedAt = Date.now();
+            saveItems();
+            renderAll();
+          });
+        });
+
+        // エディタ入力自動保存
+        [el.edAnswer, el.edReading, el.edGenre, el.edAltAnswers, el.edTrigger, el.edTags, el.edElements, el.edRelated, el.edQuestion, el.edExplanation, el.edSourceUrl].forEach(input => {
+          input.addEventListener('input', () => {
+            if (input === el.edQuestion) updateQuestionMetrics();
+            syncEditorToItem();
+          });
+        });
+
+        document.querySelectorAll('.ed-check').forEach(chk => {
+          chk.addEventListener('change', () => {
+            updateChecklistProgress();
+            syncEditorToItem();
+          });
+        });
+
+        // クイックタグ追加
+        el.edQuickTags.addEventListener('click', e => {
+          const btn = e.target.closest('[data-add-qtag]');
+          if (!btn) return;
+          const tag = btn.getAttribute('data-add-qtag');
+          const cur = parseTags(el.edTags.value);
+          if (!cur.includes(tag)) {
+            cur.push(tag);
+            el.edTags.value = cur.join(' ');
+            syncEditorToItem();
+          }
+        });
+
+        // ワンクリック調べ物リンク
+        document.querySelectorAll('.search-link-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const word = el.edAnswer.value.trim();
+            if (!word) { showToast('調べる言葉を入力してください', 'error'); return; }
+            const q = encodeURIComponent(word);
+            const engine = btn.getAttribute('data-search-engine');
+            const urls = {
+              google: `https://www.google.com/search?q=${q}`,
+              wiki_ja: `https://ja.wikipedia.org/w/index.php?search=${q}`,
+              x: `https://x.com/search?q=${q}`,
+              kotobank: `https://kotobank.jp/word/${q}`,
+              wiki_en: `https://en.wikipedia.org/w/index.php?search=${q}`,
+            };
+            window.open(urls[engine], '_blank', 'noopener,noreferrer');
+          });
+        });
+
+        // 確定ポイント「／」挿入 & Alt+/
+        function insertSlash() {
+          const ta = el.edQuestion;
+          const s = ta.selectionStart ?? ta.value.length;
+          const e = ta.selectionEnd ?? ta.value.length;
+          ta.value = ta.value.slice(0, s) + '／' + ta.value.slice(e);
+          ta.focus();
+          ta.setSelectionRange(s + 1, s + 1);
+          updateQuestionMetrics();
+          syncEditorToItem();
+        }
+        el.btnInsertSlash.addEventListener('click', insertSlash);
+        el.edQuestion.addEventListener('keydown', e => {
+          if (e.altKey && e.key === '/') {
+            e.preventDefault();
+            insertSlash();
+          }
+        });
+
+        // 結びの定型句挿入
+        document.querySelectorAll('.ending-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const ending = btn.getAttribute('data-ending');
+            el.edQuestion.value = el.edQuestion.value.trimEnd() + ending;
+            el.edQuestion.focus();
+            updateQuestionMetrics();
+            syncEditorToItem();
+          });
+        });
+
+        // 複製・削除
+        el.btnDuplicateItem.addEventListener('click', () => {
+          const orig = getSelectedItem();
+          if (!orig) return;
+          const now = Date.now();
+          const copy = { ...JSON.parse(JSON.stringify(orig)), id: genId(), answer: orig.answer + ' (コピー)', exportedToAnki: false, createdAt: now, updatedAt: now };
+          items.unshift(copy);
+          selectedId = copy.id;
+          saveItems();
+          renderAll();
+          showToast('ネタを複製しました', 'success');
+        });
+
+        el.btnDeleteItem.addEventListener('click', () => {
+          const item = getSelectedItem();
+          if (!item) return;
+          openConfirm('ネタの削除', `「${item.answer}」を削除してもよろしいですか？`, () => {
+            items = items.filter(i => i.id !== item.id);
+            selectedId = items[0]?.id || null;
+            saveItems();
+            renderAll();
+            closeMobileEditor();
+            showToast('削除しました', 'info');
+          });
+        });
+
+        // Ankiモーダル
+        el.btnOpenAnki.addEventListener('click', () => {
+          ankiPreviewIdx = 0;
+          updateAnkiPreview();
+          el.modalAnki.classList.remove('hidden');
+          el.modalAnki.classList.add('flex');
+        });
+        const closeAnki = () => { el.modalAnki.classList.add('hidden'); el.modalAnki.classList.remove('flex'); };
+        el.btnCloseAnki.addEventListener('click', closeAnki);
+        el.btnCancelAnki.addEventListener('click', closeAnki);
+        el.btnDownloadAnki.addEventListener('click', downloadAnki);
+
+        [el.ankiScope, el.ankiPreset, el.ankiDelimiter, el.ankiSlash, el.ankiOptHeader].forEach(c => {
+          c.addEventListener('change', () => { ankiPreviewIdx = 0; updateAnkiPreview(); });
+        });
+        el.btnAnkiPrev.addEventListener('click', () => { ankiPreviewIdx--; updateAnkiPreview(); });
+        el.btnAnkiNext.addEventListener('click', () => { ankiPreviewIdx++; updateAnkiPreview(); });
+
+        el.tabAnkiCard.addEventListener('click', () => {
+          el.paneAnkiCard.classList.remove('hidden');
+          el.paneAnkiRaw.classList.add('hidden');
+          el.tabAnkiCard.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg bg-indigo-100 text-indigo-700';
+          el.tabAnkiRaw.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg text-stone-500 hover:bg-stone-100';
+        });
+        el.tabAnkiRaw.addEventListener('click', () => {
+          el.paneAnkiCard.classList.add('hidden');
+          el.paneAnkiRaw.classList.remove('hidden');
+          el.tabAnkiRaw.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg bg-indigo-100 text-indigo-700';
+          el.tabAnkiCard.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg text-stone-500 hover:bg-stone-100';
+        });
+
+        el.btnCopyAnki.addEventListener('click', () => {
+          const { text } = buildAnkiData();
+          const tmp = document.createElement('textarea');
+          tmp.value = text;
+          document.body.appendChild(tmp);
+          tmp.select();
+          try {
+            document.execCommand('copy');
+            showToast('CSVテキストをコピーしました', 'success');
+          } catch (e) {
+            showToast('コピーに失敗しました', 'error');
+          }
+          tmp.remove();
+        });
+
+        // データ管理モーダル
+        el.btnOpenData.addEventListener('click', () => { el.modalData.classList.remove('hidden'); el.modalData.classList.add('flex'); });
+        const closeData = () => { el.modalData.classList.add('hidden'); el.modalData.classList.remove('flex'); };
+        el.btnCloseData.addEventListener('click', closeData);
+
+        el.btnExportJson.addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `quizseed_backup_${new Date().toISOString().slice(0, 10).replace(/-/g, '')}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('JSONバックアップを書き出しました', 'success');
+        });
+
+        el.inputImportJson.addEventListener('change', e => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              if (!Array.isArray(parsed)) throw new Error();
+              items = parsed;
+              selectedId = items[0]?.id || null;
+              saveItems();
+              renderAll();
+              closeData();
+              showToast(`${parsed.length}件のデータを復元しました`, 'success');
+            } catch (err) {
+              showToast('JSONの読み込みに失敗しました', 'error');
+            }
+          };
+          reader.readAsText(file, 'utf-8');
+          e.target.value = '';
+        });
+
+        el.btnResetSamples.addEventListener('click', () => {
+          openConfirm('サンプル状態にリセット', '現在のデータを初期サンプル4件に置き換えますか？', () => {
+            items = JSON.parse(JSON.stringify(SAMPLE_DATA));
+            selectedId = items[0].id;
+            saveItems();
+            renderAll();
+            closeData();
+            showToast('初期サンプルにリセットしました', 'info');
+          });
+        });
+
+        // 確認モーダル
+        el.btnConfirmCancel.addEventListener('click', closeConfirm);
+        el.btnConfirmOk.addEventListener('click', () => {
+          if (confirmCb) confirmCb();
+          closeConfirm();
+        });
+      }
+
+      // 初期化
+      loadItems();
+      bindEvents();
+      renderAll();
+    })();
   </script>
 </body>
 </html>
