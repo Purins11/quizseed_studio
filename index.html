@@ -369,16 +369,6 @@
 
               <textarea id="ed-question" rows="4" placeholder="ここに早押し問題文を執筆します。確定ポイントには「／」を入れてください。" class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-[15px] leading-relaxed text-stone-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-inner"></textarea>
 
-              <!-- リアルタイム作問メトリクス -->
-              <div class="flex flex-wrap items-center justify-between gap-2 bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2 text-xs">
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-stone-600">
-                  <span>総文字数: <strong id="metric-total-chars" class="text-stone-900">0</strong>文字</span>
-                  <span>前フリ（／まで）: <strong id="metric-pre-chars" class="text-indigo-700">-</strong></span>
-                  <span>推定読み上げ: <strong id="metric-read-sec" class="text-stone-900">0.0</strong>秒 <span class="text-[10px] text-stone-400">(5.5文字/秒)</span></span>
-                </div>
-                <span id="metric-length-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-200/70 text-stone-600">未執筆</span>
-              </div>
-
               <!-- 結びの定型句ワンクリック挿入 -->
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[11px] font-semibold text-stone-500 mr-1">結びを挿入:</span>
@@ -752,10 +742,6 @@
         edSourceUrl: $('ed-source-url'),
         btnInsertSlash: $('btn-insert-slash'),
 
-        metricTotalChars: $('metric-total-chars'),
-        metricPreChars: $('metric-pre-chars'),
-        metricReadSec: $('metric-read-sec'),
-        metricLengthBadge: $('metric-length-badge'),
 
 
         // Ankiモーダル
@@ -1025,7 +1011,6 @@
 
 
         renderQuickTags();
-        updateQuestionMetrics();
       }
 
       function renderQuickTags() {
@@ -1034,32 +1019,7 @@
         `).join('');
       }
 
-      function updateQuestionMetrics() {
-        const raw = el.edQuestion.value || '';
-        const clean = raw.replace(/／/g, '').replace(/\r?\n/g, '');
-        const total = clean.length;
-        const slashIdx = raw.indexOf('／');
-        const preChars = slashIdx !== -1 ? raw.slice(0, slashIdx).replace(/\r?\n/g, '').length : null;
-        const readSec = (total / 5.5).toFixed(1);
-
-        el.metricTotalChars.textContent = total;
-        el.metricPreChars.textContent = preChars !== null ? `${preChars}文字` : '未設定';
-        el.metricReadSec.textContent = readSec;
-
-        if (total === 0) {
-          el.metricLengthBadge.textContent = '未執筆';
-          el.metricLengthBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-200/70 text-stone-600';
-        } else if (total < 35) {
-          el.metricLengthBadge.textContent = '短め（短文）';
-          el.metricLengthBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800';
-        } else if (total <= 95) {
-          el.metricLengthBadge.textContent = '適正サイズ';
-          el.metricLengthBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
-        } else {
-          el.metricLengthBadge.textContent = 'やや長め（要推敲）';
-          el.metricLengthBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
-        }
-      }
+      
 
 
       function renderAll() {
@@ -1376,7 +1336,6 @@
         // エディタ入力自動保存
         [el.edAnswer, el.edReading, el.edGenre, el.edAltAnswers, el.edTrigger, el.edTags, el.edElements, el.edRelated, el.edQuestion, el.edExplanation, el.edSourceUrl].forEach(input => {
           input.addEventListener('input', () => {
-            if (input === el.edQuestion) updateQuestionMetrics();
             syncEditorToItem();
           });
         });
@@ -1420,7 +1379,6 @@
           ta.value = ta.value.slice(0, s) + '／' + ta.value.slice(e);
           ta.focus();
           ta.setSelectionRange(s + 1, s + 1);
-          updateQuestionMetrics();
           syncEditorToItem();
         }
         el.btnInsertSlash.addEventListener('click', insertSlash);
@@ -1437,8 +1395,7 @@
             const ending = btn.getAttribute('data-ending');
             el.edQuestion.value = el.edQuestion.value.trimEnd() + ending;
             el.edQuestion.focus();
-            updateQuestionMetrics();
-            syncEditorToItem();
+              syncEditorToItem();
           });
         });
 
