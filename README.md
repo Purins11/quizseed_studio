@@ -4,6 +4,8 @@
 
 **アプリを開く → https://purins11.github.io/quizseed_studio/**
 
+いまの標準は「シンプル版」です（貯める・育てる・CSV書き出しに絞った軽い画面）。以前の多機能版は [full.html](https://purins11.github.io/quizseed_studio/full.html) から使えます。データは共通で、同じブラウザなら両方から読み書きできます。
+
 ## できること
 
 - 書きとめる：気になった言葉や面白い事実をネタとしてストック。タグ・出典もつけられます
