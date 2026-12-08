@@ -12,30 +12,1470 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="QuizSeed" />
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans JP -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
-          },
-          colors: {
-            studio: {
-              bg: '#FAF9F6',
-              surface: '#FFFFFF',
-              border: '#E7E5E4',
-            }
-          }
-        }
+  <!-- Tailwind のうち、このページで使っている分だけを埋めこんだもの（build.py で作成。手で直さない） -->
+  <!-- Tailwind のうち、このページで使っている分だけを埋めこんだもの（build.py で作成。手で直さない） -->
+  <style id="tw-compiled">/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: "Inter", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-100: oklch(96.2% 0.059 95.617);
+    --color-amber-200: oklch(92.4% 0.12 95.746);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-emerald-50: oklch(97.9% 0.021 166.113);
+    --color-emerald-100: oklch(95% 0.052 163.051);
+    --color-emerald-200: oklch(90.5% 0.093 164.15);
+    --color-emerald-500: oklch(69.6% 0.17 162.48);
+    --color-emerald-600: oklch(59.6% 0.145 163.225);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-emerald-800: oklch(43.2% 0.095 166.913);
+    --color-teal-100: oklch(95.3% 0.051 180.801);
+    --color-teal-200: oklch(91% 0.096 180.426);
+    --color-teal-800: oklch(43.7% 0.078 188.216);
+    --color-indigo-50: oklch(96.2% 0.018 272.314);
+    --color-indigo-100: oklch(93% 0.034 272.788);
+    --color-indigo-200: oklch(87% 0.065 274.039);
+    --color-indigo-300: oklch(78.5% 0.115 274.713);
+    --color-indigo-400: oklch(67.3% 0.182 276.935);
+    --color-indigo-500: oklch(58.5% 0.233 277.117);
+    --color-indigo-600: oklch(51.1% 0.262 276.966);
+    --color-indigo-700: oklch(45.7% 0.24 277.023);
+    --color-indigo-800: oklch(39.8% 0.195 277.366);
+    --color-indigo-900: oklch(35.9% 0.144 278.697);
+    --color-rose-50: oklch(96.9% 0.015 12.422);
+    --color-rose-100: oklch(94.1% 0.03 12.58);
+    --color-rose-200: oklch(89.2% 0.058 10.001);
+    --color-rose-500: oklch(64.5% 0.246 16.439);
+    --color-rose-600: oklch(58.6% 0.253 17.585);
+    --color-rose-700: oklch(51.4% 0.222 16.935);
+    --color-stone-50: oklch(98.5% 0.001 106.423);
+    --color-stone-100: oklch(97% 0.001 106.424);
+    --color-stone-200: oklch(92.3% 0.003 48.717);
+    --color-stone-300: oklch(86.9% 0.005 56.366);
+    --color-stone-400: oklch(70.9% 0.01 56.259);
+    --color-stone-500: oklch(55.3% 0.013 58.071);
+    --color-stone-600: oklch(44.4% 0.011 73.639);
+    --color-stone-700: oklch(37.4% 0.01 67.558);
+    --color-stone-800: oklch(26.8% 0.007 34.298);
+    --color-stone-900: oklch(21.6% 0.006 56.043);
+    --color-stone-950: oklch(14.7% 0.004 49.25);
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-sm: 24rem;
+    --container-md: 28rem;
+    --container-4xl: 56rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --tracking-tight: -0.025em;
+    --tracking-wider: 0.05em;
+    --leading-relaxed: 1.625;
+    --radius-sm: 0.25rem;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --blur-xs: 4px;
+    --blur-md: 12px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
       }
-    };
-  </script>
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .pointer-events-auto {
+    pointer-events: auto;
+  }
+  .pointer-events-none {
+    pointer-events: none;
+  }
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .sticky {
+    position: sticky;
+  }
+  .inset-0 {
+    inset: 0px;
+  }
+  .top-0 {
+    top: 0px;
+  }
+  .top-1\/2 {
+    top: calc(1 / 2 * 100%);
+  }
+  .right-4 {
+    right: calc(var(--spacing) * 4);
+  }
+  .bottom-4 {
+    bottom: calc(var(--spacing) * 4);
+  }
+  .left-3 {
+    left: calc(var(--spacing) * 3);
+  }
+  .z-30 {
+    z-index: 30;
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-1\.5 {
+    margin-top: calc(var(--spacing) * 1.5);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-2\.5 {
+    margin-top: calc(var(--spacing) * 2.5);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mr-1 {
+    margin-right: var(--spacing);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .ml-0\.5 {
+    margin-left: calc(var(--spacing) * 0.5);
+  }
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .h-3\.5 {
+    height: calc(var(--spacing) * 3.5);
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+  .h-5 {
+    height: calc(var(--spacing) * 5);
+  }
+  .h-6 {
+    height: calc(var(--spacing) * 6);
+  }
+  .h-9 {
+    height: calc(var(--spacing) * 9);
+  }
+  .h-12 {
+    height: calc(var(--spacing) * 12);
+  }
+  .h-64 {
+    height: calc(var(--spacing) * 64);
+  }
+  .max-h-\[92vh\] {
+    max-height: 92vh;
+  }
+  .min-h-14 {
+    min-height: calc(var(--spacing) * 14);
+  }
+  .min-h-\[260px\] {
+    min-height: 260px;
+  }
+  .min-h-screen {
+    min-height: 100vh;
+  }
+  .w-3\.5 {
+    width: calc(var(--spacing) * 3.5);
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+  .w-5 {
+    width: calc(var(--spacing) * 5);
+  }
+  .w-6 {
+    width: calc(var(--spacing) * 6);
+  }
+  .w-9 {
+    width: calc(var(--spacing) * 9);
+  }
+  .w-12 {
+    width: calc(var(--spacing) * 12);
+  }
+  .w-28 {
+    width: calc(var(--spacing) * 28);
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-4xl {
+    max-width: var(--container-4xl);
+  }
+  .max-w-\[1520px\] {
+    max-width: 1520px;
+  }
+  .max-w-md {
+    max-width: var(--container-md);
+  }
+  .max-w-sm {
+    max-width: var(--container-sm);
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .flex-\[1\.6\] {
+    flex: 1.6;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .-translate-y-1\/2 {
+    --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .cursor-not-allowed {
+    cursor: not-allowed;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .resize-none {
+    resize: none;
+  }
+  .list-none {
+    list-style-type: none;
+  }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .items-stretch {
+    align-items: stretch;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .justify-end {
+    justify-content: flex-end;
+  }
+  .gap-0\.5 {
+    gap: calc(var(--spacing) * 0.5);
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-5 {
+    gap: calc(var(--spacing) * 5);
+  }
+  :where(.space-y-2 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-3 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-4 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-6 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 6) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .gap-x-3 {
+    column-gap: calc(var(--spacing) * 3);
+  }
+  .gap-y-2 {
+    row-gap: calc(var(--spacing) * 2);
+  }
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-md {
+    border-radius: var(--radius-md);
+  }
+  .rounded-sm {
+    border-radius: var(--radius-sm);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-dashed {
+    --tw-border-style: dashed;
+    border-style: dashed;
+  }
+  .border-amber-200 {
+    border-color: var(--color-amber-200);
+  }
+  .border-emerald-200 {
+    border-color: var(--color-emerald-200);
+  }
+  .border-emerald-600 {
+    border-color: var(--color-emerald-600);
+  }
+  .border-indigo-100 {
+    border-color: var(--color-indigo-100);
+  }
+  .border-indigo-200 {
+    border-color: var(--color-indigo-200);
+  }
+  .border-indigo-200\/80 {
+    border-color: color-mix(in srgb, oklch(87% 0.065 274.039) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-indigo-200) 80%, transparent);
+    }
+  }
+  .border-indigo-400 {
+    border-color: var(--color-indigo-400);
+  }
+  .border-rose-200 {
+    border-color: var(--color-rose-200);
+  }
+  .border-stone-100 {
+    border-color: var(--color-stone-100);
+  }
+  .border-stone-200 {
+    border-color: var(--color-stone-200);
+  }
+  .border-stone-300 {
+    border-color: var(--color-stone-300);
+  }
+  .border-teal-200 {
+    border-color: var(--color-teal-200);
+  }
+  .bg-amber-50\/30 {
+    background-color: color-mix(in srgb, oklch(98.7% 0.022 95.277) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-50) 30%, transparent);
+    }
+  }
+  .bg-amber-100 {
+    background-color: var(--color-amber-100);
+  }
+  .bg-emerald-100 {
+    background-color: var(--color-emerald-100);
+  }
+  .bg-emerald-500\/70 {
+    background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-500) 70%, transparent);
+    }
+  }
+  .bg-emerald-600 {
+    background-color: var(--color-emerald-600);
+  }
+  .bg-indigo-50 {
+    background-color: var(--color-indigo-50);
+  }
+  .bg-indigo-50\/60 {
+    background-color: color-mix(in srgb, oklch(96.2% 0.018 272.314) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-indigo-50) 60%, transparent);
+    }
+  }
+  .bg-indigo-50\/70 {
+    background-color: color-mix(in srgb, oklch(96.2% 0.018 272.314) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-indigo-50) 70%, transparent);
+    }
+  }
+  .bg-indigo-100 {
+    background-color: var(--color-indigo-100);
+  }
+  .bg-indigo-600 {
+    background-color: var(--color-indigo-600);
+  }
+  .bg-rose-50 {
+    background-color: var(--color-rose-50);
+  }
+  .bg-rose-600 {
+    background-color: var(--color-rose-600);
+  }
+  .bg-stone-50 {
+    background-color: var(--color-stone-50);
+  }
+  .bg-stone-50\/50 {
+    background-color: color-mix(in srgb, oklch(98.5% 0.001 106.423) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-stone-50) 50%, transparent);
+    }
+  }
+  .bg-stone-50\/80 {
+    background-color: color-mix(in srgb, oklch(98.5% 0.001 106.423) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-stone-50) 80%, transparent);
+    }
+  }
+  .bg-stone-100 {
+    background-color: var(--color-stone-100);
+  }
+  .bg-stone-900 {
+    background-color: var(--color-stone-900);
+  }
+  .bg-stone-950\/50 {
+    background-color: color-mix(in srgb, oklch(14.7% 0.004 49.25) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-stone-950) 50%, transparent);
+    }
+  }
+  .bg-teal-100 {
+    background-color: var(--color-teal-100);
+  }
+  .bg-transparent {
+    background-color: transparent;
+  }
+  .bg-white {
+    background-color: var(--color-white);
+  }
+  .bg-white\/90 {
+    background-color: color-mix(in srgb, #fff 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 90%, transparent);
+    }
+  }
+  .bg-gradient-to-br {
+    --tw-gradient-position: to bottom right in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .bg-gradient-to-r {
+    --tw-gradient-position: to right in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .from-indigo-50\/80 {
+    --tw-gradient-from: color-mix(in srgb, oklch(96.2% 0.018 272.314) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-from: color-mix(in oklab, var(--color-indigo-50) 80%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-indigo-600 {
+    --tw-gradient-from: var(--color-indigo-600);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .via-white {
+    --tw-gradient-via: var(--color-white);
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .to-emerald-50\/70 {
+    --tw-gradient-to: color-mix(in srgb, oklch(97.9% 0.021 166.113) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-to: color-mix(in oklab, var(--color-emerald-50) 70%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-emerald-500 {
+    --tw-gradient-to: var(--color-emerald-500);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .p-0\.5 {
+    padding: calc(var(--spacing) * 0.5);
+  }
+  .p-1 {
+    padding: var(--spacing);
+  }
+  .p-1\.5 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-3\.5 {
+    padding: calc(var(--spacing) * 3.5);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .p-8 {
+    padding: calc(var(--spacing) * 8);
+  }
+  .p-12 {
+    padding: calc(var(--spacing) * 12);
+  }
+  .px-1 {
+    padding-inline: var(--spacing);
+  }
+  .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-3\.5 {
+    padding-inline: calc(var(--spacing) * 3.5);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .py-3\.5 {
+    padding-block: calc(var(--spacing) * 3.5);
+  }
+  .py-4 {
+    padding-block: calc(var(--spacing) * 4);
+  }
+  .py-5 {
+    padding-block: calc(var(--spacing) * 5);
+  }
+  .py-10 {
+    padding-block: calc(var(--spacing) * 10);
+  }
+  .pt-1 {
+    padding-top: var(--spacing);
+  }
+  .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
+  }
+  .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+  .pt-4 {
+    padding-top: calc(var(--spacing) * 4);
+  }
+  .pr-0\.5 {
+    padding-right: calc(var(--spacing) * 0.5);
+  }
+  .pr-3 {
+    padding-right: calc(var(--spacing) * 3);
+  }
+  .pl-9 {
+    padding-left: calc(var(--spacing) * 9);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[10px\] {
+    font-size: 10px;
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .text-\[15px\] {
+    font-size: 15px;
+  }
+  .leading-none {
+    --tw-leading: 1;
+    line-height: 1;
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  .font-normal {
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+  .break-all {
+    word-break: break-all;
+  }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-emerald-50 {
+    color: var(--color-emerald-50);
+  }
+  .text-emerald-600 {
+    color: var(--color-emerald-600);
+  }
+  .text-emerald-800 {
+    color: var(--color-emerald-800);
+  }
+  .text-indigo-600 {
+    color: var(--color-indigo-600);
+  }
+  .text-indigo-700 {
+    color: var(--color-indigo-700);
+  }
+  .text-indigo-800 {
+    color: var(--color-indigo-800);
+  }
+  .text-indigo-900 {
+    color: var(--color-indigo-900);
+  }
+  .text-rose-500 {
+    color: var(--color-rose-500);
+  }
+  .text-rose-700 {
+    color: var(--color-rose-700);
+  }
+  .text-stone-300 {
+    color: var(--color-stone-300);
+  }
+  .text-stone-400 {
+    color: var(--color-stone-400);
+  }
+  .text-stone-500 {
+    color: var(--color-stone-500);
+  }
+  .text-stone-600 {
+    color: var(--color-stone-600);
+  }
+  .text-stone-700 {
+    color: var(--color-stone-700);
+  }
+  .text-stone-800 {
+    color: var(--color-stone-800);
+  }
+  .text-stone-900 {
+    color: var(--color-stone-900);
+  }
+  .text-teal-800 {
+    color: var(--color-teal-800);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .placeholder-stone-400::placeholder {
+    color: var(--color-stone-400);
+  }
+  .opacity-75 {
+    opacity: 75%;
+  }
+  .opacity-80 {
+    opacity: 80%;
+  }
+  .shadow-2xl {
+    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-inner {
+    --tw-shadow: inset 0 2px 4px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-lg {
+    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-xs {
+    --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ring-1 {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ring-indigo-400 {
+    --tw-ring-color: var(--color-indigo-400);
+  }
+  .backdrop-blur-md {
+    --tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .backdrop-blur-xs {
+    --tw-backdrop-blur: blur(var(--blur-xs));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  .select-none {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .selection\:bg-indigo-100 ::selection {
+    background-color: var(--color-indigo-100);
+  }
+  .selection\:bg-indigo-100::selection {
+    background-color: var(--color-indigo-100);
+  }
+  .selection\:text-indigo-900 ::selection {
+    color: var(--color-indigo-900);
+  }
+  .selection\:text-indigo-900::selection {
+    color: var(--color-indigo-900);
+  }
+  @media (hover: hover) {
+    .hover\:border-emerald-500:hover {
+      border-color: var(--color-emerald-500);
+    }
+    .hover\:border-indigo-300:hover {
+      border-color: var(--color-indigo-300);
+    }
+    .hover\:border-indigo-600:hover {
+      border-color: var(--color-indigo-600);
+    }
+    .hover\:bg-emerald-700:hover {
+      background-color: var(--color-emerald-700);
+    }
+    .hover\:bg-indigo-50:hover {
+      background-color: var(--color-indigo-50);
+    }
+    .hover\:bg-indigo-100:hover {
+      background-color: var(--color-indigo-100);
+    }
+    .hover\:bg-indigo-600:hover {
+      background-color: var(--color-indigo-600);
+    }
+    .hover\:bg-indigo-700:hover {
+      background-color: var(--color-indigo-700);
+    }
+    .hover\:bg-rose-50:hover {
+      background-color: var(--color-rose-50);
+    }
+    .hover\:bg-rose-100:hover {
+      background-color: var(--color-rose-100);
+    }
+    .hover\:bg-rose-700:hover {
+      background-color: var(--color-rose-700);
+    }
+    .hover\:bg-stone-50:hover {
+      background-color: var(--color-stone-50);
+    }
+    .hover\:bg-stone-100:hover {
+      background-color: var(--color-stone-100);
+    }
+    .hover\:bg-stone-200:hover {
+      background-color: var(--color-stone-200);
+    }
+    .hover\:bg-stone-800:hover {
+      background-color: var(--color-stone-800);
+    }
+    .hover\:text-emerald-700:hover {
+      color: var(--color-emerald-700);
+    }
+    .hover\:text-indigo-600:hover {
+      color: var(--color-indigo-600);
+    }
+    .hover\:text-indigo-700:hover {
+      color: var(--color-indigo-700);
+    }
+    .hover\:text-rose-600:hover {
+      color: var(--color-rose-600);
+    }
+    .hover\:text-stone-700:hover {
+      color: var(--color-stone-700);
+    }
+    .hover\:text-stone-800:hover {
+      color: var(--color-stone-800);
+    }
+    .hover\:text-white:hover {
+      color: var(--color-white);
+    }
+    .hover\:underline:hover {
+      text-decoration-line: underline;
+    }
+  }
+  .focus\:border-indigo-500:focus {
+    border-color: var(--color-indigo-500);
+  }
+  .focus\:bg-white:focus {
+    background-color: var(--color-white);
+  }
+  .focus\:ring-2:focus {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .focus\:ring-indigo-500:focus {
+    --tw-ring-color: var(--color-indigo-500);
+  }
+  .focus\:outline-hidden:focus {
+    --tw-outline-style: none;
+    outline-style: none;
+    @media (forced-colors: active) {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+    }
+  }
+  .disabled\:opacity-40:disabled {
+    opacity: 40%;
+  }
+  @media (width >= 40rem) {
+    .sm\:col-span-3 {
+      grid-column: span 3 / span 3;
+    }
+    .sm\:col-span-4 {
+      grid-column: span 4 / span 4;
+    }
+    .sm\:col-span-5 {
+      grid-column: span 5 / span 5;
+    }
+    .sm\:inline {
+      display: inline;
+    }
+    .sm\:inline-block {
+      display: inline-block;
+    }
+    .sm\:h-16 {
+      height: calc(var(--spacing) * 16);
+    }
+    .sm\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sm\:grid-cols-12 {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .sm\:flex-nowrap {
+      flex-wrap: nowrap;
+    }
+    .sm\:p-5 {
+      padding: calc(var(--spacing) * 5);
+    }
+    .sm\:p-6 {
+      padding: calc(var(--spacing) * 6);
+    }
+    .sm\:px-6 {
+      padding-inline: calc(var(--spacing) * 6);
+    }
+    .sm\:py-0 {
+      padding-block: 0px;
+    }
+    .sm\:text-lg {
+      font-size: var(--text-lg);
+      line-height: var(--tw-leading, var(--text-lg--line-height));
+    }
+    .sm\:text-sm {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
+    }
+  }
+  @media (width >= 48rem) {
+    .md\:block {
+      display: block;
+    }
+    .md\:w-56 {
+      width: calc(var(--spacing) * 56);
+    }
+    .md\:w-auto {
+      width: auto;
+    }
+    .md\:max-w-\[260px\] {
+      max-width: 260px;
+    }
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:flex-row {
+      flex-direction: row;
+    }
+    .md\:items-center {
+      align-items: center;
+    }
+  }
+  @media (width >= 64rem) {
+    .lg\:col-span-5 {
+      grid-column: span 5 / span 5;
+    }
+    .lg\:col-span-7 {
+      grid-column: span 7 / span 7;
+    }
+    .lg\:block {
+      display: block;
+    }
+    .lg\:hidden {
+      display: none;
+    }
+    .lg\:max-h-\[calc\(100vh-275px\)\] {
+      max-height: calc(100vh - 275px);
+    }
+    .lg\:grid-cols-12 {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .lg\:overflow-y-auto {
+      overflow-y: auto;
+    }
+  }
+  @media (width >= 80rem) {
+    .xl\:col-span-4 {
+      grid-column: span 4 / span 4;
+    }
+    .xl\:col-span-8 {
+      grid-column: span 8 / span 8;
+    }
+  }
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-ease: initial;
+    }
+  }
+}
+
+/* v3 と同じ初期値にそろえる（枠線の色、入力欄の薄い文字、リングの色、ボタンのカーソル） */
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: #e5e7eb; --tw-ring-color: rgb(59 130 246 / 0.5); }
+  input::placeholder, textarea::placeholder { color: #9ca3af; opacity: 1; }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+}
+  </style>
   <style>
     body {
       font-family: 'Inter', 'Noto Sans JP', sans-serif;
@@ -81,7 +1521,7 @@
     body.theme-cute .focus\:ring-indigo-500:focus { --tw-ring-color: #F9A8D4 !important; }
     body.theme-cute .rounded-2xl { border-radius: 1.6rem !important; }
     body.theme-cute .rounded-xl { border-radius: 1.15rem !important; }
-    body.theme-cute .shadow-sm { box-shadow: 0 2px 10px rgba(236, 72, 153, 0.10) !important; }
+    body.theme-cute .shadow-xs { box-shadow: 0 2px 10px rgba(236, 72, 153, 0.10) !important; }
 
     /* ===== テーマ：かっこいい（ダーク） ===== */
     body.theme-cool { background-color: #0B0F14; background-image: linear-gradient(rgba(148,163,184,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.05) 1px, transparent 1px); background-size: 28px 28px; color: #E2E8F0; }
@@ -113,7 +1553,7 @@
     body.theme-cool .rounded-xl { border-radius: 0.375rem !important; }
     body.theme-cool input, body.theme-cool select, body.theme-cool textarea { color-scheme: dark; }
     body.theme-cool ::placeholder { color: #64748B !important; }
-    body.theme-cool .shadow-sm, body.theme-cool .shadow-lg, body.theme-cool .shadow-xl { box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45) !important; }
+    body.theme-cool .shadow-xs, body.theme-cool .shadow-lg, body.theme-cool .shadow-xl { box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45) !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
@@ -123,7 +1563,7 @@
     <div class="max-w-[1520px] mx-auto px-4 sm:px-6 min-h-14 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-2 py-2 sm:py-0">
       <!-- ロゴ -->
       <div class="flex items-center gap-2.5 min-w-0 shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 text-white flex items-center justify-center shadow-sm shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 text-white flex items-center justify-center shadow-xs shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
           </svg>
@@ -152,7 +1592,7 @@
           <button type="button" data-theme-btn="cute" class="theme-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition">🎀 cute</button>
           <button type="button" data-theme-btn="cool" class="theme-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition">⚡ cool</button>
         </div>
-        <button id="btn-open-anki" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+        <button id="btn-open-anki" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
@@ -171,15 +1611,15 @@
             🌱 3秒種キャッチ
           </span>
         </div>
-        <input id="quick-answer" type="text" required placeholder="答えにしたい言葉" class="flex-1 md:max-w-[260px] rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm" />
-        <input id="quick-trigger" type="text" placeholder="きっかけ・思いつきメモ（任意）" class="flex-[1.6] rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm" />
+        <input id="quick-answer" type="text" required placeholder="答えにしたい言葉" class="flex-1 md:max-w-[260px] rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm font-medium text-stone-900 placeholder-stone-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-xs" />
+        <input id="quick-trigger" type="text" placeholder="きっかけ・思いつきメモ（任意）" class="flex-[1.6] rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-800 placeholder-stone-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-xs" />
         <div class="md:w-auto">
           <div id="quick-genre-chips" class="flex flex-wrap gap-1.5 mb-1.5"></div>
-          <input id="quick-genre" type="text" list="genre-suggestions" value="科学・IT" placeholder="ジャンル（タップで選択／自由入力も可）" class="w-full md:w-56 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm" />
+          <input id="quick-genre" type="text" list="genre-suggestions" value="科学・IT" placeholder="ジャンル（タップで選択／自由入力も可）" class="w-full md:w-56 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-700 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 shadow-xs" />
         </div>
-        <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition shrink-0">
+        <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-xs transition shrink-0">
           <span>種を投下</span>
-          <kbd class="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/70 text-emerald-50">Enter</kbd>
+          <kbd class="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded-sm bg-emerald-500/70 text-emerald-50">Enter</kbd>
         </button>
       </form>
     </div>
@@ -194,7 +1634,7 @@
       <!-- 左ペイン：ネタ一覧 & フィルタ -->
       <aside id="pane-list" class="lg:col-span-5 xl:col-span-4 space-y-3">
         <!-- ステータス絞り込みピル -->
-        <div class="bg-white rounded-2xl border border-stone-200 p-3 shadow-sm space-y-3">
+        <div class="bg-white rounded-2xl border border-stone-200 p-3 shadow-xs space-y-3">
           <div id="status-filter-bar" class="grid grid-cols-5 gap-1">
             <button type="button" data-status-filter="all" class="status-tab py-1.5 px-1 rounded-xl text-[11px] font-bold bg-stone-900 text-white transition text-center">
               すべて<span class="block text-[10px] font-normal opacity-80" id="count-all">0</span>
@@ -219,9 +1659,9 @@
               <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
-              <input id="filter-search" type="search" placeholder="答え・メモ・問題文・タグ検索..." class="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-stone-200 bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" />
+              <input id="filter-search" type="search" placeholder="答え・メモ・問題文・タグ検索..." class="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-stone-200 bg-stone-50 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500 transition" />
             </div>
-            <select id="filter-genre" class="w-28 text-xs rounded-xl border border-stone-200 bg-stone-50 px-2 py-1.5 text-stone-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <select id="filter-genre" class="w-28 text-xs rounded-xl border border-stone-200 bg-stone-50 px-2 py-1.5 text-stone-700 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
               <option value="all">全ジャンル</option>
               <option value="科学・IT">科学・IT</option>
               <option value="文学・言葉">文学・言葉</option>
@@ -261,7 +1701,7 @@
         </div>
 
         <!-- エディタ本体 -->
-        <div id="editor-body" class="hidden bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+        <div id="editor-body" class="hidden bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden">
           <!-- エディタ上部バー（モバイル戻る・ステータス育成ピル・操作） -->
           <div class="px-5 py-3.5 bg-stone-50/80 border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
@@ -304,15 +1744,15 @@
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
                 <div class="sm:col-span-5">
                   <label class="block text-xs font-bold text-stone-600 mb-1">答え（解答）<span class="text-rose-500">*</span></label>
-                  <input id="ed-answer" type="text" class="w-full rounded-xl border border-stone-300 bg-stone-50/50 focus:bg-white px-3.5 py-2 text-base font-bold text-stone-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input id="ed-answer" type="text" class="w-full rounded-xl border border-stone-300 bg-stone-50/50 focus:bg-white px-3.5 py-2 text-base font-bold text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-indigo-500" />
                 </div>
                 <div class="sm:col-span-4">
                   <label class="block text-xs font-bold text-stone-600 mb-1">読み仮名（ふりがな）</label>
-                  <input id="ed-reading" type="text" placeholder="読み仮名" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input id="ed-reading" type="text" placeholder="読み仮名" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-sm text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-indigo-500" />
                 </div>
                 <div class="sm:col-span-3">
                   <label class="block text-xs font-bold text-stone-600 mb-1">ジャンル</label>
-                  <input id="ed-genre" type="text" list="genre-suggestions" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input id="ed-genre" type="text" list="genre-suggestions" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-sm text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-indigo-500" />
                   <datalist id="genre-suggestions">
                     <option value="科学・IT"></option>
                     <option value="文学・言葉"></option>
@@ -357,7 +1797,7 @@
                 </h3>
                 
               </div>
-              <textarea id="ed-elements" rows="4" placeholder="事実・フック・数字・由来などを箇条書きで" class="w-full rounded-xl border border-stone-200 bg-amber-50/30 focus:bg-white px-3.5 py-2.5 text-sm leading-relaxed text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              <textarea id="ed-elements" rows="4" placeholder="事実・フック・数字・由来などを箇条書きで" class="w-full rounded-xl border border-stone-200 bg-amber-50/30 focus:bg-white px-3.5 py-2.5 text-sm leading-relaxed text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-indigo-500"></textarea>
               
             </div>
 
@@ -375,7 +1815,7 @@
                 </button>
               </div>
 
-              <textarea id="ed-question" rows="4" placeholder="ここに早押し問題文を執筆します。確定ポイントには「／」を入れてください。" class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-[15px] leading-relaxed text-stone-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-inner"></textarea>
+              <textarea id="ed-question" rows="4" placeholder="ここに早押し問題文を執筆します。確定ポイントには「／」を入れてください。" class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-[15px] leading-relaxed text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 shadow-inner"></textarea>
 
               <!-- 結びの定型句ワンクリック挿入 -->
               <div class="flex flex-wrap items-center gap-1.5">
@@ -400,29 +1840,29 @@
               <div class="space-y-4 pt-4">
 <div>
                   <label class="block text-xs font-bold text-stone-600 mb-1">許容解答（別解）</label>
-                  <input id="ed-alt-answers" type="text" placeholder="別解・別表記" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input id="ed-alt-answers" type="text" placeholder="別解・別表記" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-indigo-500" />
                 </div>
 <div>
                   <label class="block text-xs font-bold text-stone-600 mb-1">きっかけ・出典メモ</label>
-                  <input id="ed-trigger" type="text" placeholder="どこで聞いたか・思いついた理由" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input id="ed-trigger" type="text" placeholder="どこで聞いたか・思いついた理由" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-indigo-500" />
                 </div>
 <div>
                 <label class="block text-xs font-bold text-stone-600 mb-1">タグ <span class="font-normal text-stone-400">（スペースまたはカンマ区切り）</span></label>
-                <input id="ed-tags" type="text" placeholder="タグ" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="ed-tags" type="text" placeholder="タグ" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-indigo-500" />
                 <div id="ed-quick-tags" class="flex flex-wrap gap-1.5 mt-1.5"></div>
               </div>
 <div>
                 <label class="block text-xs font-bold text-stone-600 mb-1">関連語・ダミー候補（パラレル作問のヒント）</label>
-                <input id="ed-related" type="text" placeholder="関連語・ダミー候補" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="ed-related" type="text" placeholder="関連語・ダミー候補" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-1.5 text-sm text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-indigo-500" />
               </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div>
                   <label class="block text-xs font-bold text-stone-600 mb-1">解説メモ（Anki裏面にも出力可）</label>
-                  <textarea id="ed-explanation" rows="2" placeholder="出題時の補足や覚え方など" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-xs leading-relaxed text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                  <textarea id="ed-explanation" rows="2" placeholder="出題時の補足や覚え方など" class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-xs leading-relaxed text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-indigo-500"></textarea>
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-stone-600 mb-1">ファクトチェック用URL・参照元</label>
-                  <textarea id="ed-source-url" rows="2" placeholder="https://..." class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-xs leading-relaxed text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                  <textarea id="ed-source-url" rows="2" placeholder="https://..." class="w-full rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white px-3 py-2 text-xs leading-relaxed text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-indigo-500"></textarea>
                 </div>
               </div>
               </div>
@@ -436,7 +1876,7 @@
 </main>
 
   <!-- ==================== Anki出力モーダル ==================== -->
-  <div id="modal-anki" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/50 backdrop-blur-sm p-3 sm:p-5">
+  <div id="modal-anki" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/50 backdrop-blur-xs p-3 sm:p-5">
     <div class="bg-white w-full max-w-4xl max-h-[92vh] rounded-2xl border border-stone-200 shadow-2xl flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
         <div>
@@ -460,7 +1900,7 @@
             </div>
             <div>
               <label class="block text-xs font-bold text-stone-700 mb-1.5">1. 出力対象フィルタ</label>
-              <select id="anki-scope" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs sm:text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <select id="anki-scope" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs sm:text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
                 <option value="done">✅ 完成のみ（推奨）</option>
                 <option value="drafting_done">✍️ 推敲中 ＋ ✅ 完成</option>
                 <option value="all">すべて（🌱 種・🔍 調査も含む）</option>
@@ -470,7 +1910,7 @@
 
             <div>
               <label class="block text-xs font-bold text-stone-700 mb-1.5">2. 出力モード（プリセット）</label>
-              <select id="anki-preset" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs sm:text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <select id="anki-preset" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs sm:text-sm text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
                 <option value="quiz">① Ankiで覚える：早押し問題カード（表面 / 裏面 / タグ）</option>
                 <option value="full">② 表計算・予備データ：フルデータCSV（12列）</option>
                 <option value="quizdojo">③ QuizDojoで解く：No. / 問題文 / 答え の3列</option>
@@ -498,15 +1938,15 @@
 
             <div class="space-y-2 pt-1">
               <label class="flex items-center gap-2 text-xs text-stone-700 cursor-pointer">
-                <input id="anki-opt-header" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
-                <span>Anki 2.1.54+ 推奨ヘッダー行を自動付与 (<code class="bg-stone-100 px-1 rounded">#separator</code> 等)</span>
+                <input id="anki-opt-header" type="checkbox" checked class="rounded-sm text-indigo-600 focus:ring-indigo-500" />
+                <span>Anki 2.1.54+ 推奨ヘッダー行を自動付与 (<code class="bg-stone-100 px-1 rounded-sm">#separator</code> 等)</span>
               </label>
               <label class="flex items-center gap-2 text-xs text-stone-700 cursor-pointer">
-                <input id="anki-opt-bom" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                <input id="anki-opt-bom" type="checkbox" class="rounded-sm text-indigo-600 focus:ring-indigo-500" />
                 <span>UTF-8 BOMを付与（Excelで直接開く場合向け／Anki推奨はOFF）</span>
               </label>
               <label class="flex items-center gap-2 text-xs font-semibold text-indigo-700 cursor-pointer pt-1">
-                <input id="anki-opt-mark" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+                <input id="anki-opt-mark" type="checkbox" checked class="rounded-sm text-indigo-600 focus:ring-indigo-500" />
                 <span>出力したネタに「Anki出力済み」フラグを自動付与する</span>
               </label>
             </div>
@@ -532,7 +1972,7 @@
             </div>
 
             <div id="pane-anki-raw" class="hidden flex-1 p-3 min-h-[260px]">
-              <textarea id="anki-raw-textarea" readonly class="w-full h-64 text-[11px] font-mono bg-transparent text-stone-700 resize-none focus:outline-none custom-scrollbar"></textarea>
+              <textarea id="anki-raw-textarea" readonly class="w-full h-64 text-[11px] font-mono bg-transparent text-stone-700 resize-none focus:outline-hidden custom-scrollbar"></textarea>
             </div>
           </div>
         </div>
@@ -542,7 +1982,7 @@
         <span id="anki-summary" class="text-xs font-semibold text-stone-600">0件を出力します</span>
         <div class="flex items-center gap-2">
           <button id="btn-cancel-anki" type="button" class="px-4 py-2 rounded-xl border border-stone-200 bg-white text-xs sm:text-sm font-medium text-stone-700 hover:bg-stone-100">閉じる</button>
-          <button id="btn-download-anki" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition disabled:opacity-40">
+          <button id="btn-download-anki" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition disabled:opacity-40">
             CSVをダウンロード
           </button>
         </div>
@@ -551,7 +1991,7 @@
   </div>
 
   <!-- ==================== データ管理モーダル ==================== -->
-  <div id="modal-data" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/50 backdrop-blur-sm p-4">
+  <div id="modal-data" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/50 backdrop-blur-xs p-4">
     <div class="bg-white w-full max-w-md rounded-2xl border border-stone-200 shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
         <h3 class="text-base font-bold text-stone-900">データ管理・バックアップ</h3>
@@ -571,20 +2011,12 @@
             </label>
           </div>
         </div>
-        <hr class="border-stone-200" />
-        <div class="space-y-2">
-          <h4 class="text-xs font-bold text-stone-500 uppercase tracking-wider">サンプルデータ</h4>
-          <p class="text-xs text-stone-600">初期サンプルデータ（MCP・エルデシュ数・ペトリコール・ツァイガルニク効果）を再読み込みまたはリセットします。</p>
-          <button id="btn-reset-samples" type="button" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-100 transition">
-            初期サンプル状態にリセット
-          </button>
-        </div>
       </div>
     </div>
   </div>
 
   <!-- ==================== 確認モーダル ==================== -->
-  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/50 backdrop-blur-sm p-4">
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/50 backdrop-blur-xs p-4">
     <div class="bg-white w-full max-w-sm rounded-2xl border border-stone-200 shadow-2xl p-5 space-y-4">
       <h3 id="confirm-title" class="text-base font-bold text-stone-900">確認</h3>
       <p id="confirm-message" class="text-xs sm:text-sm text-stone-600 leading-relaxed"></p>
@@ -617,85 +2049,6 @@
       };
 
       const QUICK_TAGS = ['時事', 'ベタ問', 'パラレル', '語源', '理系', '書き出し', 'アルファベット', '難問'];
-
-      const SAMPLE_DATA = [
-        {
-          id: 'seed-mcp',
-          status: 'seed',
-          answer: 'MCP',
-          reading: 'えむしーぴー',
-          altAnswers: 'Model Context Protocol',
-          genre: '科学・IT',
-          trigger: 'AI関連でよく聞くけど意味は知らない。アルファベット3文字で響きが良く、時事・IT問題になりそう',
-          elements: '',
-          related: '',
-          question: '',
-          explanation: '',
-          sourceUrl: '',
-          tags: ['時事', 'AI', 'アルファベット'],
-          checklist: { fact: false, unique: false, slash: false, rhythm: false },
-          exportedToAnki: false,
-          createdAt: Date.now() - 1000,
-          updatedAt: Date.now() - 1000,
-        },
-        {
-          id: 'seed-erdos',
-          status: 'research',
-          answer: 'エルデシュ数',
-          reading: 'えるでしゅすう',
-          altAnswers: '',
-          genre: '科学・IT',
-          trigger: '数学者の共著論文の距離を表す指標。ベーコン数との組み合わせが面白そう',
-          elements: '・ハンガリーの数学者ポール・エルデシュとの共著論文の距離を表す数値\n・エルデシュ本人は0、直接共著があると1、1の人と共著があると2\n・俳優のケビン・ベーコンとの共演距離「ベーコン数」と足した「エルデシュ＝ベーコン数」もある\n・ナタリー・ポートマンはエルデシュ＝ベーコン数が7（エルデシュ数5＋ベーコン数2）',
-          related: 'ベーコン数、六次の隔たり、ポール・エルデシュ',
-          question: '',
-          explanation: '',
-          sourceUrl: 'https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%AB%E3%83%87%E3%82%B7%E3%83%A5%E6%95%B0',
-          tags: ['数学', 'パラレル'],
-          checklist: { fact: true, unique: false, slash: false, rhythm: false },
-          exportedToAnki: false,
-          createdAt: Date.now() - 2000,
-          updatedAt: Date.now() - 2000,
-        },
-        {
-          id: 'seed-petrichor',
-          status: 'drafting',
-          answer: 'ペトリコール',
-          reading: 'ぺとりこーる',
-          altAnswers: '',
-          genre: '文学・言葉',
-          trigger: '雨の匂いの名前。語源（石＋神の血）がクイズ向き',
-          elements: '・ギリシャ語で「石」を意味するペトラと「神々の血」を意味するイコールに由来\n・1964年にオーストラリアの科学者イザベル・ベアとリチャード・トーマスが命名\n・原因物質の一つは土壌細菌が作るゲオスミン',
-          related: 'ゲオスミン、オゾン',
-          question: 'ギリシャ語で「石」と「神の血」を意味する言葉に由来する、／雨が降り始めたときに地面から立ち上る独特の匂いを何というでしょう？',
-          explanation: '1964年にオーストラリアの科学者ベアとトーマスが『ネイチャー』誌で命名。',
-          sourceUrl: '',
-          tags: ['語源', 'ベタ問'],
-          checklist: { fact: true, unique: true, slash: true, rhythm: false },
-          exportedToAnki: false,
-          createdAt: Date.now() - 3000,
-          updatedAt: Date.now() - 3000,
-        },
-        {
-          id: 'seed-zeigarnik',
-          status: 'done',
-          answer: 'ツァイガルニク効果',
-          reading: 'つぁいがるにくこうか',
-          altAnswers: 'ゼイガルニク効果',
-          genre: '科学・IT',
-          trigger: '心理学の定番。ドラマの「続きはCMの後で」の例えがわかりやすい',
-          elements: '・達成できた事柄より、途中で中断された未完了の事柄のほうが記憶に残りやすい心理現象\n・ソ連の心理学者ブルーマ・ツァイガルニクが提唱\n・ウェイターが会計前の注文は覚えているのに、会計後はすぐ忘れる観察がきっかけ',
-          related: 'カリギュラ効果、ハロー効果、バーナム効果',
-          question: 'テレビ番組の「続きはCMの後で」などの演出にも応用されている、／達成できた事柄よりも途中で中断された未完了の事柄のほうが強く記憶に残る心理現象を何というでしょう？',
-          explanation: 'ソ連の心理学者ブルーマ・ツァイガルニクが1927年に提唱。',
-          sourceUrl: '',
-          tags: ['心理学', 'ベタ問'],
-          checklist: { fact: true, unique: true, slash: true, rhythm: true },
-          exportedToAnki: false,
-          createdAt: Date.now() - 4000,
-          updatedAt: Date.now() - 4000,
-        },
-      ];
 
       // ==========================================
       // 状態
@@ -783,7 +2136,6 @@
         btnCloseData: $('btn-close-data'),
         btnExportJson: $('btn-export-json'),
         inputImportJson: $('input-import-json'),
-        btnResetSamples: $('btn-reset-samples'),
 
         // 確認モーダル
         modalConfirm: $('modal-confirm'),
@@ -855,10 +2207,6 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             items = JSON.parse(raw);
-          } else if (!localStorage.getItem(INIT_KEY)) {
-            items = JSON.parse(JSON.stringify(SAMPLE_DATA));
-            localStorage.setItem(INIT_KEY, '1');
-            saveItems();
           } else {
             items = [];
           }
@@ -948,7 +2296,7 @@
             : (item.elements || item.trigger || '（メモ未入力）');
 
           return `
-            <div data-select-id="${esc(item.id)}" class="cursor-pointer rounded-2xl border p-3.5 transition ${isSelected ? 'bg-indigo-50/60 border-indigo-400 ring-1 ring-indigo-400 shadow-sm' : 'bg-white border-stone-200 hover:border-indigo-300 shadow-sm'}">
+            <div data-select-id="${esc(item.id)}" class="cursor-pointer rounded-2xl border p-3.5 transition ${isSelected ? 'bg-indigo-50/60 border-indigo-400 ring-1 ring-indigo-400 shadow-xs' : 'bg-white border-stone-200 hover:border-indigo-300 shadow-xs'}">
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="px-2 py-0.5 text-[10px] font-bold rounded-full border ${meta.badge}">${meta.label}</span>
@@ -966,7 +2314,7 @@
               </div>
               ${(item.tags && item.tags.length > 0) ? `
                 <div class="flex flex-wrap gap-1 mt-2">
-                  ${item.tags.map(t => `<button type="button" data-filter-tag="${esc(t)}" class="px-1.5 py-0.5 text-[10px] rounded bg-stone-100 hover:bg-indigo-100 text-stone-600 hover:text-indigo-700 transition">#${esc(t)}</button>`).join('')}
+                  ${item.tags.map(t => `<button type="button" data-filter-tag="${esc(t)}" class="px-1.5 py-0.5 text-[10px] rounded-sm bg-stone-100 hover:bg-indigo-100 text-stone-600 hover:text-indigo-700 transition">#${esc(t)}</button>`).join('')}
                 </div>
               ` : ''}
             </div>
@@ -992,7 +2340,7 @@
         document.querySelectorAll('.ed-status-btn').forEach(btn => {
           const st = btn.getAttribute('data-set-status');
           if (st === item.status) {
-            btn.className = 'ed-status-btn px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap bg-indigo-600 text-white shadow-sm transition';
+            btn.className = 'ed-status-btn px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap bg-indigo-600 text-white shadow-xs transition';
           } else {
             btn.className = 'ed-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap text-stone-600 hover:bg-stone-100 transition';
           }
@@ -1519,17 +2867,6 @@
           e.target.value = '';
         });
 
-        el.btnResetSamples.addEventListener('click', () => {
-          openConfirm('サンプル状態にリセット', '現在のデータを初期サンプル4件に置き換えますか？', () => {
-            items = JSON.parse(JSON.stringify(SAMPLE_DATA));
-            selectedId = items[0].id;
-            saveItems();
-            renderAll();
-            closeData();
-            showToast('初期サンプルにリセットしました', 'info');
-          });
-        });
-
         // 確認モーダル
         el.btnConfirmCancel.addEventListener('click', closeConfirm);
         el.btnConfirmOk.addEventListener('click', () => {
@@ -1557,7 +2894,7 @@
         try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
         document.querySelectorAll('[data-theme-btn]').forEach(b => {
           const on = b.getAttribute('data-theme-btn') === t;
-          b.className = 'theme-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition ' + (on ? 'bg-stone-900 text-white shadow-sm' : 'text-stone-500 hover:text-stone-800');
+          b.className = 'theme-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition ' + (on ? 'bg-stone-900 text-white shadow-xs' : 'text-stone-500 hover:text-stone-800');
         });
       }
       document.querySelectorAll('[data-theme-btn]').forEach(b => {
